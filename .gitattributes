@@ -1,0 +1,2 @@
+/protocol/* -text
+*.sh text eol=lf

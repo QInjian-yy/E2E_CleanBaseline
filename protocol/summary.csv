@@ -1,0 +1,6 @@
+fold,train_wsis,train_normal,train_tumor,train_regions,train_original_train_wsis,train_original_test_wsis,val_wsis,val_normal,val_tumor,val_regions,val_original_train_wsis,val_original_test_wsis,test_wsis,test_normal,test_tumor,test_regions,test_original_train_wsis,test_original_test_wsis
+0,236,140,96,3902,158,78,79,47,32,1272,53,26,78,46,32,1357,53,25
+1,235,139,96,3977,158,77,79,47,32,1282,53,26,79,47,32,1272,53,26
+2,235,139,96,3816,158,77,79,47,32,1433,53,26,79,47,32,1282,53,26
+3,236,140,96,3911,159,77,78,46,32,1187,52,26,79,47,32,1433,53,26
+4,237,141,96,3987,159,78,78,46,32,1357,53,25,78,46,32,1187,52,26

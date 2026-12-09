@@ -1,0 +1,9 @@
+# Install the matching torch/torchvision wheels for the target CUDA driver before this file.
+torch>=2.7.1
+torchvision>=0.22.1
+numpy>=1.26
+Pillow>=10
+PyYAML>=6
+scikit-learn>=1.4
+timm==0.9.8
+einops==0.8.2

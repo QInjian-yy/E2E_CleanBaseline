@@ -1,0 +1,192 @@
+{
+  "fold_count": 5,
+  "patient_grouping": "slide_id_proxy_NO_PATIENT_LEVEL_GUARANTEE",
+  "patient_independence_verified": false,
+  "patient_independence_note": "Patient-map is user supplied and not independently authenticated; without map, separation is slide-level only.",
+  "original_official_test_is_no_longer_independent": true,
+  "source_label_files": {
+    "train": {
+      "path": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_train/downstream_train/camelyon16_labels.csv",
+      "sha256": "d9994f4c47e93da91c149211eb42bb3efe32fc59a26af667ae3524fc7069e070"
+    },
+    "test": {
+      "path": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/testing/reference.csv",
+      "sha256": "6ee635afcfbf21afdc1f87789db095847ee58ef21c089c2f911d211b05af0590"
+    }
+  },
+  "source_wsi_counts": {
+    "official_train": 264,
+    "official_test": 129
+  },
+  "total_wsis": 393,
+  "total_regions": 6531,
+  "label_counts": {
+    "0": 233,
+    "1": 160
+  },
+  "group_count": 393,
+  "protocol": "CAMIL-style pooled CAMELYON16, class-and-source balanced disjoint outer 5-fold test, cyclic validation fold",
+  "created_at_utc": "2026-11-13T12:48:49.468978+00:00",
+  "seed": 123,
+  "val_assignment": "val is outer part (fold + 1) % 5; train is other three parts",
+  "source_index_sha256": "1375e26dcab1074ad8896bb2ad8a971b08768d12f9e8f53a42f960369ee3d9ca",
+  "labels_all_sha256": "133fa8c99da06120dc9e3e53d4ba78c8fc4db8979b5372f7efc63b2d87f92bb4",
+  "folds": [
+    {
+      "fold": 0,
+      "file": "splits_5fold_0.csv",
+      "sha256": "0a3ee9dd7f76e94817ff6cb928778c719659930b71665558f6a2d073e654ff65",
+      "stats": {
+        "train": {
+          "wsis": 236,
+          "normal": 140,
+          "tumor": 96,
+          "regions": 3902,
+          "original_train_wsis": 158,
+          "original_test_wsis": 78
+        },
+        "val": {
+          "wsis": 79,
+          "normal": 47,
+          "tumor": 32,
+          "regions": 1272,
+          "original_train_wsis": 53,
+          "original_test_wsis": 26
+        },
+        "test": {
+          "wsis": 78,
+          "normal": 46,
+          "tumor": 32,
+          "regions": 1357,
+          "original_train_wsis": 53,
+          "original_test_wsis": 25
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "file": "splits_5fold_1.csv",
+      "sha256": "c1daf3740ee327bb149cd2a2bc1738b2eaf810c19630741f1ecb31427b05a79d",
+      "stats": {
+        "train": {
+          "wsis": 235,
+          "normal": 139,
+          "tumor": 96,
+          "regions": 3977,
+          "original_train_wsis": 158,
+          "original_test_wsis": 77
+        },
+        "val": {
+          "wsis": 79,
+          "normal": 47,
+          "tumor": 32,
+          "regions": 1282,
+          "original_train_wsis": 53,
+          "original_test_wsis": 26
+        },
+        "test": {
+          "wsis": 79,
+          "normal": 47,
+          "tumor": 32,
+          "regions": 1272,
+          "original_train_wsis": 53,
+          "original_test_wsis": 26
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "file": "splits_5fold_2.csv",
+      "sha256": "92ece09be0ecb79ffbaeb7d6242eabebd7e820e453886b91eef7ab6a160cea94",
+      "stats": {
+        "train": {
+          "wsis": 235,
+          "normal": 139,
+          "tumor": 96,
+          "regions": 3816,
+          "original_train_wsis": 158,
+          "original_test_wsis": 77
+        },
+        "val": {
+          "wsis": 79,
+          "normal": 47,
+          "tumor": 32,
+          "regions": 1433,
+          "original_train_wsis": 53,
+          "original_test_wsis": 26
+        },
+        "test": {
+          "wsis": 79,
+          "normal": 47,
+          "tumor": 32,
+          "regions": 1282,
+          "original_train_wsis": 53,
+          "original_test_wsis": 26
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "file": "splits_5fold_3.csv",
+      "sha256": "57a416854927e672dcf9defac1408315e99795b1afb0ca63365bc04c7b8a246f",
+      "stats": {
+        "train": {
+          "wsis": 236,
+          "normal": 140,
+          "tumor": 96,
+          "regions": 3911,
+          "original_train_wsis": 159,
+          "original_test_wsis": 77
+        },
+        "val": {
+          "wsis": 78,
+          "normal": 46,
+          "tumor": 32,
+          "regions": 1187,
+          "original_train_wsis": 52,
+          "original_test_wsis": 26
+        },
+        "test": {
+          "wsis": 79,
+          "normal": 47,
+          "tumor": 32,
+          "regions": 1433,
+          "original_train_wsis": 53,
+          "original_test_wsis": 26
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "file": "splits_5fold_4.csv",
+      "sha256": "5a73dc8f8d77824310e3f4111141ef626320de6cc3e8a01f5e83ba21b7dcbff9",
+      "stats": {
+        "train": {
+          "wsis": 237,
+          "normal": 141,
+          "tumor": 96,
+          "regions": 3987,
+          "original_train_wsis": 159,
+          "original_test_wsis": 78
+        },
+        "val": {
+          "wsis": 78,
+          "normal": 46,
+          "tumor": 32,
+          "regions": 1357,
+          "original_train_wsis": 53,
+          "original_test_wsis": 25
+        },
+        "test": {
+          "wsis": 78,
+          "normal": 46,
+          "tumor": 32,
+          "regions": 1187,
+          "original_train_wsis": 52,
+          "original_test_wsis": 26
+        }
+      }
+    }
+  ],
+  "split_construction": "fixed seed 123; random shuffle within each label x original source group; predetermined per-group fold quotas; no model scores used"
+}
