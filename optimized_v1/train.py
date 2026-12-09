@@ -195,8 +195,9 @@ def fit_fold(fold, train_data, val_data, folder, device, config):
 
 def fit_run(args, folder):
     config = yaml.safe_load(args.config.read_text(encoding="utf-8-sig"))
-    if config["epochs"] < 1 or config["encoder_chunk_size"] < 1:
-        raise ValueError("epochs and encoder_chunk_size must be positive")
+    chunk_size = config["encoder_chunk_size"]
+    if config["epochs"] < 1 or (chunk_size is not None and chunk_size < 1):
+        raise ValueError("epochs must be positive and encoder_chunk_size must be null or positive")
     if config["precision"] not in ("bf16", "fp32"):
         raise ValueError("precision must be bf16 or fp32")
     device = torch.device(args.device)

@@ -43,13 +43,13 @@ def build_model(device, encoder_trainable, *, pretrained=True):
 
 
 def encode_regions(encoder, images, chunk_size):
-    chunks = images.split(chunk_size)
+    chunks = (images,) if chunk_size is None else images.split(chunk_size)
     if encoder.training and torch.is_grad_enabled():
         # Recomputation keeps all regions in the same graph and limits activation memory.
         features = [checkpoint(encoder, chunk, use_reentrant=False) for chunk in chunks]
     else:
         features = [encoder(chunk) for chunk in chunks]
-    return torch.cat(features, dim=0)
+    return features[0] if len(features) == 1 else torch.cat(features, dim=0)
 
 
 def forward_bag(model, images, chunk_size):

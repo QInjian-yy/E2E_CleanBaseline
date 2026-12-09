@@ -16,7 +16,7 @@ plateau:
   threshold_mode: rel
   cooldown: 0
   eps: 1.0e-8
-encoder_chunk_size: 4
+encoder_chunk_size: null
 precision: bf16
 augmentation:
   enabled: true

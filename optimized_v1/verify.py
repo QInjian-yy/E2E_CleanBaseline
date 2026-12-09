@@ -91,13 +91,12 @@ def check_equivalence(device, config):
         logits, shapes = inspect_forward(optimized, images, config)
         assert torch.equal(reference, logits) and shapes == reference_shapes
         assert logits.shape == (1, 2) and logits.isfinite().all()
-        assert sum(out[0] for _, out in shapes["encoder"]) == n
-        assert [out[1:] for _, out in shapes["encoder"]] == [(768,)] * len(shapes["encoder"])
+        assert shapes["encoder"] == [(tuple(images.shape), (n, 768))]
         assert shapes["mil"] == [((1, n, 768), (1, 2))]
         assert shapes["projection"][0][-1] == (1, n, 256)
         assert shapes["attention_plus"] == [((1, 8, n, 32), (1, 8, n, 1))]
         assert shapes["slide_projection"][0][-1] == (1, 256)
-        print(f"Identical eval N={n}: {dict(shapes) if n == 1 else shapes['mil']}")
+        print(f"Identical eval N={n}: {shapes['encoder']} -> {shapes['mil']}")
     return optimized
 
 
@@ -130,8 +129,14 @@ def check_update(model, device, config):
     model.train()
     images = torch.randn(n, 3, 512, 512, device=device)
     label = torch.tensor([1], device=device)
+    encoder_inputs = []
+    hook = model["encoder"].register_forward_pre_hook(
+        lambda module, args: encoder_inputs.append(tuple(args[0].shape))
+    )
     with torch.autocast(device.type, dtype=torch.bfloat16, enabled=config["precision"] == "bf16"):
         logits = forward_bag(model, images, config["encoder_chunk_size"])
+    hook.remove()
+    assert encoder_inputs == [tuple(images.shape)]
     loss = criterion(logits.float(), label)
     assert loss.dtype == torch.float32 and loss.isfinite()
     loss.backward()

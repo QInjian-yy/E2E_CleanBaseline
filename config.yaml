@@ -4,7 +4,7 @@ encoder_trainable: all
 encoder_lr: 1.0e-5
 mil_lr: 2.0e-4
 weight_decay: 0.01
-encoder_chunk_size: 4
+encoder_chunk_size: null
 precision: bf16
 augmentation:
   enabled: true

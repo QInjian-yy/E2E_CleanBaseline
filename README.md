@@ -19,7 +19,7 @@ EUPE-ConvNeXt-Tiny 将每张 512×512 的 LR Region 编码成向量，ABMILX 根
                  → ABMILX → [1, 2] → Cross Entropy (标签 [1]) → 标量
 ```
 
-每步处理一张 WSI，收齐全部特征后执行一次 ABMILX、一次 CE 和一次优化器更新。编码器默认每 4 个 Region 做一段前向，训练时用 PyTorch activation checkpointing 在反向时重算该段。CE 用 FP32 计算。
+每步处理一张 WSI。两套入口默认使用 `encoder_chunk_size: null`，EUPE 一次接收该切片的全部 `[N, 3, 512, 512]` 图像，随后执行一次 ABMILX、一次 CE 和一次优化器更新。训练时用 PyTorch activation checkpointing 在反向阶段重算整批编码。CE 用 FP32 计算。复评历史 checkpoint 时沿用其运行记录中的分块配置。
 
 `config.yaml` 默认用 AdamW、50 个 epoch、BF16、训练随机种子 1，编码器和 MIL 学习率分别为 `1e-5`、`2e-4`。默认训练整个编码器。`encoder_trainable: last_stage` 可选，只训练最后一个下采样层、最后一个 stage 和读出 LayerNorm，编码器仍参与反向传播。
 
@@ -147,7 +147,7 @@ tail -f "$log"
 
 ## 首次 Seed123 五折结果
 
-`eupe_abmilx_s123_20261208_170713` 已在 RTX 3090 上完成，每折 50 轮，训练随机种子为 1。393 张 WSI 的逐张预测与测试汇总一致。下表为外层 Test 的五折均值 ± 样本标准差。[测试汇总](first/eupe_abmilx_s123_20261208_170713/test_summary.json) · [选点记录](first/eupe_abmilx_s123_20261208_170713/fit_summary.json) · [实际运行配置与环境](first/eupe_abmilx_s123_20261208_170713/run.json)
+`eupe_abmilx_s123_20261208_170713` 已在 RTX 3090 上完成，每折 50 轮，训练随机种子为 1，当时每 4 个 Region 做一次 EUPE 前向。393 张 WSI 的逐张预测与测试汇总一致。下表为外层 Test 的五折均值 ± 样本标准差。[测试汇总](first/eupe_abmilx_s123_20261208_170713/test_summary.json) · [选点记录](first/eupe_abmilx_s123_20261208_170713/fit_summary.json) · [实际运行配置与环境](first/eupe_abmilx_s123_20261208_170713/run.json)
 
 | AUC | ACC | BACC | Sensitivity | Specificity | F1 |
 | ---: | ---: | ---: | ---: | ---: | ---: |

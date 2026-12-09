@@ -54,7 +54,7 @@ def main():
     shape = []
     hook = model["mil"].register_forward_pre_hook(lambda module, inputs: shape.append(tuple(inputs[0].shape)))
     model.eval()
-    for n in (1, chunk_size + 1):
+    for n in (1, 5):
         images = torch.randn(n, 3, REGION_SIZE, REGION_SIZE, device=device)
         with torch.no_grad(), torch.autocast(device.type, dtype=torch.bfloat16, enabled=amp):
             logits = forward_bag(model, images, chunk_size)
@@ -62,7 +62,7 @@ def main():
         assert logits.isfinite().all()
         print(f"eval {tuple(images.shape)} -> {shape[-1][1:]} -> {shape[-1]} -> {tuple(logits.shape)}")
 
-    n = max_regions if device.type == "cuda" else chunk_size + 1
+    n = max_regions if device.type == "cuda" else 5
     images = torch.randn(n, 3, REGION_SIZE, REGION_SIZE, device=device)
     target = torch.tensor([1], dtype=torch.long, device=device)
     optimizer = make_optimizer(model, config)
