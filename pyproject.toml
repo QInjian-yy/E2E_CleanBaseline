@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "e2e-cleanbaseline"
+version = "0.1.0"
+description = "CAMELYON16 Seed123 EUPE + ABMILX experiments"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["E2E_CleanBaseline", "E2E_CleanBaseline.data_support", "E2E_CleanBaseline.optimized_v1"]
+package-dir = {E2E_CleanBaseline = "."}
+
+[tool.setuptools.package-data]
+E2E_CleanBaseline = ["config.yaml", "protocol/*.csv", "protocol/*.json"]
+"E2E_CleanBaseline.optimized_v1" = ["config.yaml"]

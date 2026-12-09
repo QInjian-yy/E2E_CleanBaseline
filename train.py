@@ -17,10 +17,9 @@ from torch.utils.data import DataLoader
 import yaml
 from sklearn.metrics import confusion_matrix, f1_score, roc_auc_score
 
-from camil_data import FOLDS, load_camil_samples, make_camil_datasets
-from wsi_data import collate_one_wsi
-
-from .dataset import load_lr, load_protocol
+from .data_support.camil_data import FOLDS, make_camil_datasets
+from .data_support.wsi_data import collate_one_wsi
+from .dataset import add_data_arguments, load_data, load_lr, load_protocol
 from .model import MIL_KWARGS, build_model, forward_bag, parameter_counts
 from .prepare_official import ABMILX_COMMIT, EUPE_COMMIT, HERE, WEIGHT_REVISION, WEIGHT_SHA256, WEIGHT_URL
 
@@ -138,9 +137,7 @@ def fit_run(args, folder):
     device = torch.device(args.device)
     runtime = environment(device)
     protocol = load_protocol()
-    samples, provenance = load_camil_samples(
-        protocol, train_root=args.train_root, test_root=args.test_root, require_hr=False,
-    )
+    samples, provenance = load_data(protocol, args)
     folds = FOLDS if args.fold is None else (args.fold,)
     folder.mkdir(parents=True)
     write_json(folder / "run.json", {
@@ -167,12 +164,9 @@ def test_run(args, folder):
     config, data = run["config"], run["data"]
     device = torch.device(args.device or run["environment"]["device"])
     protocol = load_protocol()
-    samples, provenance = load_camil_samples(
-        protocol, train_root=data["official_train_manifest"]["data_root"],
-        test_root=data["official_test_manifest"]["data_root"], require_hr=False,
-    )
-    if provenance != data or [record["fold"] for record in fitted] != run["folds"]:
-        raise ValueError("Test must use the exact data and completed folds recorded by fit")
+    samples, _ = load_data(protocol, args, recorded=data)
+    if [record["fold"] for record in fitted] != run["folds"]:
+        raise ValueError("Test must use the completed folds recorded by fit")
 
     model = build_model(device, config["encoder_trainable"], pretrained=False)
     results = []
@@ -211,12 +205,11 @@ def main():
     fit = phases.add_parser("fit", help="train and select checkpoints by validation AUC")
     fit.add_argument("--fold", type=int, choices=FOLDS, help="default: fit all five folds")
     fit.add_argument("--config", type=Path, default=CONFIG)
-    fit.add_argument("--train-root", type=Path, help="original CAMELYON16 training Native512 export root")
-    fit.add_argument("--test-root", type=Path, help="original CAMELYON16 testing Native512 export root")
     fit.add_argument("--device", default="cuda:0")
     test = phases.add_parser("test", help="evaluate the saved validation-best checkpoints")
     test.add_argument("--device", help="default: use the device recorded by fit")
     for phase in (fit, test):
+        add_data_arguments(phase)
         phase.add_argument("--run", required=True, help="run name under E2E_CleanBaseline/runs")
     args = parser.parse_args()
     if re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", args.run) is None:

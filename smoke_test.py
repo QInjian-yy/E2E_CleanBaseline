@@ -9,8 +9,7 @@ from torch import nn
 import yaml
 from PIL import Image
 
-from augmentation import AugmentedPath, TransformParams
-
+from .data_support.augmentation import AugmentedPath, TransformParams
 from .dataset import REGION_SIZE, RGB_MEAN, RGB_STD, load_lr, load_protocol
 from .model import build_model, forward_bag, parameter_counts
 from .train import CONFIG, make_optimizer

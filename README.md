@@ -2,6 +2,8 @@
 
 EUPE-ConvNeXt-Tiny 将每张 512×512 的 LR Region 编码成向量，ABMILX 根据一张 WSI 的全部向量输出正常和肿瘤两类 logits。代码只拼接两个官方模型，使用标准 `CrossEntropyLoss`，自定义网络模块 **0 个**。
 
+本仓库包含纯净版及[训练策略优化 v1](optimized_v1/README.md)。`data_support/` 内含两版共用的 `camil_data.py`、`wsi_data.py`、`native_data.py`、`augmentation.py` 和 `data_modes.py`。克隆本仓库即可安装两套入口。
+
 ## 固定的官方模型
 
 - **EUPE-ConvNeXt-Tiny** 使用 Meta AI 的 2026 年发布版。源码固定为 `f6cdf04d82b97009941a27e9bed3ca17ac7e0366`。四个 stage 的块数为 `[3, 3, 9, 3]`，通道数为 `[96, 192, 384, 768]`。直接调用官方 `forward()`，其中全局空间均值及 LayerNorm 生成 `x_norm_clstoken`，原厂 `head` 已是 `Identity`。输入采用发布 README 的 RGB 均值 `(0.485, 0.456, 0.406)` 和标准差 `(0.229, 0.224, 0.225)`，保留 LR 原生 512×512 数组。[论文](https://arxiv.org/abs/2603.22387) · [固定版本源码](https://github.com/facebookresearch/EUPE/blob/f6cdf04d82b97009941a27e9bed3ca17ac7e0366/eupe/models/convnext.py) · [官方预处理](https://github.com/facebookresearch/EUPE/blob/f6cdf04d82b97009941a27e9bed3ca17ac7e0366/README.md#image-transforms)
@@ -10,7 +12,7 @@ EUPE-ConvNeXt-Tiny 将每张 512×512 的 LR Region 编码成向量，ABMILX 根
 
 ## 数据和训练
 
-`protocol/` 来自原 `C16_Seed123_Run_Kit.tar.gz`，393 张 WSI、6,531 个 LR Region。协议、标签、来源索引和五折划分的 SHA-256 与既有实验一致。旧数据加载器验证两套 Native512 导出的清单和验证报告，只读取 LR 图像。训练沿用父项目的 LR 增强，Val / Test 保持原图并使用 EUPE 归一化。划分使用切片 ID 分组，原官方 Test 导出也属于这 393 张 WSI。
+`protocol/` 来自原 `C16_Seed123_Run_Kit.tar.gz`，393 张 WSI、6,531 个 LR Region。协议、标签、来源索引和五折划分的 SHA-256 与既有实验一致。仓库内的加载器验证两套 Native512 导出的清单和验证报告，只读取 LR 图像。训练沿用原 LR 增强，Val / Test 保持原图并使用 EUPE 归一化。划分使用切片 ID 分组，原官方 Test 导出也属于这 393 张 WSI。
 
 ```text
 [N, 3, 512, 512] → EUPE.forward() → [N, 768] → unsqueeze → [1, N, 768]
@@ -27,29 +29,90 @@ EUPE-ConvNeXt-Tiny 将每张 512×512 的 LR Region 编码成向量，ABMILX 根
 | ABMILX | 266,849 | 266,849 |
 | 合计 | 28,086,977 | 28,086,977 |
 
-## 安装与本机检查
+## 新服务器安装
 
-本目录作为 `E2E_MetaSR/E2E_CleanBaseline/` 使用。父项目提供 `camil_data.py`、`wsi_data.py`、`native_data.py`、`augmentation.py` 和 `data_modes.py` 这五个数据读取文件。
-
-命令从包含 `E2E_CleanBaseline/` 的 `E2E_MetaSR` 根目录执行。准备 Git 和 Python，官方 EUPE 推荐 Python 3.11 或更新版本。先为服务器驱动选配套的 PyTorch ≥2.7.1 和 torchvision，然后安装其余依赖。下面是 CUDA 12.8 wheel 的安装示例。[PyTorch 配套版本](https://pytorch.org/get-started/previous-versions/)
+新检出使用以下路径。已有检出的服务器进入该目录执行 `git pull --ff-only`。
 
 ```bash
-python -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu128
-python -m pip install -r E2E_CleanBaseline/requirements.txt
-python -B -m E2E_CleanBaseline.prepare_official
-python -B -m E2E_CleanBaseline.smoke_test --device cuda:0
+mkdir -p /home/ubuntu/projects
+cd /home/ubuntu/projects
+git clone https://github.com/QInjian-yy/E2E_CleanBaseline.git
+cd /home/ubuntu/projects/E2E_CleanBaseline
 ```
 
-`prepare_official` 下载固定版本的 EUPE 源码、ABMILX 及其直接运行依赖源码，以及原始 EUPE 权重，都保存到 `official/`。ABMILX 使用 `sdpa_type=torch`，依赖 `timm` 和 `einops`，可直接使用 PyTorch 的 SDPA。`official/` 和 `runs/` 由本目录的 Git 忽略规则管理。
+使用 Python 3.10、Git、能运行 CUDA 12.1 wheel 的 NVIDIA 驱动。后台训练和数据迁移分别使用 `screen` 和 `rsync`。Python 3.10.0、PyTorch **2.4.1**、torchvision **0.19.1** 和 CUDA **12.1** 来自首次成功五折的 `run.json`，其余直接依赖也按该记录锁定。 [首次五折环境](first/eupe_abmilx_s123_20261208_170713/run.json) · [PyTorch 2.4.1 安装版本](https://pytorch.org/get-started/previous-versions/#v241)
 
-本机 RTX 3060 Laptop GPU 上验证了 `N=1、5` 的 512 前向，以及协议最大 `N=61` 的 BF16 前向、FP32 CE、反向和 AdamW 更新。180 个可训练编码器参数张量均收到梯度。PyTorch CUDA 峰值分配约 1.75 GiB。本机另用合成数据验证了单折最佳 checkpoint 选择、重载和六项指标计算。验证环境为 Python 3.10.0、PyTorch `2.13.0+cu130`、torchvision `0.28.0+cu130`、timm `0.9.8` 和 einops `0.8.2`。
+```bash
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install 'pip>=23'
+python -m pip install --index-url https://download.pytorch.org/whl/cu121 torch==2.4.1 torchvision==0.19.1
+python -m pip install -r requirements.txt
+python -m pip install --no-deps -e .
+python -m pip check
+python -B -c 'import torch, torchvision; print(torch.__version__, torchvision.__version__, torch.version.cuda, torch.cuda.get_device_name(0))'
+python -B -m E2E_CleanBaseline.prepare_official
+```
+
+`prepare_official` 将固定版本的 EUPE、ABMILX 及原始权重保存到 `official/`，并校验权重 SHA-256。两套入口复用这些文件。数据、预训练权重、checkpoint、运行目录和缓存保存在实验机。
+
+### 迁移 Native512 LR 数据
+
+两套入口默认从 `/data/CAMELYON16` 读取两套原始 Native512 导出。训练清单的 `Manifests` 用大写 M，测试清单的 `manifests` 用小写 m。每份清单和原始 `verification/report.json` 必须保留原始字节，启动时会核验 SHA-256。历史协议和运行记录保留其出处路径，数据根由当前命令或拟合时保存的配置解析。
+
+| 导出目录（在 `/data/CAMELYON16` 下） | 必需相对路径 | 数量或大小 |
+| --- | --- | ---: |
+| `c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_train` | `images_512/` | 4,343 张 LR 图像，目录字节数在源服务器统计 |
+| 同上 | `Manifests/patch_manifest.csv` | 1,134,881 B |
+| 同上 | `verification/report.json` | 791,636 B |
+| `c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_test` | `images_512/` | 2,188 张 LR 图像，目录字节数在源服务器统计 |
+| 同上 | `manifests/patch_manifest.csv` | 文件字节数在源服务器统计 |
+| 同上 | `verification/report.json` | 文件字节数在源服务器统计 |
+
+Train 的两份元数据大小来自 SHA-256 匹配的原文件。实际容量用下面的 `du` 统计。两版都走 LR-only 路径，`/data/hr_cache` 是后续实验的预留位置。
+
+先在新服务器准备可写的数据目录。
+
+```bash
+mkdir -p /data/CAMELYON16
+```
+
+在旧服务器上执行以下命令，先显示六项的字节数，再将 `NEW_3090_HOST` 换成新服务器 SSH 地址后传输。若 SSH 端口非 22，在 `rsync` 参数中添加 `-e 'ssh -p 实际端口'`。
+
+```bash
+source_root=/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA
+train=c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_train
+test=c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_test
+files=(
+  "$source_root/./$train/images_512/"
+  "$source_root/./$train/Manifests/patch_manifest.csv"
+  "$source_root/./$train/verification/report.json"
+  "$source_root/./$test/images_512/"
+  "$source_root/./$test/manifests/patch_manifest.csv"
+  "$source_root/./$test/verification/report.json"
+)
+du -sb -- "${files[@]}"
+rsync -aR --partial --info=progress2 --stats \
+  "${files[@]}" 'ubuntu@NEW_3090_HOST:/data/CAMELYON16/'
+```
+
+### 验证入口和数据
+
+从新服务器的仓库目录激活 `.venv`。第一项校验真实清单、报告、LR 图像路径和尺寸，后两项用合成图像验证模型与训练步骤。
+
+```bash
+source .venv/bin/activate
+python -B -m E2E_CleanBaseline.dataset --data-root /data/CAMELYON16
+python -B -m E2E_CleanBaseline.smoke_test --device cuda:0
+python -B -m E2E_CleanBaseline.optimized_v1.verify --device cuda:0
+```
+
+两版拟合入口均支持 `--data-root` 和分别指定的 `--train-root`、`--test-root`。测试默认沿用对应拟合记录的根目录。迁移已生成 checkpoint 的测试可传入新根目录，协议、清单及报告的哈希须与原拟合记录一致。
 
 ## 单折训练与测试
 
-缺省使用 `protocol/dataset_sources.json` 记录的服务器原始导出根目录。若服务器上的数据位置不同，在 `fit` 命令添加 `--train-root /path/to/native512_train --test-root /path/to/native512_test`。两套导出都需要保留 `images_512/` 和 `verification/report.json`，原始 Train 清单为 `Manifests/patch_manifest.csv`，原始 Test 清单为 `manifests/patch_manifest.csv`。各折 Train、Val、Test 列表由 `protocol/` 决定。
-
 ```bash
-python -B -u -m E2E_CleanBaseline.train fit --fold 0 --run eupe_abmilx_s123_f0 --device cuda:0
+python -B -u -m E2E_CleanBaseline.train fit --fold 0 --run eupe_abmilx_s123_f0 --device cuda:0 --data-root /data/CAMELYON16
 python -B -u -m E2E_CleanBaseline.train test --run eupe_abmilx_s123_f0
 ```
 
@@ -59,18 +122,22 @@ python -B -u -m E2E_CleanBaseline.train test --run eupe_abmilx_s123_f0
 
 ```bash
 run="eupe_abmilx_s123_$(date +%Y%m%d_%H%M%S)"
-bash E2E_CleanBaseline/launch_5fold.sh "$run" --device cuda:0
+bash launch_5fold.sh "$run" --device cuda:0 --data-root /data/CAMELYON16
 ```
 
 在服务器后台运行同一入口可以用下面的 `screen` 命令。
 
 ```bash
 run="eupe_abmilx_s123_$(date +%Y%m%d_%H%M%S)"
-log="E2E_CleanBaseline/runs/${run}.log"
-mkdir -p E2E_CleanBaseline/runs
-screen -L -Logfile "$log" -dmS "$run" bash E2E_CleanBaseline/launch_5fold.sh "$run" --device cuda:0
+log="$PWD/runs/${run}.log"
+mkdir -p runs
+touch "$log"
+CUDA_VISIBLE_DEVICES=0 TRAIN_PYTHON="$PWD/.venv/bin/python" \
+  screen -L -Logfile "$log" -dmS "$run" bash launch_5fold.sh "$run" --device cuda:0 --data-root /data/CAMELYON16
 tail -f "$log"
 ```
+
+优化 v1 使用同一环境和数据，从[优化版启动说明](optimized_v1/README.md#独立仓库中的启动方式)选择五折入口。
 
 训练先完成五折。测试输出每折 AUC、ACC、BACC、Sensitivity、Specificity、F1，以及五折均值和样本标准差。AUC 使用肿瘤类别 softmax 概率，其他分类指标使用 logits 的 `argmax`，阳性类别为 1。
 

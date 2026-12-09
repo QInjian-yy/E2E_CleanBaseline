@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
-run=${1:?Usage: bash E2E_CleanBaseline/launch_5fold.sh RUN_NAME [fit options]}
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+run=${1:?Usage: bash launch_5fold.sh RUN_NAME [fit options]}
 shift
 for arg in "$@"; do
     case "$arg" in
