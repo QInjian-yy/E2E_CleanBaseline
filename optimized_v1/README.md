@@ -118,3 +118,9 @@ screen -ls
 ```
 
 输出位于 `optimized_v1/runs/<run>/`。`run.json` 记录实际环境、配置和哈希，`fit_summary.json` 记录已完成的五个拟合结果。每折保留 `epochs.jsonl`、`best.pt`、`fit_metrics.json`、`best_val_predictions.csv`、`test_predictions.csv` 和 `test_metrics.json`。`test_summary.json` 包含两种阈值口径的逐折指标、均值和样本标准差。
+
+## Encoder 学习率对照
+
+[学习率对照配置](config_encoder_lr_1e-5.yaml) 将整批优化版的 Encoder 初始学习率从 `2.5e-6` 调到 `1e-5`。旧四档学习率对照中，这两档的五折最佳 Val AUC 均值分别为 0.8611 和 0.8678。本轮依据同一 Seed123 五折的 Val AUC 比较两档学习率。
+
+使用现有五折脚本，在设备参数后传入 `--config optimized_v1/config_encoder_lr_1e-5.yaml`。并行运行时为学习率对照使用独立检出和 Screen 会话。
