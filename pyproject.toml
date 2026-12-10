@@ -9,9 +9,10 @@ description = "CAMELYON16 Seed123 EUPE + ABMILX experiments"
 requires-python = ">=3.10"
 
 [tool.setuptools]
-packages = ["E2E_CleanBaseline", "E2E_CleanBaseline.data_support", "E2E_CleanBaseline.optimized_v1"]
+packages = ["E2E_CleanBaseline", "E2E_CleanBaseline.data_support", "E2E_CleanBaseline.optimized_v1", "E2E_CleanBaseline.partial_tuning"]
 package-dir = {E2E_CleanBaseline = "."}
 
 [tool.setuptools.package-data]
 E2E_CleanBaseline = ["config.yaml", "protocol/*.csv", "protocol/*.json"]
 "E2E_CleanBaseline.optimized_v1" = ["config.yaml"]
+"E2E_CleanBaseline.partial_tuning" = ["config_*.yaml", "hr_source_key_map.json"]
