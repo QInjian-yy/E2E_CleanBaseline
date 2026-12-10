@@ -1,0 +1,257 @@
+[
+  {
+    "fold": 0,
+    "best_epoch": 21,
+    "epochs_ran": 33,
+    "early_stopped": true,
+    "parameters": {
+      "encoder": {
+        "total": 27820128,
+        "trainable": 15470592
+      },
+      "mil": {
+        "total": 266849,
+        "trainable": 266849
+      },
+      "model": {
+        "total": 28086977,
+        "trainable": 15737441
+      }
+    },
+    "train_class_counts": [
+      140,
+      96
+    ],
+    "class_weights": [
+      0.8135593220338984,
+      1.1864406779661019
+    ],
+    "val_auc": 0.7227393617021277,
+    "val_loss": 0.6904860244521612,
+    "decision_threshold": 0.32998935878276825,
+    "val": {
+      "fixed_0_5": {
+        "auc": 0.7227393617021277,
+        "acc": 0.6455696202531646,
+        "bacc": 0.6073803191489362,
+        "sensitivity": 0.40625,
+        "specificity": 0.8085106382978723,
+        "f1": 0.48148148148148145,
+        "precision": 0.5909090909090909
+      },
+      "dynamic": {
+        "auc": 0.7227393617021277,
+        "acc": 0.7341772151898734,
+        "bacc": 0.7317154255319149,
+        "sensitivity": 0.71875,
+        "specificity": 0.7446808510638298,
+        "f1": 0.6865671641791045,
+        "precision": 0.6571428571428571
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "best_epoch": 20,
+    "epochs_ran": 32,
+    "early_stopped": true,
+    "parameters": {
+      "encoder": {
+        "total": 27820128,
+        "trainable": 15470592
+      },
+      "mil": {
+        "total": 266849,
+        "trainable": 266849
+      },
+      "model": {
+        "total": 28086977,
+        "trainable": 15737441
+      }
+    },
+    "train_class_counts": [
+      139,
+      96
+    ],
+    "class_weights": [
+      0.8170212765957447,
+      1.1829787234042555
+    ],
+    "val_auc": 0.7327127659574468,
+    "val_loss": 0.6384072956405108,
+    "decision_threshold": 0.6174165606498718,
+    "val": {
+      "fixed_0_5": {
+        "auc": 0.7327127659574468,
+        "acc": 0.6582278481012658,
+        "bacc": 0.6628989361702128,
+        "sensitivity": 0.6875,
+        "specificity": 0.6382978723404256,
+        "f1": 0.6197183098591549,
+        "precision": 0.5641025641025641
+      },
+      "dynamic": {
+        "auc": 0.7327127659574468,
+        "acc": 0.7468354430379747,
+        "bacc": 0.7174202127659575,
+        "sensitivity": 0.5625,
+        "specificity": 0.8723404255319149,
+        "f1": 0.6428571428571429,
+        "precision": 0.75
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "best_epoch": 14,
+    "epochs_ran": 26,
+    "early_stopped": true,
+    "parameters": {
+      "encoder": {
+        "total": 27820128,
+        "trainable": 15470592
+      },
+      "mil": {
+        "total": 266849,
+        "trainable": 266849
+      },
+      "model": {
+        "total": 28086977,
+        "trainable": 15737441
+      }
+    },
+    "train_class_counts": [
+      139,
+      96
+    ],
+    "class_weights": [
+      0.8170212765957447,
+      1.1829787234042555
+    ],
+    "val_auc": 0.6722074468085105,
+    "val_loss": 0.6651927093161812,
+    "decision_threshold": 0.40589021146297455,
+    "val": {
+      "fixed_0_5": {
+        "auc": 0.6722074468085105,
+        "acc": 0.5822784810126582,
+        "bacc": 0.5691489361702128,
+        "sensitivity": 0.5,
+        "specificity": 0.6382978723404256,
+        "f1": 0.49230769230769234,
+        "precision": 0.48484848484848486
+      },
+      "dynamic": {
+        "auc": 0.6722074468085105,
+        "acc": 0.6582278481012658,
+        "bacc": 0.6878324468085106,
+        "sensitivity": 0.84375,
+        "specificity": 0.5319148936170213,
+        "f1": 0.6666666666666666,
+        "precision": 0.5510204081632653
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "best_epoch": 1,
+    "epochs_ran": 17,
+    "early_stopped": true,
+    "parameters": {
+      "encoder": {
+        "total": 27820128,
+        "trainable": 15470592
+      },
+      "mil": {
+        "total": 266849,
+        "trainable": 266849
+      },
+      "model": {
+        "total": 28086977,
+        "trainable": 15737441
+      }
+    },
+    "train_class_counts": [
+      140,
+      96
+    ],
+    "class_weights": [
+      0.8135593220338984,
+      1.1864406779661019
+    ],
+    "val_auc": 0.6226222826086957,
+    "val_loss": 0.6710644123645929,
+    "decision_threshold": 0.4559858739376068,
+    "val": {
+      "fixed_0_5": {
+        "auc": 0.6226222826086957,
+        "acc": 0.6025641025641025,
+        "bacc": 0.5298913043478262,
+        "sensitivity": 0.125,
+        "specificity": 0.9347826086956522,
+        "f1": 0.20512820512820512,
+        "precision": 0.5714285714285714
+      },
+      "dynamic": {
+        "auc": 0.6226222826086957,
+        "acc": 0.6153846153846154,
+        "bacc": 0.6263586956521738,
+        "sensitivity": 0.6875,
+        "specificity": 0.5652173913043478,
+        "f1": 0.5945945945945946,
+        "precision": 0.5238095238095238
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "best_epoch": 16,
+    "epochs_ran": 28,
+    "early_stopped": true,
+    "parameters": {
+      "encoder": {
+        "total": 27820128,
+        "trainable": 15470592
+      },
+      "mil": {
+        "total": 266849,
+        "trainable": 266849
+      },
+      "model": {
+        "total": 28086977,
+        "trainable": 15737441
+      }
+    },
+    "train_class_counts": [
+      141,
+      96
+    ],
+    "class_weights": [
+      0.810126582278481,
+      1.1898734177215189
+    ],
+    "val_auc": 0.6623641304347826,
+    "val_loss": 0.7438170615679178,
+    "decision_threshold": 0.46976637840270996,
+    "val": {
+      "fixed_0_5": {
+        "auc": 0.6623641304347826,
+        "acc": 0.6282051282051282,
+        "bacc": 0.6419836956521738,
+        "sensitivity": 0.71875,
+        "specificity": 0.5652173913043478,
+        "f1": 0.6133333333333333,
+        "precision": 0.5348837209302325
+      },
+      "dynamic": {
+        "auc": 0.6623641304347826,
+        "acc": 0.6410256410256411,
+        "bacc": 0.6623641304347826,
+        "sensitivity": 0.78125,
+        "specificity": 0.5434782608695652,
+        "f1": 0.6410256410256411,
+        "precision": 0.5434782608695652
+      }
+    }
+  }
+]

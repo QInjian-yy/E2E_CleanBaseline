@@ -1,0 +1,51 @@
+{
+  "fold": 1,
+  "best_epoch": 20,
+  "epochs_ran": 32,
+  "early_stopped": true,
+  "parameters": {
+    "encoder": {
+      "total": 27820128,
+      "trainable": 15470592
+    },
+    "mil": {
+      "total": 266849,
+      "trainable": 266849
+    },
+    "model": {
+      "total": 28086977,
+      "trainable": 15737441
+    }
+  },
+  "train_class_counts": [
+    139,
+    96
+  ],
+  "class_weights": [
+    0.8170212765957447,
+    1.1829787234042555
+  ],
+  "val_auc": 0.7054521276595745,
+  "val_loss": 0.7126866032051135,
+  "decision_threshold": 0.6797402799129486,
+  "val": {
+    "fixed_0_5": {
+      "auc": 0.7054521276595745,
+      "acc": 0.620253164556962,
+      "bacc": 0.6309840425531915,
+      "sensitivity": 0.6875,
+      "specificity": 0.574468085106383,
+      "f1": 0.5945945945945946,
+      "precision": 0.5238095238095238
+    },
+    "dynamic": {
+      "auc": 0.7054521276595745,
+      "acc": 0.7215189873417721,
+      "bacc": 0.7011303191489362,
+      "sensitivity": 0.59375,
+      "specificity": 0.8085106382978723,
+      "f1": 0.6333333333333333,
+      "precision": 0.6785714285714286
+    }
+  }
+}

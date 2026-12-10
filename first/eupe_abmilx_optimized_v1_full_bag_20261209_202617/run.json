@@ -1,0 +1,151 @@
+{
+  "experiment": "eupe_abmilx_optimized_v1",
+  "config": {
+    "seed": 1,
+    "epochs": 300,
+    "min_epochs": 5,
+    "early_stopping_patience": 12,
+    "early_stopping_min_delta": 0.001,
+    "encoder_lr": 2.5e-06,
+    "head_lr": 0.0002,
+    "weight_decay": 0.01,
+    "label_smoothing": 0.1,
+    "plateau": {
+      "mode": "min",
+      "factor": 0.5,
+      "patience": 4,
+      "min_lr": 1e-06,
+      "threshold": 0.0001,
+      "threshold_mode": "rel",
+      "cooldown": 0,
+      "eps": 1e-08
+    },
+    "encoder_chunk_size": null,
+    "precision": "bf16",
+    "augmentation": {
+      "enabled": true,
+      "horizontal_flip": 0.5,
+      "vertical_flip": 0.5,
+      "rotation90": true,
+      "brightness": 0.15,
+      "contrast": 0.15,
+      "saturation": 0.1,
+      "hue": 0.01
+    }
+  },
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "data": {
+    "protocol": {
+      "path": "/home/ubuntu/projects/E2E_CleanBaseline/protocol/protocol.json",
+      "sha256": "37c2e2482f2fa507aa4b0f0270582f21af29f4d8d010635e16b4b8040debc70b"
+    },
+    "source_index": {
+      "path": "/home/ubuntu/projects/E2E_CleanBaseline/protocol/dataset_sources.json",
+      "sha256": "1375e26dcab1074ad8896bb2ad8a971b08768d12f9e8f53a42f960369ee3d9ca"
+    },
+    "labels": {
+      "path": "/home/ubuntu/projects/E2E_CleanBaseline/protocol/labels_all.csv",
+      "sha256": "133fa8c99da06120dc9e3e53d4ba78c8fc4db8979b5372f7efc63b2d87f92bb4"
+    },
+    "split_0": {
+      "path": "/home/ubuntu/projects/E2E_CleanBaseline/protocol/splits_5fold_0.csv",
+      "sha256": "0a3ee9dd7f76e94817ff6cb928778c719659930b71665558f6a2d073e654ff65"
+    },
+    "split_1": {
+      "path": "/home/ubuntu/projects/E2E_CleanBaseline/protocol/splits_5fold_1.csv",
+      "sha256": "c1daf3740ee327bb149cd2a2bc1738b2eaf810c19630741f1ecb31427b05a79d"
+    },
+    "split_2": {
+      "path": "/home/ubuntu/projects/E2E_CleanBaseline/protocol/splits_5fold_2.csv",
+      "sha256": "92ece09be0ecb79ffbaeb7d6242eabebd7e820e453886b91eef7ab6a160cea94"
+    },
+    "split_3": {
+      "path": "/home/ubuntu/projects/E2E_CleanBaseline/protocol/splits_5fold_3.csv",
+      "sha256": "57a416854927e672dcf9defac1408315e99795b1afb0ca63365bc04c7b8a246f"
+    },
+    "split_4": {
+      "path": "/home/ubuntu/projects/E2E_CleanBaseline/protocol/splits_5fold_4.csv",
+      "sha256": "5a73dc8f8d77824310e3f4111141ef626320de6cc3e8a01f5e83ba21b7dcbff9"
+    },
+    "official_train_manifest": {
+      "path": "/data/CAMELYON16/c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_train/Manifests/patch_manifest.csv",
+      "sha256": "b93c01f83d2c5b8271181d202748ab6facd9312765e39e00b8204b6cf8b5e3e0",
+      "data_root": "/data/CAMELYON16/c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_train"
+    },
+    "official_train_verification": {
+      "path": "/data/CAMELYON16/c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_train/verification/report.json",
+      "sha256": "2d837488b58a835dc5f37ec2d3c1857014b7513351218450b1481c8d8528f516"
+    },
+    "official_test_manifest": {
+      "path": "/data/CAMELYON16/c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_test/manifests/patch_manifest.csv",
+      "sha256": "9b2f7296309fb2486233d8e495a1e9de04cfcd9d46315b4a0cb7d762d9d23e95",
+      "data_root": "/data/CAMELYON16/c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_test"
+    },
+    "official_test_verification": {
+      "path": "/data/CAMELYON16/c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_test/verification/report.json",
+      "sha256": "418be9248489ce454536e48d572ef2be0584cf052f9a57b2e6036c0f975c5bbf"
+    }
+  },
+  "official_models": {
+    "eupe_commit": "f6cdf04d82b97009941a27e9bed3ca17ac7e0366",
+    "eupe_weight_url": "https://huggingface.co/facebook/EUPE-ConvNeXt-T/resolve/d500fe603e80e843ff492f9f1dad77c3158a84b9/EUPE-ConvNeXt-T.pt",
+    "eupe_weight_revision": "d500fe603e80e843ff492f9f1dad77c3158a84b9",
+    "eupe_weight_sha256": "72f37eacd46cb7b4378ebcdb17de8710adbe5e8ae3c04448654a0d1b1c912b45",
+    "abmilx_commit": "cb0fd82b37f5b7efa65a831e61600d470a025d71",
+    "abmilx_kwargs": {
+      "inner_dim": 256,
+      "n_heads": 8,
+      "mil_norm": "ln",
+      "mil_bias": false,
+      "act": "gelu",
+      "dropout": 0.25,
+      "attn_type": "mlp",
+      "attn_plus": true,
+      "sdpa_type": "torch"
+    },
+    "classes": 2
+  },
+  "encoder_trainable": [
+    "downsample_layers.3",
+    "stages.3"
+  ],
+  "readout_layer_norm_trainable": false,
+  "optimizer": {
+    "name": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "decay_ndim_gt": 1
+  },
+  "loss": {
+    "type": "cross_entropy",
+    "class_weight": "balanced_train_only",
+    "reduction": "mean"
+  },
+  "scheduler_monitor": "val_loss",
+  "checkpoint_monitor": "val_auc",
+  "environment": {
+    "python": "3.10.22",
+    "packages": {
+      "torch": "2.4.1+cu121",
+      "torchvision": "0.19.1+cu121",
+      "numpy": "1.26.4",
+      "Pillow": "11.3.0",
+      "PyYAML": "6.0.2",
+      "scikit-learn": "1.6.1",
+      "timm": "0.9.8",
+      "einops": "0.8.1"
+    },
+    "device": "cuda:0",
+    "cuda_build": "12.1",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  }
+}
