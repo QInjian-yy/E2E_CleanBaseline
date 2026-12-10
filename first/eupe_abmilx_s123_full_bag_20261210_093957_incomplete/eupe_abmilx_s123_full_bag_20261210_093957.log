@@ -1,0 +1,545 @@
+[launch] 2026-12-10T09:39:57+08:00
+[git] 24c14c3722e653cfce77851be1560cba0d49cc47
+[config] config.yaml
+EUPE pretrained: all backbone keys loaded, 8 distillation projector keys unused
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 1, "train_loss": 0.9157262488556395, "val_loss": 0.9399098388001889, "val": {"auc": 0.4391622340425532, "acc": 0.4050632911392405, "bacc": 0.5, "sensitivity": 1.0, "specificity": 0.0, "f1": 0.5765765765765766}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 2, "train_loss": 0.7262376088775315, "val_loss": 0.713071433049214, "val": {"auc": 0.5525265957446808, "acc": 0.4050632911392405, "bacc": 0.5, "sensitivity": 1.0, "specificity": 0.0, "f1": 0.5765765765765766}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 3, "train_loss": 0.7331987307485888, "val_loss": 0.717544410802141, "val": {"auc": 0.5738031914893618, "acc": 0.4177215189873418, "bacc": 0.5106382978723404, "sensitivity": 1.0, "specificity": 0.02127659574468085, "f1": 0.5818181818181818}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 4, "train_loss": 0.7267585032445899, "val_loss": 0.7053593412230287, "val": {"auc": 0.5877659574468085, "acc": 0.5949367088607594, "bacc": 0.5, "sensitivity": 0.0, "specificity": 1.0, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 5, "train_loss": 0.6931508234623125, "val_loss": 0.6835507833504979, "val": {"auc": 0.6183510638297872, "acc": 0.5443037974683544, "bacc": 0.5372340425531915, "sensitivity": 0.5, "specificity": 0.574468085106383, "f1": 0.47058823529411764}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 6, "train_loss": 0.7049461271676977, "val_loss": 0.7010735197912289, "val": {"auc": 0.6469414893617021, "acc": 0.5949367088607594, "bacc": 0.5, "sensitivity": 0.0, "specificity": 1.0, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 7, "train_loss": 0.7032830921648923, "val_loss": 0.6672814314878439, "val": {"auc": 0.6276595744680851, "acc": 0.569620253164557, "bacc": 0.5136303191489362, "sensitivity": 0.21875, "specificity": 0.8085106382978723, "f1": 0.2916666666666667}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 8, "train_loss": 0.6942361424661289, "val_loss": 0.7290149459355995, "val": {"auc": 0.5861037234042553, "acc": 0.4936708860759494, "bacc": 0.574468085106383, "sensitivity": 1.0, "specificity": 0.14893617021276595, "f1": 0.6153846153846154}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 9, "train_loss": 0.6968888541904547, "val_loss": 0.6596512609644781, "val": {"auc": 0.6259973404255319, "acc": 0.6075949367088608, "bacc": 0.515625, "sensitivity": 0.03125, "specificity": 1.0, "f1": 0.06060606060606061}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 10, "train_loss": 0.6831785796557442, "val_loss": 0.7207737727255761, "val": {"auc": 0.6599069148936171, "acc": 0.4177215189873418, "bacc": 0.5106382978723404, "sensitivity": 1.0, "specificity": 0.02127659574468085, "f1": 0.5818181818181818}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 11, "train_loss": 0.6654868438776772, "val_loss": 0.6475481573916688, "val": {"auc": 0.6303191489361701, "acc": 0.620253164556962, "bacc": 0.5412234042553192, "sensitivity": 0.125, "specificity": 0.9574468085106383, "f1": 0.21052631578947367}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 12, "train_loss": 0.6611523632023294, "val_loss": 0.710623367677761, "val": {"auc": 0.6685505319148937, "acc": 0.620253164556962, "bacc": 0.5412234042553192, "sensitivity": 0.125, "specificity": 0.9574468085106383, "f1": 0.21052631578947367}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 13, "train_loss": 0.6637815338385812, "val_loss": 0.6424818125706685, "val": {"auc": 0.631316489361702, "acc": 0.6455696202531646, "bacc": 0.5774601063829787, "sensitivity": 0.21875, "specificity": 0.9361702127659575, "f1": 0.3333333333333333}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 14, "train_loss": 0.6445839587220196, "val_loss": 0.73887494574242, "val": {"auc": 0.581781914893617, "acc": 0.4936708860759494, "bacc": 0.5545212765957447, "sensitivity": 0.875, "specificity": 0.23404255319148937, "f1": 0.5833333333333334}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 15, "train_loss": 0.6397884764345521, "val_loss": 0.6672161262058005, "val": {"auc": 0.6429521276595744, "acc": 0.6075949367088608, "bacc": 0.5255984042553192, "sensitivity": 0.09375, "specificity": 0.9574468085106383, "f1": 0.16216216216216217}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 16, "train_loss": 0.648773811568143, "val_loss": 0.83337290457721, "val": {"auc": 0.6542553191489361, "acc": 0.6075949367088608, "bacc": 0.515625, "sensitivity": 0.03125, "specificity": 1.0, "f1": 0.06060606060606061}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 17, "train_loss": 0.6228189890793825, "val_loss": 0.6278833190474329, "val": {"auc": 0.7101063829787233, "acc": 0.6708860759493671, "bacc": 0.663563829787234, "sensitivity": 0.625, "specificity": 0.7021276595744681, "f1": 0.6060606060606061}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 18, "train_loss": 0.5801903227486221, "val_loss": 0.7939423037857949, "val": {"auc": 0.6655585106382979, "acc": 0.5949367088607594, "bacc": 0.5, "sensitivity": 0.0, "specificity": 1.0, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 19, "train_loss": 0.5979818106802591, "val_loss": 0.6067218275009831, "val": {"auc": 0.7160904255319149, "acc": 0.6329113924050633, "bacc": 0.5867686170212766, "sensitivity": 0.34375, "specificity": 0.8297872340425532, "f1": 0.43137254901960786}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 20, "train_loss": 0.5761918697735073, "val_loss": 0.6662277387384372, "val": {"auc": 0.65625, "acc": 0.6455696202531646, "bacc": 0.5674867021276595, "sensitivity": 0.15625, "specificity": 0.9787234042553191, "f1": 0.2631578947368421}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 21, "train_loss": 0.5455911865406591, "val_loss": 0.6464635607185243, "val": {"auc": 0.6672207446808511, "acc": 0.5822784810126582, "bacc": 0.48936170212765956, "sensitivity": 0.0, "specificity": 0.9787234042553191, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 22, "train_loss": 0.5170227915849694, "val_loss": 0.8405868562256705, "val": {"auc": 0.5994015957446809, "acc": 0.6329113924050633, "bacc": 0.5618351063829787, "sensitivity": 0.1875, "specificity": 0.9361702127659575, "f1": 0.2926829268292683}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 23, "train_loss": 0.5305482307744954, "val_loss": 0.6886909868851115, "val": {"auc": 0.6648936170212767, "acc": 0.5822784810126582, "bacc": 0.5841090425531915, "sensitivity": 0.59375, "specificity": 0.574468085106383, "f1": 0.5352112676056338}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 24, "train_loss": 0.42636291126294407, "val_loss": 0.7084384964826175, "val": {"auc": 0.6795212765957447, "acc": 0.6455696202531646, "bacc": 0.6123670212765957, "sensitivity": 0.4375, "specificity": 0.7872340425531915, "f1": 0.5}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 25, "train_loss": 0.43194760620481554, "val_loss": 0.6782833874414239, "val": {"auc": 0.679188829787234, "acc": 0.6455696202531646, "bacc": 0.6173537234042553, "sensitivity": 0.46875, "specificity": 0.7659574468085106, "f1": 0.5172413793103449}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 26, "train_loss": 0.3380836356666543, "val_loss": 1.2471208519860808, "val": {"auc": 0.6795212765957446, "acc": 0.5569620253164557, "bacc": 0.6226728723404256, "sensitivity": 0.96875, "specificity": 0.2765957446808511, "f1": 0.6391752577319587}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 27, "train_loss": 0.34510296127898027, "val_loss": 0.7647508214341323, "val": {"auc": 0.6858377659574468, "acc": 0.6708860759493671, "bacc": 0.6585771276595744, "sensitivity": 0.59375, "specificity": 0.723404255319149, "f1": 0.59375}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 28, "train_loss": 0.35025806112685515, "val_loss": 0.7687212433931241, "val": {"auc": 0.679188829787234, "acc": 0.6582278481012658, "bacc": 0.6379654255319149, "sensitivity": 0.53125, "specificity": 0.7446808510638298, "f1": 0.5573770491803278}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 29, "train_loss": 0.2544995362148842, "val_loss": 0.7819231297655762, "val": {"auc": 0.6592420212765957, "acc": 0.6582278481012658, "bacc": 0.6529255319148937, "sensitivity": 0.625, "specificity": 0.6808510638297872, "f1": 0.5970149253731343}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 30, "train_loss": 0.18422491131164184, "val_loss": 1.1928227293152949, "val": {"auc": 0.6349734042553191, "acc": 0.5949367088607594, "bacc": 0.5897606382978724, "sensitivity": 0.5625, "specificity": 0.6170212765957447, "f1": 0.5294117647058824}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 31, "train_loss": 0.22960149827823612, "val_loss": 1.20632644339805, "val": {"auc": 0.6346409574468085, "acc": 0.6582278481012658, "bacc": 0.613031914893617, "sensitivity": 0.375, "specificity": 0.851063829787234, "f1": 0.47058823529411764}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 32, "train_loss": 0.2128056601597209, "val_loss": 1.0176253224475473, "val": {"auc": 0.6396276595744681, "acc": 0.6582278481012658, "bacc": 0.6329787234042553, "sensitivity": 0.5, "specificity": 0.7659574468085106, "f1": 0.5423728813559322}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 33, "train_loss": 0.16403966295359368, "val_loss": 1.0023349363436405, "val": {"auc": 0.6685505319148937, "acc": 0.6582278481012658, "bacc": 0.6379654255319149, "sensitivity": 0.53125, "specificity": 0.7446808510638298, "f1": 0.5573770491803278}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 34, "train_loss": 0.18648306252872332, "val_loss": 0.9975890656132833, "val": {"auc": 0.7081117021276596, "acc": 0.620253164556962, "bacc": 0.6060505319148937, "sensitivity": 0.53125, "specificity": 0.6808510638297872, "f1": 0.53125}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 35, "train_loss": 0.1261458568360159, "val_loss": 1.6237017664735285, "val": {"auc": 0.7204122340425532, "acc": 0.6455696202531646, "bacc": 0.5824468085106382, "sensitivity": 0.25, "specificity": 0.9148936170212766, "f1": 0.36363636363636365}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 36, "train_loss": 0.15457378598324278, "val_loss": 1.4453091597707854, "val": {"auc": 0.65625, "acc": 0.5822784810126582, "bacc": 0.554188829787234, "sensitivity": 0.40625, "specificity": 0.7021276595744681, "f1": 0.4406779661016949}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 37, "train_loss": 0.1887237113573902, "val_loss": 1.0284249904015488, "val": {"auc": 0.7047872340425532, "acc": 0.6835443037974683, "bacc": 0.6841755319148937, "sensitivity": 0.6875, "specificity": 0.6808510638297872, "f1": 0.6376811594202898}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 38, "train_loss": 0.20178138208187277, "val_loss": 1.0271354857824826, "val": {"auc": 0.6898271276595744, "acc": 0.6329113924050633, "bacc": 0.6216755319148937, "sensitivity": 0.5625, "specificity": 0.6808510638297872, "f1": 0.5538461538461539}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 39, "train_loss": 0.12209721405579947, "val_loss": 1.4708444321740093, "val": {"auc": 0.6549202127659575, "acc": 0.620253164556962, "bacc": 0.5811170212765957, "sensitivity": 0.375, "specificity": 0.7872340425531915, "f1": 0.4444444444444444}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 40, "train_loss": 0.1031612015131706, "val_loss": 1.4854720770950574, "val": {"auc": 0.6223404255319148, "acc": 0.6329113924050633, "bacc": 0.581781914893617, "sensitivity": 0.3125, "specificity": 0.851063829787234, "f1": 0.40816326530612246}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 41, "train_loss": 0.08138530247944831, "val_loss": 1.4023688129573317, "val": {"auc": 0.6815159574468085, "acc": 0.620253164556962, "bacc": 0.6110372340425532, "sensitivity": 0.5625, "specificity": 0.6595744680851063, "f1": 0.5454545454545454}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 42, "train_loss": 0.10907650607477642, "val_loss": 1.3428287865279782, "val": {"auc": 0.6775265957446809, "acc": 0.620253164556962, "bacc": 0.5811170212765957, "sensitivity": 0.375, "specificity": 0.7872340425531915, "f1": 0.4444444444444444}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 43, "train_loss": 0.14317098391606994, "val_loss": 1.352832933401041, "val": {"auc": 0.6529255319148936, "acc": 0.6329113924050633, "bacc": 0.6017287234042553, "sensitivity": 0.4375, "specificity": 0.7659574468085106, "f1": 0.49122807017543857}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 44, "train_loss": 0.08008132607713636, "val_loss": 1.4693151928165864, "val": {"auc": 0.7107712765957447, "acc": 0.6075949367088608, "bacc": 0.6203457446808511, "sensitivity": 0.6875, "specificity": 0.5531914893617021, "f1": 0.5866666666666667}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 45, "train_loss": 0.13395218699989814, "val_loss": 1.4448682049495098, "val": {"auc": 0.6609042553191489, "acc": 0.6708860759493671, "bacc": 0.6386303191489362, "sensitivity": 0.46875, "specificity": 0.8085106382978723, "f1": 0.5357142857142857}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 46, "train_loss": 0.015131906892972277, "val_loss": 1.8303769874813192, "val": {"auc": 0.6875, "acc": 0.6582278481012658, "bacc": 0.6180186170212766, "sensitivity": 0.40625, "specificity": 0.8297872340425532, "f1": 0.49056603773584906}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 47, "train_loss": 0.0857702978909935, "val_loss": 1.5589094738890845, "val": {"auc": 0.6612367021276595, "acc": 0.620253164556962, "bacc": 0.5910904255319149, "sensitivity": 0.4375, "specificity": 0.7446808510638298, "f1": 0.4827586206896552}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 48, "train_loss": 0.08225511539435733, "val_loss": 1.5160895150578584, "val": {"auc": 0.6635638297872342, "acc": 0.620253164556962, "bacc": 0.5910904255319149, "sensitivity": 0.4375, "specificity": 0.7446808510638298, "f1": 0.4827586206896552}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 49, "train_loss": 0.023622452811538634, "val_loss": 1.8734566226693852, "val": {"auc": 0.6456117021276596, "acc": 0.6329113924050633, "bacc": 0.6067154255319149, "sensitivity": 0.46875, "specificity": 0.7446808510638298, "f1": 0.5084745762711864}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 0, "epoch": 50, "train_loss": 0.12052884702762963, "val_loss": 1.639990824617201, "val": {"auc": 0.6735372340425532, "acc": 0.6329113924050633, "bacc": 0.6017287234042553, "sensitivity": 0.4375, "specificity": 0.7659574468085106, "f1": 0.49122807017543857}}
+EUPE pretrained: all backbone keys loaded, 8 distillation projector keys unused
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 1, "train_loss": 0.8526974060404253, "val_loss": 0.8070546373536315, "val": {"auc": 0.526595744680851, "acc": 0.4050632911392405, "bacc": 0.5, "sensitivity": 1.0, "specificity": 0.0, "f1": 0.5765765765765766}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 2, "train_loss": 0.747297187751912, "val_loss": 0.7152521632894685, "val": {"auc": 0.6013962765957448, "acc": 0.5949367088607594, "bacc": 0.5, "sensitivity": 0.0, "specificity": 1.0, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 3, "train_loss": 0.7030005909661029, "val_loss": 0.7870313951486274, "val": {"auc": 0.566156914893617, "acc": 0.4050632911392405, "bacc": 0.5, "sensitivity": 1.0, "specificity": 0.0, "f1": 0.5765765765765766}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 4, "train_loss": 0.7179301856680119, "val_loss": 0.6737145287326619, "val": {"auc": 0.5761303191489361, "acc": 0.5949367088607594, "bacc": 0.5, "sensitivity": 0.0, "specificity": 1.0, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 5, "train_loss": 0.6899994732217586, "val_loss": 0.8002233912673178, "val": {"auc": 0.6426196808510638, "acc": 0.4050632911392405, "bacc": 0.5, "sensitivity": 1.0, "specificity": 0.0, "f1": 0.5765765765765766}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 6, "train_loss": 0.6841412284272782, "val_loss": 0.6585751737974868, "val": {"auc": 0.6439494680851063, "acc": 0.6455696202531646, "bacc": 0.5724734042553192, "sensitivity": 0.1875, "specificity": 0.9574468085106383, "f1": 0.3}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 7, "train_loss": 0.6999033564265739, "val_loss": 0.6680468343481233, "val": {"auc": 0.6120345744680851, "acc": 0.569620253164557, "bacc": 0.5634973404255319, "sensitivity": 0.53125, "specificity": 0.5957446808510638, "f1": 0.5}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 8, "train_loss": 0.6543173136863303, "val_loss": 0.9560589843630036, "val": {"auc": 0.5751329787234043, "acc": 0.5949367088607594, "bacc": 0.5, "sensitivity": 0.0, "specificity": 1.0, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 9, "train_loss": 0.7110823166814256, "val_loss": 0.6923718224220639, "val": {"auc": 0.6269946808510638, "acc": 0.5949367088607594, "bacc": 0.5, "sensitivity": 0.0, "specificity": 1.0, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 10, "train_loss": 0.6490591372264193, "val_loss": 1.0246489415051345, "val": {"auc": 0.6595744680851063, "acc": 0.5949367088607594, "bacc": 0.5, "sensitivity": 0.0, "specificity": 1.0, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 11, "train_loss": 0.6482396626131649, "val_loss": 0.6498765628549117, "val": {"auc": 0.6343085106382979, "acc": 0.620253164556962, "bacc": 0.601063829787234, "sensitivity": 0.5, "specificity": 0.7021276595744681, "f1": 0.5161290322580645}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 12, "train_loss": 0.659032268976753, "val_loss": 0.6353157639880723, "val": {"auc": 0.7021276595744681, "acc": 0.569620253164557, "bacc": 0.5934175531914894, "sensitivity": 0.71875, "specificity": 0.46808510638297873, "f1": 0.575}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 13, "train_loss": 0.6549200714744152, "val_loss": 0.7197882456563508, "val": {"auc": 0.7027925531914894, "acc": 0.5949367088607594, "bacc": 0.5, "sensitivity": 0.0, "specificity": 1.0, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 14, "train_loss": 0.5946712935224493, "val_loss": 0.7618616905086969, "val": {"auc": 0.6349734042553191, "acc": 0.5063291139240507, "bacc": 0.5402260638297872, "sensitivity": 0.71875, "specificity": 0.3617021276595745, "f1": 0.5411764705882353}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 15, "train_loss": 0.6139103943799862, "val_loss": 0.6321256225810775, "val": {"auc": 0.6715425531914894, "acc": 0.5569620253164557, "bacc": 0.5628324468085106, "sensitivity": 0.59375, "specificity": 0.5319148936170213, "f1": 0.5205479452054794}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 16, "train_loss": 0.5888307483264918, "val_loss": 0.9040806596845247, "val": {"auc": 0.6382978723404256, "acc": 0.6329113924050633, "bacc": 0.546875, "sensitivity": 0.09375, "specificity": 1.0, "f1": 0.17142857142857143}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 17, "train_loss": 0.6133598692933138, "val_loss": 0.6685932428116286, "val": {"auc": 0.604720744680851, "acc": 0.6075949367088608, "bacc": 0.5704787234042553, "sensitivity": 0.375, "specificity": 0.7659574468085106, "f1": 0.43636363636363634}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 18, "train_loss": 0.549727070282035, "val_loss": 0.5928947279536272, "val": {"auc": 0.7460106382978723, "acc": 0.6835443037974683, "bacc": 0.6742021276595744, "sensitivity": 0.625, "specificity": 0.723404255319149, "f1": 0.6153846153846154}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 19, "train_loss": 0.5903096827658567, "val_loss": 0.6541114403288576, "val": {"auc": 0.6825132978723405, "acc": 0.7088607594936709, "bacc": 0.640625, "sensitivity": 0.28125, "specificity": 1.0, "f1": 0.43902439024390244}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 20, "train_loss": 0.5559394755316502, "val_loss": 0.6360316435936131, "val": {"auc": 0.7333776595744681, "acc": 0.7341772151898734, "bacc": 0.7117686170212766, "sensitivity": 0.59375, "specificity": 0.8297872340425532, "f1": 0.6440677966101694}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 21, "train_loss": 0.47940059471751584, "val_loss": 0.7222657428252734, "val": {"auc": 0.7539893617021277, "acc": 0.6329113924050633, "bacc": 0.6466090425531915, "sensitivity": 0.71875, "specificity": 0.574468085106383, "f1": 0.6133333333333333}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 22, "train_loss": 0.5207259220083521, "val_loss": 0.655068494703715, "val": {"auc": 0.7154255319148936, "acc": 0.5949367088607594, "bacc": 0.6146941489361701, "sensitivity": 0.71875, "specificity": 0.5106382978723404, "f1": 0.5897435897435898}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 23, "train_loss": 0.5019733155764233, "val_loss": 1.0881337338669486, "val": {"auc": 0.6409574468085106, "acc": 0.6962025316455697, "bacc": 0.625, "sensitivity": 0.25, "specificity": 1.0, "f1": 0.4}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 24, "train_loss": 0.531364669613887, "val_loss": 0.6795445357013163, "val": {"auc": 0.6901595744680852, "acc": 0.620253164556962, "bacc": 0.6160239361702128, "sensitivity": 0.59375, "specificity": 0.6382978723404256, "f1": 0.5588235294117647}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 25, "train_loss": 0.4145397713017759, "val_loss": 1.0334989875103744, "val": {"auc": 0.7217420212765957, "acc": 0.7215189873417721, "bacc": 0.65625, "sensitivity": 0.3125, "specificity": 1.0, "f1": 0.47619047619047616}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 26, "train_loss": 0.3902514687748911, "val_loss": 0.704157758672144, "val": {"auc": 0.7200797872340426, "acc": 0.569620253164557, "bacc": 0.5784574468085106, "sensitivity": 0.625, "specificity": 0.5319148936170213, "f1": 0.5405405405405406}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 27, "train_loss": 0.47582874051756546, "val_loss": 0.6148580604975548, "val": {"auc": 0.7483377659574467, "acc": 0.620253164556962, "bacc": 0.6259973404255319, "sensitivity": 0.65625, "specificity": 0.5957446808510638, "f1": 0.5833333333333334}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 28, "train_loss": 0.34586692888889103, "val_loss": 0.8977339837075318, "val": {"auc": 0.5232712765957447, "acc": 0.5569620253164557, "bacc": 0.5129654255319149, "sensitivity": 0.28125, "specificity": 0.7446808510638298, "f1": 0.33962264150943394}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 29, "train_loss": 0.3476480880942, "val_loss": 0.9854687657606968, "val": {"auc": 0.6176861702127661, "acc": 0.5949367088607594, "bacc": 0.5897606382978724, "sensitivity": 0.5625, "specificity": 0.6170212765957447, "f1": 0.5294117647058824}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 30, "train_loss": 0.3933272511746141, "val_loss": 0.7396410113549423, "val": {"auc": 0.7586436170212767, "acc": 0.6835443037974683, "bacc": 0.6891622340425532, "sensitivity": 0.71875, "specificity": 0.6595744680851063, "f1": 0.647887323943662}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 31, "train_loss": 0.24508081788072617, "val_loss": 1.152707374853809, "val": {"auc": 0.7855718085106383, "acc": 0.7721518987341772, "bacc": 0.7237367021276595, "sensitivity": 0.46875, "specificity": 0.9787234042553191, "f1": 0.625}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 32, "train_loss": 0.3043683693797264, "val_loss": 0.9386153596050336, "val": {"auc": 0.6502659574468086, "acc": 0.5443037974683544, "bacc": 0.5571808510638298, "sensitivity": 0.625, "specificity": 0.48936170212765956, "f1": 0.5263157894736842}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 33, "train_loss": 0.30482215132506096, "val_loss": 0.8032562074098955, "val": {"auc": 0.7240691489361702, "acc": 0.6582278481012658, "bacc": 0.6579122340425532, "sensitivity": 0.65625, "specificity": 0.6595744680851063, "f1": 0.6086956521739131}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 34, "train_loss": 0.2850695763057453, "val_loss": 1.069848930419539, "val": {"auc": 0.6771941489361701, "acc": 0.6075949367088608, "bacc": 0.6353058510638298, "sensitivity": 0.78125, "specificity": 0.48936170212765956, "f1": 0.6172839506172839}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 35, "train_loss": 0.2831240108365567, "val_loss": 0.7635936716840753, "val": {"auc": 0.772938829787234, "acc": 0.7721518987341772, "bacc": 0.7287234042553192, "sensitivity": 0.5, "specificity": 0.9574468085106383, "f1": 0.64}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 36, "train_loss": 0.1594445247801714, "val_loss": 1.006225766560661, "val": {"auc": 0.7566489361702129, "acc": 0.6835443037974683, "bacc": 0.679188829787234, "sensitivity": 0.65625, "specificity": 0.7021276595744681, "f1": 0.6268656716417911}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 37, "train_loss": 0.21646712523692588, "val_loss": 1.012874330926934, "val": {"auc": 0.7603058510638298, "acc": 0.7088607594936709, "bacc": 0.7004654255319149, "sensitivity": 0.65625, "specificity": 0.7446808510638298, "f1": 0.6461538461538462}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 38, "train_loss": 0.22675827987162306, "val_loss": 1.0145675200150022, "val": {"auc": 0.7380319148936171, "acc": 0.6962025316455697, "bacc": 0.659906914893617, "sensitivity": 0.46875, "specificity": 0.851063829787234, "f1": 0.5555555555555556}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 39, "train_loss": 0.1861313181341331, "val_loss": 0.9197841778989215, "val": {"auc": 0.7360372340425533, "acc": 0.6962025316455697, "bacc": 0.6748670212765957, "sensitivity": 0.5625, "specificity": 0.7872340425531915, "f1": 0.6}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 40, "train_loss": 0.18400318760214818, "val_loss": 1.1489221473408249, "val": {"auc": 0.7842420212765957, "acc": 0.6075949367088608, "bacc": 0.6452792553191489, "sensitivity": 0.84375, "specificity": 0.44680851063829785, "f1": 0.6352941176470588}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 41, "train_loss": 0.1658111922774443, "val_loss": 1.219666171750817, "val": {"auc": 0.6003989361702128, "acc": 0.5443037974683544, "bacc": 0.5272606382978724, "sensitivity": 0.4375, "specificity": 0.6170212765957447, "f1": 0.4375}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 42, "train_loss": 0.15008299964205812, "val_loss": 1.381330225271575, "val": {"auc": 0.7450132978723404, "acc": 0.6075949367088608, "bacc": 0.6253324468085106, "sensitivity": 0.71875, "specificity": 0.5319148936170213, "f1": 0.5974025974025974}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 43, "train_loss": 0.14698208229089876, "val_loss": 1.3396740962142055, "val": {"auc": 0.7443484042553191, "acc": 0.5316455696202531, "bacc": 0.5814494680851063, "sensitivity": 0.84375, "specificity": 0.3191489361702128, "f1": 0.5934065934065934}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 44, "train_loss": 0.20417585606695615, "val_loss": 0.9338538935662194, "val": {"auc": 0.6602393617021277, "acc": 0.6708860759493671, "bacc": 0.6535904255319149, "sensitivity": 0.5625, "specificity": 0.7446808510638298, "f1": 0.5806451612903226}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 45, "train_loss": 0.143073082275151, "val_loss": 1.0785804805773411, "val": {"auc": 0.7367021276595744, "acc": 0.6835443037974683, "bacc": 0.6891622340425532, "sensitivity": 0.71875, "specificity": 0.6595744680851063, "f1": 0.647887323943662}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 46, "train_loss": 0.12613522586357925, "val_loss": 0.9520842367791938, "val": {"auc": 0.7972074468085106, "acc": 0.6962025316455697, "bacc": 0.7097739361702128, "sensitivity": 0.78125, "specificity": 0.6382978723404256, "f1": 0.6756756756756757}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 47, "train_loss": 0.11146799404853656, "val_loss": 0.7332874920820693, "val": {"auc": 0.8008643617021276, "acc": 0.7848101265822784, "bacc": 0.7593085106382979, "sensitivity": 0.625, "specificity": 0.8936170212765957, "f1": 0.7017543859649122}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 48, "train_loss": 0.07046199040731327, "val_loss": 1.085993890102548, "val": {"auc": 0.7686170212765958, "acc": 0.6708860759493671, "bacc": 0.6735372340425532, "sensitivity": 0.6875, "specificity": 0.6595744680851063, "f1": 0.6285714285714286}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 49, "train_loss": 0.06318029255061679, "val_loss": 1.72560523608317, "val": {"auc": 0.6998005319148936, "acc": 0.7088607594936709, "bacc": 0.6605718085106382, "sensitivity": 0.40625, "specificity": 0.9148936170212766, "f1": 0.5306122448979592}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 1, "epoch": 50, "train_loss": 0.20231450605888604, "val_loss": 0.7400407573465451, "val": {"auc": 0.7978723404255319, "acc": 0.7088607594936709, "bacc": 0.7154255319148937, "sensitivity": 0.75, "specificity": 0.6808510638297872, "f1": 0.676056338028169}}
+EUPE pretrained: all backbone keys loaded, 8 distillation projector keys unused
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 1, "train_loss": 0.8629601195335705, "val_loss": 0.8576718270778656, "val": {"auc": 0.46841755319148937, "acc": 0.4050632911392405, "bacc": 0.5, "sensitivity": 1.0, "specificity": 0.0, "f1": 0.5765765765765766}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 2, "train_loss": 0.7437028684514634, "val_loss": 0.7238502400585368, "val": {"auc": 0.5438829787234043, "acc": 0.5949367088607594, "bacc": 0.5, "sensitivity": 0.0, "specificity": 1.0, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 3, "train_loss": 0.724252794017183, "val_loss": 0.6714042451562761, "val": {"auc": 0.5880984042553192, "acc": 0.5949367088607594, "bacc": 0.5, "sensitivity": 0.0, "specificity": 1.0, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 4, "train_loss": 0.7037696615812626, "val_loss": 0.688282823638071, "val": {"auc": 0.4996675531914893, "acc": 0.5949367088607594, "bacc": 0.5, "sensitivity": 0.0, "specificity": 1.0, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 5, "train_loss": 0.6920980438273003, "val_loss": 0.7154747028894062, "val": {"auc": 0.5355718085106382, "acc": 0.43037974683544306, "bacc": 0.5162898936170213, "sensitivity": 0.96875, "specificity": 0.06382978723404255, "f1": 0.5794392523364486}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 6, "train_loss": 0.7037224478544073, "val_loss": 0.6814130786099012, "val": {"auc": 0.519281914893617, "acc": 0.5949367088607594, "bacc": 0.5049867021276595, "sensitivity": 0.03125, "specificity": 0.9787234042553191, "f1": 0.058823529411764705}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 7, "train_loss": 0.7005608373499931, "val_loss": 0.6836213275224348, "val": {"auc": 0.49468085106382975, "acc": 0.5949367088607594, "bacc": 0.5, "sensitivity": 0.0, "specificity": 1.0, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 8, "train_loss": 0.678144678711257, "val_loss": 0.6714013124568553, "val": {"auc": 0.5528590425531915, "acc": 0.5949367088607594, "bacc": 0.5249335106382979, "sensitivity": 0.15625, "specificity": 0.8936170212765957, "f1": 0.23809523809523808}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 9, "train_loss": 0.7041324111058357, "val_loss": 0.681504053028324, "val": {"auc": 0.5821143617021276, "acc": 0.5949367088607594, "bacc": 0.5, "sensitivity": 0.0, "specificity": 1.0, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 10, "train_loss": 0.6270909187483027, "val_loss": 0.7672983198603497, "val": {"auc": 0.5571808510638299, "acc": 0.5949367088607594, "bacc": 0.5149601063829787, "sensitivity": 0.09375, "specificity": 0.9361702127659575, "f1": 0.15789473684210525}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 11, "train_loss": 0.6730010126182373, "val_loss": 0.6749093615556065, "val": {"auc": 0.5678191489361702, "acc": 0.5822784810126582, "bacc": 0.5093085106382979, "sensitivity": 0.125, "specificity": 0.8936170212765957, "f1": 0.1951219512195122}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 12, "train_loss": 0.6472375443641175, "val_loss": 0.6748542170735854, "val": {"auc": 0.5950797872340425, "acc": 0.5822784810126582, "bacc": 0.5641622340425532, "sensitivity": 0.46875, "specificity": 0.6595744680851063, "f1": 0.47619047619047616}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 13, "train_loss": 0.6355235589034063, "val_loss": 0.922316580833985, "val": {"auc": 0.5987367021276596, "acc": 0.5949367088607594, "bacc": 0.5, "sensitivity": 0.0, "specificity": 1.0, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 14, "train_loss": 0.6264515908316095, "val_loss": 0.6853231159569342, "val": {"auc": 0.5009973404255319, "acc": 0.5063291139240507, "bacc": 0.5053191489361701, "sensitivity": 0.5, "specificity": 0.5106382978723404, "f1": 0.4507042253521127}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 15, "train_loss": 0.6239773235263977, "val_loss": 0.7339647851790054, "val": {"auc": 0.6070478723404255, "acc": 0.5189873417721519, "bacc": 0.5807845744680851, "sensitivity": 0.90625, "specificity": 0.2553191489361702, "f1": 0.6041666666666666}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 16, "train_loss": 0.6087472290315844, "val_loss": 0.687950562116914, "val": {"auc": 0.6216755319148937, "acc": 0.620253164556962, "bacc": 0.5910904255319149, "sensitivity": 0.4375, "specificity": 0.7446808510638298, "f1": 0.4827586206896552}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 17, "train_loss": 0.6206370503502957, "val_loss": 0.6754520149618576, "val": {"auc": 0.6070478723404256, "acc": 0.6075949367088608, "bacc": 0.5654920212765957, "sensitivity": 0.34375, "specificity": 0.7872340425531915, "f1": 0.41509433962264153}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 18, "train_loss": 0.5566009737511581, "val_loss": 0.7260036195769811, "val": {"auc": 0.6223404255319149, "acc": 0.620253164556962, "bacc": 0.5412234042553192, "sensitivity": 0.125, "specificity": 0.9574468085106383, "f1": 0.21052631578947367}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 19, "train_loss": 0.5391755690369656, "val_loss": 0.703747526769043, "val": {"auc": 0.6117021276595744, "acc": 0.5949367088607594, "bacc": 0.5598404255319149, "sensitivity": 0.375, "specificity": 0.7446808510638298, "f1": 0.42857142857142855}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 20, "train_loss": 0.5661826082736878, "val_loss": 0.7318856039355639, "val": {"auc": 0.6103723404255319, "acc": 0.5949367088607594, "bacc": 0.5897606382978724, "sensitivity": 0.5625, "specificity": 0.6170212765957447, "f1": 0.5294117647058824}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 21, "train_loss": 0.5184792257197687, "val_loss": 0.8105797324774645, "val": {"auc": 0.5887632978723404, "acc": 0.569620253164557, "bacc": 0.5285904255319149, "sensitivity": 0.3125, "specificity": 0.7446808510638298, "f1": 0.37037037037037035}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 22, "train_loss": 0.4134412443378638, "val_loss": 0.9532794998069014, "val": {"auc": 0.6110372340425532, "acc": 0.5949367088607594, "bacc": 0.5997340425531915, "sensitivity": 0.625, "specificity": 0.574468085106383, "f1": 0.5555555555555556}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 23, "train_loss": 0.46678304713878266, "val_loss": 0.8801667955512464, "val": {"auc": 0.6087101063829787, "acc": 0.620253164556962, "bacc": 0.6210106382978724, "sensitivity": 0.625, "specificity": 0.6170212765957447, "f1": 0.5714285714285714}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 24, "train_loss": 0.4175312621153856, "val_loss": 0.7270281813549514, "val": {"auc": 0.6402925531914894, "acc": 0.6075949367088608, "bacc": 0.5455452127659575, "sensitivity": 0.21875, "specificity": 0.8723404255319149, "f1": 0.3111111111111111}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 25, "train_loss": 0.4097979695821197, "val_loss": 0.9964032959858142, "val": {"auc": 0.6203457446808511, "acc": 0.5949367088607594, "bacc": 0.5249335106382979, "sensitivity": 0.15625, "specificity": 0.8936170212765957, "f1": 0.23809523809523808}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 26, "train_loss": 0.326737014158936, "val_loss": 1.8678612142309905, "val": {"auc": 0.5887632978723405, "acc": 0.5063291139240507, "bacc": 0.5601728723404256, "sensitivity": 0.84375, "specificity": 0.2765957446808511, "f1": 0.5806451612903226}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 27, "train_loss": 0.39499485381950744, "val_loss": 0.8730216505237313, "val": {"auc": 0.648936170212766, "acc": 0.6329113924050633, "bacc": 0.6216755319148937, "sensitivity": 0.5625, "specificity": 0.6808510638297872, "f1": 0.5538461538461539}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 28, "train_loss": 0.359678176033993, "val_loss": 0.8621770610699071, "val": {"auc": 0.6775265957446809, "acc": 0.620253164556962, "bacc": 0.5761303191489362, "sensitivity": 0.34375, "specificity": 0.8085106382978723, "f1": 0.4230769230769231}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 29, "train_loss": 0.2566581055295017, "val_loss": 0.7717263825372955, "val": {"auc": 0.694813829787234, "acc": 0.6582278481012658, "bacc": 0.6230053191489362, "sensitivity": 0.4375, "specificity": 0.8085106382978723, "f1": 0.509090909090909}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 30, "train_loss": 0.2896186498343168, "val_loss": 0.9734339023010232, "val": {"auc": 0.7204122340425532, "acc": 0.6455696202531646, "bacc": 0.5774601063829787, "sensitivity": 0.21875, "specificity": 0.9361702127659575, "f1": 0.3333333333333333}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 31, "train_loss": 0.25262984079177997, "val_loss": 1.0038178577378858, "val": {"auc": 0.6808510638297872, "acc": 0.6329113924050633, "bacc": 0.6067154255319149, "sensitivity": 0.46875, "specificity": 0.7446808510638298, "f1": 0.5084745762711864}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 32, "train_loss": 0.17967033187872383, "val_loss": 1.3160183037787279, "val": {"auc": 0.6599069148936171, "acc": 0.6329113924050633, "bacc": 0.6366356382978724, "sensitivity": 0.65625, "specificity": 0.6170212765957447, "f1": 0.5915492957746479}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 33, "train_loss": 0.1636309045771784, "val_loss": 1.551663168194058, "val": {"auc": 0.6499335106382979, "acc": 0.6455696202531646, "bacc": 0.6173537234042553, "sensitivity": 0.46875, "specificity": 0.7659574468085106, "f1": 0.5172413793103449}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 34, "train_loss": 0.17742159746992409, "val_loss": 1.1426018878190904, "val": {"auc": 0.6602393617021277, "acc": 0.620253164556962, "bacc": 0.5960771276595744, "sensitivity": 0.46875, "specificity": 0.723404255319149, "f1": 0.5}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 35, "train_loss": 0.15236659369003508, "val_loss": 1.1061110768651021, "val": {"auc": 0.6951462765957447, "acc": 0.6455696202531646, "bacc": 0.6472739361702128, "sensitivity": 0.65625, "specificity": 0.6382978723404256, "f1": 0.6}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 36, "train_loss": 0.16453801979128632, "val_loss": 1.0116427224399984, "val": {"auc": 0.6835106382978724, "acc": 0.6455696202531646, "bacc": 0.6422872340425532, "sensitivity": 0.625, "specificity": 0.6595744680851063, "f1": 0.5882352941176471}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 37, "train_loss": 0.152122146503295, "val_loss": 1.5299705499318914, "val": {"auc": 0.6529255319148937, "acc": 0.5443037974683544, "bacc": 0.5721409574468085, "sensitivity": 0.71875, "specificity": 0.425531914893617, "f1": 0.5609756097560976}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 38, "train_loss": 0.1765178641609422, "val_loss": 1.1812633762479787, "val": {"auc": 0.6934840425531914, "acc": 0.6835443037974683, "bacc": 0.6542553191489362, "sensitivity": 0.5, "specificity": 0.8085106382978723, "f1": 0.5614035087719298}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 39, "train_loss": 0.1780982689825307, "val_loss": 1.0491712265909514, "val": {"auc": 0.6589095744680852, "acc": 0.620253164556962, "bacc": 0.601063829787234, "sensitivity": 0.5, "specificity": 0.7021276595744681, "f1": 0.5161290322580645}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 40, "train_loss": 0.08727217413700775, "val_loss": 1.2827102694337567, "val": {"auc": 0.5930851063829787, "acc": 0.5569620253164557, "bacc": 0.5329122340425532, "sensitivity": 0.40625, "specificity": 0.6595744680851063, "f1": 0.4262295081967213}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 41, "train_loss": 0.1537837934498239, "val_loss": 1.5157891518409208, "val": {"auc": 0.634308510638298, "acc": 0.569620253164557, "bacc": 0.5884308510638298, "sensitivity": 0.6875, "specificity": 0.48936170212765956, "f1": 0.5641025641025641}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 42, "train_loss": 0.0734889948292494, "val_loss": 1.8168499461831193, "val": {"auc": 0.6240026595744681, "acc": 0.620253164556962, "bacc": 0.5960771276595744, "sensitivity": 0.46875, "specificity": 0.723404255319149, "f1": 0.5}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 43, "train_loss": 0.09704335169950365, "val_loss": 1.5943370582514593, "val": {"auc": 0.6941489361702128, "acc": 0.6329113924050633, "bacc": 0.5718085106382979, "sensitivity": 0.25, "specificity": 0.8936170212765957, "f1": 0.35555555555555557}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 44, "train_loss": 0.05605937207523217, "val_loss": 1.7984469427237595, "val": {"auc": 0.6575797872340426, "acc": 0.6329113924050633, "bacc": 0.5718085106382979, "sensitivity": 0.25, "specificity": 0.8936170212765957, "f1": 0.35555555555555557}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 45, "train_loss": 0.031758820899949566, "val_loss": 2.150787398530674, "val": {"auc": 0.5950797872340425, "acc": 0.6075949367088608, "bacc": 0.5605053191489362, "sensitivity": 0.3125, "specificity": 0.8085106382978723, "f1": 0.39215686274509803}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 46, "train_loss": 0.15849868170993278, "val_loss": 1.5729853064586918, "val": {"auc": 0.6486037234042553, "acc": 0.620253164556962, "bacc": 0.5611702127659575, "sensitivity": 0.25, "specificity": 0.8723404255319149, "f1": 0.34782608695652173}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 47, "train_loss": 0.17448444751843975, "val_loss": 1.768874349069588, "val": {"auc": 0.668218085106383, "acc": 0.6962025316455697, "bacc": 0.6698803191489362, "sensitivity": 0.53125, "specificity": 0.8085106382978723, "f1": 0.5862068965517241}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 48, "train_loss": 0.11680455185393472, "val_loss": 1.4561623232334857, "val": {"auc": 0.6575797872340425, "acc": 0.6455696202531646, "bacc": 0.6123670212765957, "sensitivity": 0.4375, "specificity": 0.7872340425531915, "f1": 0.5}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 49, "train_loss": 0.04774982937902542, "val_loss": 1.262747001585438, "val": {"auc": 0.6881648936170213, "acc": 0.620253164556962, "bacc": 0.5960771276595744, "sensitivity": 0.46875, "specificity": 0.723404255319149, "f1": 0.5}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 2, "epoch": 50, "train_loss": 0.07351274056648803, "val_loss": 1.5257654344620761, "val": {"auc": 0.6545877659574468, "acc": 0.620253164556962, "bacc": 0.5910904255319149, "sensitivity": 0.4375, "specificity": 0.7446808510638298, "f1": 0.4827586206896552}}
+EUPE pretrained: all backbone keys loaded, 8 distillation projector keys unused
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 1, "train_loss": 0.8038637274599997, "val_loss": 0.6684017781263742, "val": {"auc": 0.5971467391304348, "acc": 0.6025641025641025, "bacc": 0.515625, "sensitivity": 0.03125, "specificity": 1.0, "f1": 0.06060606060606061}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 2, "train_loss": 0.7171680464456647, "val_loss": 0.6797321736812592, "val": {"auc": 0.6199048913043478, "acc": 0.5897435897435898, "bacc": 0.5903532608695652, "sensitivity": 0.59375, "specificity": 0.5869565217391305, "f1": 0.5428571428571428}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 3, "train_loss": 0.7182118968438294, "val_loss": 0.7317297233220859, "val": {"auc": 0.6226222826086957, "acc": 0.41025641025641024, "bacc": 0.5, "sensitivity": 1.0, "specificity": 0.0, "f1": 0.5818181818181818}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 4, "train_loss": 0.7029244615459593, "val_loss": 0.7059634971695069, "val": {"auc": 0.6168478260869565, "acc": 0.5897435897435898, "bacc": 0.5, "sensitivity": 0.0, "specificity": 1.0, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 5, "train_loss": 0.6834343891843395, "val_loss": 0.6751843442519506, "val": {"auc": 0.5849184782608696, "acc": 0.5384615384615384, "bacc": 0.5230978260869565, "sensitivity": 0.4375, "specificity": 0.6086956521739131, "f1": 0.4375}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 6, "train_loss": 0.6914191274445946, "val_loss": 0.8072817337054473, "val": {"auc": 0.6103940217391304, "acc": 0.5897435897435898, "bacc": 0.5, "sensitivity": 0.0, "specificity": 1.0, "f1": 0.0}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 7, "train_loss": 0.6754798593978255, "val_loss": 0.6590271309400216, "val": {"auc": 0.5845788043478262, "acc": 0.5897435897435898, "bacc": 0.5285326086956521, "sensitivity": 0.1875, "specificity": 0.8695652173913043, "f1": 0.2727272727272727}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 8, "train_loss": 0.6389383633257979, "val_loss": 0.7061143557612712, "val": {"auc": 0.5692934782608695, "acc": 0.5512820512820513, "bacc": 0.5197010869565217, "sensitivity": 0.34375, "specificity": 0.6956521739130435, "f1": 0.38596491228070173}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 9, "train_loss": 0.6278171209081754, "val_loss": 0.7316540921918857, "val": {"auc": 0.5733695652173914, "acc": 0.6282051282051282, "bacc": 0.5706521739130435, "sensitivity": 0.25, "specificity": 0.8913043478260869, "f1": 0.35555555555555557}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 10, "train_loss": 0.6159133105861887, "val_loss": 0.6942409370572139, "val": {"auc": 0.5696331521739131, "acc": 0.5384615384615384, "bacc": 0.5278532608695652, "sensitivity": 0.46875, "specificity": 0.5869565217391305, "f1": 0.45454545454545453}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 11, "train_loss": 0.6032571826382713, "val_loss": 0.683412968634795, "val": {"auc": 0.5886548913043479, "acc": 0.5897435897435898, "bacc": 0.5380434782608696, "sensitivity": 0.25, "specificity": 0.8260869565217391, "f1": 0.3333333333333333}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 12, "train_loss": 0.6073978024740088, "val_loss": 0.8731506958794899, "val": {"auc": 0.6243206521739131, "acc": 0.6282051282051282, "bacc": 0.5516304347826086, "sensitivity": 0.125, "specificity": 0.9782608695652174, "f1": 0.21621621621621623}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 13, "train_loss": 0.5512482065478561, "val_loss": 0.7038201547872561, "val": {"auc": 0.6433423913043479, "acc": 0.5769230769230769, "bacc": 0.5461956521739131, "sensitivity": 0.375, "specificity": 0.717391304347826, "f1": 0.42105263157894735}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 14, "train_loss": 0.5869068497144696, "val_loss": 0.7499454348133161, "val": {"auc": 0.602921195652174, "acc": 0.5641025641025641, "bacc": 0.5448369565217391, "sensitivity": 0.4375, "specificity": 0.6521739130434783, "f1": 0.45161290322580644}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 15, "train_loss": 0.5480623440718342, "val_loss": 0.8613926686394291, "val": {"auc": 0.6494565217391305, "acc": 0.5897435897435898, "bacc": 0.5237771739130435, "sensitivity": 0.15625, "specificity": 0.8913043478260869, "f1": 0.23809523809523808}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 16, "train_loss": 0.5305015122068067, "val_loss": 1.1289493345554011, "val": {"auc": 0.59375, "acc": 0.6025641025641025, "bacc": 0.5394021739130435, "sensitivity": 0.1875, "specificity": 0.8913043478260869, "f1": 0.27906976744186046}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 17, "train_loss": 0.4627450443340576, "val_loss": 0.7957406365909637, "val": {"auc": 0.6209239130434782, "acc": 0.5897435897435898, "bacc": 0.5237771739130435, "sensitivity": 0.15625, "specificity": 0.8913043478260869, "f1": 0.23809523809523808}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 18, "train_loss": 0.4674810655462537, "val_loss": 0.76463272384344, "val": {"auc": 0.6066576086956522, "acc": 0.6025641025641025, "bacc": 0.5489130434782609, "sensitivity": 0.25, "specificity": 0.8478260869565217, "f1": 0.3404255319148936}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 19, "train_loss": 0.45067050718797086, "val_loss": 0.9002827850725645, "val": {"auc": 0.6199048913043478, "acc": 0.5769230769230769, "bacc": 0.5319293478260869, "sensitivity": 0.28125, "specificity": 0.782608695652174, "f1": 0.35294117647058826}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"fold": 3, "epoch": 20, "train_loss": 0.40504325259406854, "val_loss": 0.6697236890725505, "val": {"auc": 0.6742527173913043, "acc": 0.6153846153846154, "bacc": 0.5930706521739131, "sensitivity": 0.46875, "specificity": 0.717391304347826, "f1": 0.5}}
+/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+^CTraceback (most recent call last):
+  File "/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/ubuntu/projects/E2E_CleanBaseline/train.py", line 230, in <module>
+    main()
+  File "/home/ubuntu/projects/E2E_CleanBaseline/train.py", line 222, in main
+    fit_run(args, folder)
+  File "/home/ubuntu/projects/E2E_CleanBaseline/train.py", line 158, in fit_run
+    results.append(fit_fold(fold, train, val, folder / f"fold_{fold}", device, config))
+  File "/home/ubuntu/projects/E2E_CleanBaseline/train.py", line 115, in fit_fold
+    train_loss, _ = run_epoch(model, train, device, config, optimizer)
+  File "/home/ubuntu/projects/E2E_CleanBaseline/train.py", line 63, in run_epoch
+    images = load_lr(sample, device)
+  File "/home/ubuntu/projects/E2E_CleanBaseline/dataset.py", line 27, in load_lr
+    images = load_images(sample["lr_paths"], REGION_SIZE)
+  File "/home/ubuntu/projects/E2E_CleanBaseline/data_support/wsi_data.py", line 266, in load_images
+    image = apply_transform(image, path.params)
+  File "/home/ubuntu/projects/E2E_CleanBaseline/data_support/augmentation.py", line 99, in apply_transform
+    image = ImageEnhance.Brightness(image).enhance(params.brightness_factor)
+  File "/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/PIL/ImageEnhance.py", line 94, in __init__
+    self.degenerate = Image.new(image.mode, image.size, 0)
+  File "/home/ubuntu/miniconda3/envs/wsi/lib/python3.10/site-packages/PIL/Image.py", line 3117, in new
+    return im._new(core.fill(mode, size, color))
+KeyboardInterrupt

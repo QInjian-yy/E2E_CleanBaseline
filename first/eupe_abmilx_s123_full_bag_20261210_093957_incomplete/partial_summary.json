@@ -1,0 +1,117 @@
+{
+  "status": "incomplete",
+  "training": {
+    "completed_folds": [
+      0,
+      1,
+      2
+    ],
+    "fold3_epochs_completed": 20,
+    "fold4_started": false,
+    "best_validation": [
+      {
+        "fold": 0,
+        "epochs_completed": 50,
+        "best_epoch": 35,
+        "best_val": {
+          "auc": 0.7204122340425532,
+          "acc": 0.6455696202531646,
+          "bacc": 0.5824468085106382,
+          "sensitivity": 0.25,
+          "specificity": 0.9148936170212766,
+          "f1": 0.36363636363636365
+        }
+      },
+      {
+        "fold": 1,
+        "epochs_completed": 50,
+        "best_epoch": 47,
+        "best_val": {
+          "auc": 0.8008643617021276,
+          "acc": 0.7848101265822784,
+          "bacc": 0.7593085106382979,
+          "sensitivity": 0.625,
+          "specificity": 0.8936170212765957,
+          "f1": 0.7017543859649122
+        }
+      },
+      {
+        "fold": 2,
+        "epochs_completed": 50,
+        "best_epoch": 30,
+        "best_val": {
+          "auc": 0.7204122340425532,
+          "acc": 0.6455696202531646,
+          "bacc": 0.5774601063829787,
+          "sensitivity": 0.21875,
+          "specificity": 0.9361702127659575,
+          "f1": 0.3333333333333333
+        }
+      }
+    ]
+  },
+  "partial_test": {
+    "folds": [
+      0,
+      1,
+      2
+    ],
+    "metrics": {
+      "folds": [
+        {
+          "fold": 0,
+          "best_epoch": 35,
+          "test": {
+            "auc": 0.7571331521739131,
+            "acc": 0.6794871794871795,
+            "bacc": 0.6283967391304348,
+            "sensitivity": 0.34375,
+            "specificity": 0.9130434782608695,
+            "f1": 0.46808510638297873
+          }
+        },
+        {
+          "fold": 1,
+          "best_epoch": 47,
+          "test": {
+            "auc": 0.6938164893617021,
+            "acc": 0.6455696202531646,
+            "bacc": 0.6223404255319149,
+            "sensitivity": 0.5,
+            "specificity": 0.7446808510638298,
+            "f1": 0.5333333333333333
+          }
+        },
+        {
+          "fold": 2,
+          "best_epoch": 30,
+          "test": {
+            "auc": 0.7360372340425532,
+            "acc": 0.6835443037974683,
+            "bacc": 0.6392952127659575,
+            "sensitivity": 0.40625,
+            "specificity": 0.8723404255319149,
+            "f1": 0.5098039215686274
+          }
+        }
+      ],
+      "mean": {
+        "auc": 0.7289956251927228,
+        "acc": 0.6695337011792708,
+        "bacc": 0.6300107924761024,
+        "sensitivity": 0.4166666666666667,
+        "specificity": 0.8433549182855381,
+        "f1": 0.5037407870949798
+      },
+      "std_sample": {
+        "auc": 0.0322403185284251,
+        "acc": 0.02085240862327446,
+        "bacc": 0.00859186118893389,
+        "sensitivity": 0.07864410870073697,
+        "specificity": 0.08784425582768444,
+        "f1": 0.033043970399687074
+      }
+    }
+  },
+  "note": "Three-fold partial results only; not a five-fold estimate."
+}
