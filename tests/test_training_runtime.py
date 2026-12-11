@@ -3,6 +3,7 @@ import io
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -42,6 +43,15 @@ class TinyMIL(nn.Linear):
 
 
 class RuntimeTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("bash"), "Bash required")
+    def test_fast_launcher_reaches_recipe_dispatch(self):
+        result = subprocess.run(
+            ["bash", str(train.HERE / "launch_fast.sh"), "unsupported", "smoke_run"],
+            capture_output=True, text=True, timeout=15,
+        )
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("Unknown recipe: unsupported", result.stderr)
+
     def test_all_archived_yaml_uses_legacy_runtime(self):
         for path in (train.HERE / "first").glob("*/run.json"):
             config = json.loads(path.read_text(encoding="utf-8"))["config"]

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
-recipe=${1:?Usage: bash launch_fast.sh {baseline|optimized|partial} RUN_NAME [fit options]}
+recipe=${1:?Usage: bash launch_fast.sh RECIPE RUN_NAME [fit options]}
 run=${2:?Provide a new RUN_NAME}
 shift 2
 case "$recipe" in
