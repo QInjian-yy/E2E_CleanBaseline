@@ -1,6 +1,7 @@
 from contextlib import redirect_stdout
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -145,7 +146,9 @@ class RuntimeTests(unittest.TestCase):
             for phase in ("fit", "test"):
                 self.assertEqual(rows(run / f"{phase}_resources.jsonl")[-1]["cache_entries"], 0)
 
+    @patch.dict(os.environ)
     def test_independent_process_exit_and_project_lock(self):
+        os.environ.pop("E2E_BASELINE_LOCK_FD", None)
         with TemporaryDirectory() as folder:
             folder = Path(folder)
             path = folder / "x.png"

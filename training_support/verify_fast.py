@@ -148,19 +148,14 @@ def load_inputs(runtime, sample, sources, with_hr):
     return lr, hr
 
 
-def verify_bag(runtime, config, n, real, real_sources, full_encoder, scratch):
-    device = runtime.device
+def stress_step(runtime, config, model, optimizer, sample, sources, counts, step):
     with_hr = config["input_mode"] == "lr_hr"
-    sample, sources = synthetic_sample(scratch, n, with_hr, config["augmentation"])
-    model = build_model(device, "all") if full_encoder else partial.build_partial_model(device)
-    counts = parameter_counts(model)
-    assert counts["model"]["total"] == 28_086_977
-    assert counts["model"]["trainable"] == (28_086_977 if full_encoder else 15_737_441)
-    opt = partial.make_optimizer(model, config)
-    runtime.begin_epoch(opt)
+    device, n = runtime.device, sample["n_regions"]
+    optimizer.zero_grad(set_to_none=True)
+    runtime.begin_epoch(optimizer)
     lr, hr = load_inputs(runtime, sample, sources, with_hr)
     lr_shape, hr_shape = list(lr.shape), list(hr.shape) if hr is not None else None
-    emit("max_bag_step_start", regions=n, lr_shape=lr_shape, hr_shape=hr_shape,
+    emit("max_bag_step_start", step=step, regions=n, lr_shape=lr_shape, hr_shape=hr_shape,
          gradient_checkpointing=False, encoder_chunk_size=None, parameters=counts)
     with torch.autocast(device.type, dtype=torch.bfloat16):
         logits, shape = partial.forward_bag(model, lr, hr, gradient_checkpointing=False)
@@ -172,13 +167,26 @@ def verify_bag(runtime, config, n, real, real_sources, full_encoder, scratch):
     check_gradients(model)
     observed = [next(p for p in model[branch].parameters() if p.requires_grad) for branch in ("encoder", "mil")]
     previous = [p.detach().clone() for p in observed]
-    opt.step()
+    optimizer.step()
     assert all(not torch.equal(old, new) for old, new in zip(previous, observed))
     torch.cuda.synchronize(device)
-    emit("max_bag_step_pass", mil_input_shape=[1, *shape], logits_shape=list(logits.shape),
+    emit("max_bag_step_pass", step=step, mil_input_shape=[1, *shape], logits_shape=list(logits.shape),
          loss=loss.item(), **runtime.end_epoch(counts["model"]))
+
+
+def verify_bag(runtime, config, n, real, real_sources, full_encoder, scratch):
+    device = runtime.device
+    with_hr = config["input_mode"] == "lr_hr"
+    sample, sources = synthetic_sample(scratch, n, with_hr, config["augmentation"])
+    model = build_model(device, "all") if full_encoder else partial.build_partial_model(device)
+    counts = parameter_counts(model)
+    assert counts["model"]["total"] == 28_086_977
+    assert counts["model"]["trainable"] == (28_086_977 if full_encoder else 15_737_441)
+    opt = partial.make_optimizer(model, config)
+    for step in (1, 2):
+        stress_step(runtime, config, model, opt, sample, sources, counts, step)
     # Drop the synthetic graph, optimizer state and temporary input before the real forward.
-    del opt, loss, logits, lr, hr, observed, previous, model
+    del opt, model
     runtime.cache.clear()
     torch.cuda.empty_cache()
 

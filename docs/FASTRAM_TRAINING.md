@@ -69,7 +69,7 @@ cat "$root/fit_resources.jsonl" "$root/test_resources.jsonl"
 python -B -m unittest discover -s E2E_CleanBaseline/tests -v
 ```
 
-以下命令从服务器项目根目录执行。保留每个独立进程的日志和输出目录。最大 Bag 检查先读取真实协议，用合成同尺寸 Bag 执行 BF16 更新，再用初始权重核实最大真实 Bag 的缓存像素一致性和推理。A/B/C 使用同一 Fold 0 的六张 Train 和两张 Val WSI，分别比较无缓存加重算、缓存加重算、缓存且关闭重算。首轮是应用缓存冷态，后续为热态。操作系统页缓存不清空。
+以下命令从服务器项目根目录执行。保留每个独立进程的日志和输出目录。最大 Bag 检查先读取真实协议，用合成同尺寸 Bag 连续执行两次 BF16 更新，覆盖已有 AdamW 状态，再用初始权重核实最大真实 Bag 的缓存像素一致性和推理。A/B/C 使用同一 Fold 0 的六张 Train 和两张 Val WSI，分别比较无缓存加重算、缓存加重算、缓存且关闭重算。首轮是应用缓存冷态，后续为热态。操作系统页缓存不清空。
 
 ```bash
 check=$(mktemp -d /data/e2e-fast-verify.XXXXXXXX)
