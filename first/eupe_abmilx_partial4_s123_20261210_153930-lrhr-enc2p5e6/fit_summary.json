@@ -1,0 +1,167 @@
+[
+  {
+    "fold": 0,
+    "best_epoch": 48,
+    "best": {
+      "fold": 0,
+      "epoch": 48,
+      "train_loss": 0.028417195605076332,
+      "val_loss": 0.7137742659073729,
+      "val": {
+        "auc": 0.9119015957446809,
+        "acc": 0.8354430379746836,
+        "bacc": 0.8068484042553192,
+        "sensitivity": 0.65625,
+        "specificity": 0.9574468085106383,
+        "precision": 0.9130434782608695,
+        "f1": 0.7636363636363637
+      }
+    },
+    "parameters": {
+      "encoder": {
+        "total": 27820128,
+        "trainable": 15470592
+      },
+      "mil": {
+        "total": 266849,
+        "trainable": 266849
+      },
+      "model": {
+        "total": 28086977,
+        "trainable": 15737441
+      }
+    }
+  },
+  {
+    "fold": 1,
+    "best_epoch": 23,
+    "best": {
+      "fold": 1,
+      "epoch": 23,
+      "train_loss": 0.176685019693259,
+      "val_loss": 0.5238742544298652,
+      "val": {
+        "auc": 0.9089095744680851,
+        "acc": 0.759493670886076,
+        "bacc": 0.772938829787234,
+        "sensitivity": 0.84375,
+        "specificity": 0.7021276595744681,
+        "precision": 0.6585365853658537,
+        "f1": 0.7397260273972602
+      }
+    },
+    "parameters": {
+      "encoder": {
+        "total": 27820128,
+        "trainable": 15470592
+      },
+      "mil": {
+        "total": 266849,
+        "trainable": 266849
+      },
+      "model": {
+        "total": 28086977,
+        "trainable": 15737441
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "best_epoch": 29,
+    "best": {
+      "fold": 2,
+      "epoch": 29,
+      "train_loss": 0.1951028411642693,
+      "val_loss": 0.8460173289924229,
+      "val": {
+        "auc": 0.8191489361702128,
+        "acc": 0.6962025316455697,
+        "bacc": 0.694813829787234,
+        "sensitivity": 0.6875,
+        "specificity": 0.7021276595744681,
+        "precision": 0.6111111111111112,
+        "f1": 0.6470588235294118
+      }
+    },
+    "parameters": {
+      "encoder": {
+        "total": 27820128,
+        "trainable": 15470592
+      },
+      "mil": {
+        "total": 266849,
+        "trainable": 266849
+      },
+      "model": {
+        "total": 28086977,
+        "trainable": 15737441
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "best_epoch": 26,
+    "best": {
+      "fold": 3,
+      "epoch": 26,
+      "train_loss": 0.16202521486871171,
+      "val_loss": 0.548178493940875,
+      "val": {
+        "auc": 0.8369565217391304,
+        "acc": 0.7948717948717948,
+        "bacc": 0.7785326086956521,
+        "sensitivity": 0.6875,
+        "specificity": 0.8695652173913043,
+        "precision": 0.7857142857142857,
+        "f1": 0.7333333333333333
+      }
+    },
+    "parameters": {
+      "encoder": {
+        "total": 27820128,
+        "trainable": 15470592
+      },
+      "mil": {
+        "total": 266849,
+        "trainable": 266849
+      },
+      "model": {
+        "total": 28086977,
+        "trainable": 15737441
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "best_epoch": 19,
+    "best": {
+      "fold": 4,
+      "epoch": 19,
+      "train_loss": 0.2982556181628418,
+      "val_loss": 0.5589302588606444,
+      "val": {
+        "auc": 0.8603940217391305,
+        "acc": 0.782051282051282,
+        "bacc": 0.7391304347826086,
+        "sensitivity": 0.5,
+        "specificity": 0.9782608695652174,
+        "precision": 0.9411764705882353,
+        "f1": 0.6530612244897959
+      }
+    },
+    "parameters": {
+      "encoder": {
+        "total": 27820128,
+        "trainable": 15470592
+      },
+      "mil": {
+        "total": 266849,
+        "trainable": 266849
+      },
+      "model": {
+        "total": 28086977,
+        "trainable": 15737441
+      }
+    }
+  }
+]

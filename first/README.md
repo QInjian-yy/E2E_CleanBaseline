@@ -7,7 +7,12 @@
 | [首次纯净版](eupe_abmilx_s123_20261208_170713/test_summary.json)，每 4 个 Region 编码 | 完成 | **0.7650 ± 0.0614** | **0.7060 ± 0.0767** | **0.6111 ± 0.0791** |
 | [整批优化版，Encoder LR 2.5e-6](eupe_abmilx_optimized_v1_full_bag_20261209_202617/README.md) | 完成 | 0.6742 ± 0.0480 | 0.6170 ± 0.0684 | 0.5756 ± 0.0674 |
 | [整批优化版，Encoder LR 1e-5](eupe_abmilx_optimized_v1_full_bag_lr1e-5_20261209_204501/README.md) | 完成 | 0.6825 ± 0.0454 | 0.6075 ± 0.0580 | 0.5729 ± 0.0528 |
+| [部分微调，LR-only，Encoder LR 2.5e-6](eupe_abmilx_partial4_s123_20261210_153930-lr-enc2p5e6/README.md) | 完成 | 0.6808 ± 0.0520 | 0.6110 ± 0.0643 | 0.5590 ± 0.0818 |
+| [部分微调，LR-only，Encoder LR 1e-5](eupe_abmilx_partial4_s123_20261210_153930-lr-enc1e5/README.md) | 完成 | 0.7150 ± 0.0673 | 0.6482 ± 0.0939 | 0.6124 ± 0.0963 |
+| [部分微调，LR+HR，Encoder LR 2.5e-6](eupe_abmilx_partial4_s123_20261210_153930-lrhr-enc2p5e6/README.md) | 完成 | 0.8675 ± 0.0419 | 0.8448 ± 0.0691 | 0.7667 ± 0.0425 |
 
 两组整批优化实验只相差 Encoder 初始学习率。提高到 `1e-5` 后，最佳 Val AUC 五折均值提高 0.0083，五折中有三折提高。首次纯净版的平均最佳 Val AUC 高 0.0825 至 0.0908。首次纯净版与两组优化版同时相差微调范围、损失、优化器分组、调度、早停和编码批次。整批纯净对照沿用首次配置，只改变 Encoder 单次读入的 Region 数，便于区分编码批次和联合训练策略的影响。
 
 另有一组整批纯净版运行在 Fold 3 第 20 轮中断，未完成五折。Fold 0–2 的阶段性 Test AUC 为 `0.7290 ± 0.0322`，仅供描述；是否续跑依据验证集同折对照后决定不再续跑。[未完成实验记录](eupe_abmilx_s123_full_bag_20261210_093957_incomplete/README.md)
+
+三组部分微调均完成五折。两组 LR-only 每折 50 轮，Encoder LR 从 `2.5e-6` 提至 `1e-5` 后，五折最佳 Val AUC 均值从 0.6808 提至 0.7150。LR+HR 使用逐折预选的 HR crop，实际轮数为 50/30/30/30/30，Val AUC 与 Test AUC 均较高，与 LR-only 的比较包含训练预算差异。第四组 LR+HR（Encoder LR `1e-5`）在启动前取消。

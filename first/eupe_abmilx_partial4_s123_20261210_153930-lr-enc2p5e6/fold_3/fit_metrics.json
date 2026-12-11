@@ -1,0 +1,33 @@
+{
+  "fold": 3,
+  "best_epoch": 1,
+  "best": {
+    "fold": 3,
+    "epoch": 1,
+    "train_loss": 0.79953406277602,
+    "val_loss": 0.6611769745747248,
+    "val": {
+      "auc": 0.6470788043478262,
+      "acc": 0.6025641025641025,
+      "bacc": 0.5346467391304348,
+      "sensitivity": 0.15625,
+      "specificity": 0.9130434782608695,
+      "precision": 0.5555555555555556,
+      "f1": 0.24390243902439024
+    }
+  },
+  "parameters": {
+    "encoder": {
+      "total": 27820128,
+      "trainable": 15470592
+    },
+    "mil": {
+      "total": 266849,
+      "trainable": 266849
+    },
+    "model": {
+      "total": 28086977,
+      "trainable": 15737441
+    }
+  }
+}

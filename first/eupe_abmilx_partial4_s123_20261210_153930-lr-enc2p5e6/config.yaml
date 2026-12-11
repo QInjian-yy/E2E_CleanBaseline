@@ -1,0 +1,16 @@
+seed: 1
+epochs: 50
+input_mode: lr
+encoder_lr: 2.5e-6
+mil_lr: 2.0e-4
+weight_decay: 0.01
+precision: bf16
+augmentation:
+  enabled: true
+  horizontal_flip: 0.5
+  vertical_flip: 0.5
+  rotation90: true
+  brightness: 0.15
+  contrast: 0.15
+  saturation: 0.1
+  hue: 0.01

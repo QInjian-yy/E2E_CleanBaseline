@@ -160,3 +160,13 @@ tail -f "$log"
 整批优化版的 Encoder LR `2.5e-6` 和 `1e-5` 两组均已完成。五折最佳 Val AUC 均值分别为 0.6742 和 0.6825，首次纯净版为 0.7650。两组的完整 Test 指标、逐折日志和预测已归档。[第一个实验周期](first/README.md)
 
 同周期另一次全量微调、整批输入运行在 Fold 3 第 20 轮中断。前三折最佳 Val AUC 均值为 0.7472，低于首次纯净版对应三折的 0.7793，因此没有恢复剩余训练。前三折部分 Test AUC 为 0.7290 ± 0.0322；这不是五折结果，也未用于决定是否续训。[中断实验与完整阶段记录](first/eupe_abmilx_s123_full_bag_20261210_093957_incomplete/README.md)
+
+### 整批输入与部分微调
+
+| 实验 | 最佳 Val AUC | Test AUC | Test BACC |
+| --- | ---: | ---: | ---: |
+| [LR-only，Encoder LR 2.5e-6](first/eupe_abmilx_partial4_s123_20261210_153930-lr-enc2p5e6/README.md) | 0.6808 ± 0.0520 | 0.6110 ± 0.0643 | 0.5590 ± 0.0818 |
+| [LR-only，Encoder LR 1e-5](first/eupe_abmilx_partial4_s123_20261210_153930-lr-enc1e5/README.md) | 0.7150 ± 0.0673 | 0.6482 ± 0.0939 | 0.6124 ± 0.0963 |
+| [LR+HR，Encoder LR 2.5e-6](first/eupe_abmilx_partial4_s123_20261210_153930-lrhr-enc2p5e6/README.md) | 0.8675 ± 0.0419 | 0.8448 ± 0.0691 | 0.7667 ± 0.0425 |
+
+指标为五折均值 ± 样本标准差。LR-only 两组每折 50 轮，LR+HR 组实际为 50/30/30/30/30 轮。[第一个实验周期的完整记录](first/README.md)
