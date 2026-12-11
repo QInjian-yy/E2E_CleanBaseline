@@ -55,7 +55,7 @@ cat "$root/fit_resources.jsonl" "$root/test_resources.jsonl"
 
 ## 监控字段
 
-- `epochs.jsonl` 和 `test_metrics.json` 的 `performance` 字段记录配置、参数量、该轮实际学习率和性能。`epoch_s` 包含训练、验证、指标计算及最佳 checkpoint 写入，资源采集和日志输出在计时之后。`lr_prepare_s` 和 `hr_prepare_s` 包含读取、增强、转换、归一化及 GPU 传输调用时间，属于对应 `train_s`、`val_s` 或 `test_s` 的一部分。只在整段 Train、Val 或 Test 后同步 CUDA。
+- `epochs.jsonl` 和 `test_metrics.json` 的 `performance` 字段记录配置、参数量、该轮实际学习率和性能。纯净版和部分微调版的学习率 `0`、`1` 分别对应 Encoder 和 MIL。`epoch_s` 包含训练、验证、指标计算及最佳 checkpoint 写入，资源采集和日志输出在计时之后。`lr_prepare_s` 和 `hr_prepare_s` 包含读取、增强、转换、归一化及 GPU 传输调用时间，属于对应 `train_s`、`val_s` 或 `test_s` 的一部分。只在整段 Train、Val 或 Test 后同步 CUDA。
 - `cache_hits`、`cache_misses`、`cache_evictions` 及 LR/HR 命中率是当轮增量，未启用缓存时普通读图计为 miss。`cache_bytes` 是当前缓存像素量，`cache_peak_bytes` 是当轮峰值，`cache_run_peak_bytes` 是该 Fit 或 Test 阶段的像素峰值。LR/HR 字节数合计受同一预算约束。
 - `rss_bytes` 和 `rss_peak_bytes` 是 Linux 进程驻留内存和历史峰值。`system_mem_available_bytes` 和 `system_file_cached_bytes` 分别来自 `/proc/meminfo` 的 MemAvailable 和 Cached。清空缓存后分配器可以复用空闲内存，RSS 可能延后下降，独立进程退出是组间回收边界。
 - `gpu_peak_allocated_bytes` 和 `gpu_peak_reserved_bytes` 是该轮 PyTorch 峰值，`fold_gpu_peak_*` 取本折各轮最大值。`gpu_process_memory_bytes` 是采样时 NVIDIA 驱动报告的当前 PID 总 GPU 内存。不可获得的指标写为 JSON `null`。
@@ -83,3 +83,30 @@ done
 ```
 
 同一验证流程发生 OOM 时停止该项，记录输入、显存及异常，保留其余配置。调整 Encoder、微调范围、输入尺寸、HR 数量或输入方式后重新执行对应最大 Bag 验证，再启动正式训练。
+
+## GPU-3090 实测（2026-12-11）
+
+RTX 3090 使用现有 `wsi` 环境，PyTorch 2.4.1、torchvision 0.19.1、CUDA 12.1 wheel，BF16。A/B/C 和 BF16 等价性检查使用训练代码提交 `797ae3265f131790c8f7128f5a0fe2d90d59c1ea`。两步最大 Bag 复核和 Linux 单元测试使用 `3160d94d439f8604420536d5eb9ff932062e20a5`，两次提交的训练实现相同。
+
+Windows 和 Linux 单元测试各 12 项通过。官方模型的 CPU FP32 和 CUDA BF16 等价性测试中，开关两种模式的 LR/HR 特征、MIL logits、loss、梯度和更新后参数的最大绝对差均为 0。Checkpointing 开启时的 Encoder 调用规模为 `[2, 8, 8, 2]`，关闭时为 `[2, 8]`。原 `optimized_v1.verify` 的 CUDA BF16 回归也通过，包括合成数据五折每折两轮、最高 Val AUC 保存、仅训练集计算类别权重和仅验证集取阈值。
+
+**最大 Bag。** 真实协议中的 `test_033` 有 61 个 Region，属于 Fold 0 Test。两组均用合成同尺寸图像执行两次更新，随后换回初始权重，用真实样本核实冷读、热读、无缓存 Tensor 逐元素相同并完成推理。下表 GPU 峰值取两个训练 Step 的最大值，驱动和 RSS 取这两个 Step 的最高采样值。
+
+| 配置 | 输入 | Peak allocated | Peak reserved | 驱动显存 | RSS | 最低 MemAvailable | 缓存像素 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| LR，全部参数微调 | 61 × 512² | 20.58 GiB | 21.74 GiB | 22.06 GiB | 1.39 GiB | 28.83 GiB | 45.75 MiB |
+| LR+HR，最后 Stage 微调 | 61 × 512² + 244 × 256² | 3.87 GiB | 5.23 GiB | 5.55 GiB | 1.50 GiB | 28.39 GiB | 91.50 MiB |
+
+两次更新均完成，未发生 OOM。全量微调 LR 实测接近单卡容量，记录来自两个连续最大 Step。LR+HR 的显存结果对应最后一层下采样和最后 Stage 微调。
+
+**A/B/C 效率短测。** 每轮读取相同的六张 Train 和两张 Val WSI，合计 131 张 LR 和 524 张 HR。三个独立进程各测四轮，热态为第 2–4 轮均值。数据准备时间是热态 LR+HR 之和，显存是四轮中的最大统计值或最高采样值。
+
+| 方案 | 首轮 | 热态每轮 | 热态数据准备 | 热态命中率 | 缓存像素 | RSS 最高采样 | GPU allocated / reserved / 驱动 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A 无 FastRAM，开重算 | 6.80 s | 6.07 s | 5.05 s | 0% | 0 | 1.42 GiB | 1.27 / 1.86 / 2.18 GiB |
+| B FastRAM，开重算 | 6.77 s | 4.52 s | 3.50 s | 100% | 196.5 MiB | 1.66 GiB | 1.27 / 1.86 / 2.18 GiB |
+| C FastRAM，关重算 | 6.59 s | 4.43 s | 3.54 s | 100% | 196.5 MiB | 1.65 GiB | 1.68 / 2.14 / 2.46 GiB |
+
+B 较 A 热态耗时减少约 25.6%。C 较 B 再减少约 2.1%，C 较 A 合计约 1.37 倍，每轮耗时减少约 27.1%。这个八张 WSI 的子集主要受数据准备耗时影响。热态实测容量为该子集的像素量，全量单折约 9.57 GiB 为按数据尺寸计算的估算。
+
+B/C 折结束日志显示 HR 为 0、LR 仍保留 103,022,592 bytes，阶段结束后均为 0 条目、0 bytes。Windows/Linux 的生命周期测试另外验证了跨折 LR 命中、下一折 HR 重读、Test 新建缓存、异常清理和独立进程退出后可重新取得锁。原始验证日志在 GPU-3090 的 `/data/e2e-fast-verify.c7zoDy6r`。
