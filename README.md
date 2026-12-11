@@ -19,7 +19,7 @@ EUPE-ConvNeXt-Tiny 将每张 512×512 的 LR Region 编码成向量，ABMILX 根
                  → ABMILX → [1, 2] → Cross Entropy (标签 [1]) → 标量
 ```
 
-每步处理一张 WSI。两套入口默认使用 `encoder_chunk_size: null`，EUPE 一次接收该切片的全部 `[N, 3, 512, 512]` 图像，随后执行一次 ABMILX、一次 CE 和一次优化器更新。训练时用 PyTorch activation checkpointing 在反向阶段重算整批编码。CE 用 FP32 计算。复评历史 checkpoint 时沿用其运行记录中的分块配置。
+每步处理一张 WSI。`encoder_chunk_size: null` 时 EUPE 一次接收该切片的全部 `[N, 3, 512, 512]` 图像，再执行一次 ABMILX、一次 CE 和一次优化器更新。CE 用 FP32 计算。新实验通过 `launch_fast.sh` 默认启用 12 GiB FastRAM、关闭梯度重算并保留整批编码。历史配置未声明运行时选项时仍沿用原行为。复评使用 Fit 保存的配置。[FastRAM 设置、验证和性能日志](docs/FASTRAM_TRAINING.md)
 
 `config.yaml` 默认用 AdamW、50 个 epoch、BF16、训练随机种子 1，编码器和 MIL 学习率分别为 `1e-5`、`2e-4`。默认训练整个编码器。`encoder_trainable: last_stage` 可选，只训练最后一个下采样层、最后一个 stage 和读出 LayerNorm，编码器仍参与反向传播。
 
@@ -112,7 +112,7 @@ python -B -m E2E_CleanBaseline.optimized_v1.verify --device cuda:0
 ## 单折训练与测试
 
 ```bash
-python -B -u -m E2E_CleanBaseline.train fit --fold 0 --run eupe_abmilx_s123_f0 --device cuda:0 --data-root /data/CAMELYON16
+python -B -u -m E2E_CleanBaseline.train fit --fast-runtime --fold 0 --run eupe_abmilx_s123_f0 --device cuda:0 --data-root /data/CAMELYON16
 python -B -u -m E2E_CleanBaseline.train test --run eupe_abmilx_s123_f0
 ```
 
@@ -122,7 +122,7 @@ python -B -u -m E2E_CleanBaseline.train test --run eupe_abmilx_s123_f0
 
 ```bash
 run="eupe_abmilx_s123_$(date +%Y%m%d_%H%M%S)"
-bash launch_5fold.sh "$run" --device cuda:0 --data-root /data/CAMELYON16
+bash launch_fast.sh baseline "$run" --device cuda:0 --data-root /data/CAMELYON16
 ```
 
 在服务器后台运行同一入口可以用下面的 `screen` 命令。
@@ -133,7 +133,7 @@ log="$PWD/runs/${run}.log"
 mkdir -p runs
 touch "$log"
 CUDA_VISIBLE_DEVICES=0 TRAIN_PYTHON="$PWD/.venv/bin/python" \
-  screen -L -Logfile "$log" -dmS "$run" bash launch_5fold.sh "$run" --device cuda:0 --data-root /data/CAMELYON16
+  screen -L -Logfile "$log" -dmS "$run" bash launch_fast.sh baseline "$run" --device cuda:0 --data-root /data/CAMELYON16
 tail -f "$log"
 ```
 
@@ -142,7 +142,8 @@ tail -f "$log"
 训练先完成五折。测试输出每折 AUC、ACC、BACC、Sensitivity、Specificity、F1，以及五折均值和样本标准差。AUC 使用肿瘤类别 softmax 概率，其他分类指标使用 logits 的 `argmax`，阳性类别为 1。
 
 - `runs/<run>/run.json` 记录固定配置、源码版本、权重、数据哈希和环境。
-- `runs/<run>/fold_<n>/epochs.jsonl` 和 `best.pt` 记录每轮验证与最佳 checkpoint。
+- `runs/<run>/fold_<n>/epochs.jsonl` 记录每轮验证和资源指标，`best.pt` 和 `best_val_predictions.csv` 保存最佳权重和对应验证预测。
+- `fit_resources.jsonl` 和 `test_resources.jsonl` 记录配置、跨折与进程退出前的缓存状态。
 - `runs/<run>/fold_<n>/test_predictions.csv` 与 `test_summary.json` 记录逐张 WSI 预测及汇总指标。`test_summary.json` 位于运行根目录。
 
 ## 首次 Seed123 五折结果

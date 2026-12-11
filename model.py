@@ -42,9 +42,9 @@ def build_model(device, encoder_trainable, *, pretrained=True):
     return nn.ModuleDict({"encoder": encoder, "mil": mil}).to(device)
 
 
-def encode_regions(encoder, images, chunk_size):
+def encode_regions(encoder, images, chunk_size=None, *, gradient_checkpointing=True):
     chunks = (images,) if chunk_size is None else images.split(chunk_size)
-    if encoder.training and torch.is_grad_enabled():
+    if gradient_checkpointing and encoder.training and torch.is_grad_enabled():
         # Recomputation keeps all regions in the same graph and limits activation memory.
         features = [checkpoint(encoder, chunk, use_reentrant=False) for chunk in chunks]
     else:
@@ -52,8 +52,9 @@ def encode_regions(encoder, images, chunk_size):
     return features[0] if len(features) == 1 else torch.cat(features, dim=0)
 
 
-def forward_bag(model, images, chunk_size):
-    features = encode_regions(model["encoder"], images, chunk_size)
+def forward_bag(model, images, chunk_size=None, *, gradient_checkpointing=True):
+    features = encode_regions(model["encoder"], images, chunk_size,
+                              gradient_checkpointing=gradient_checkpointing)
     return model["mil"](features.unsqueeze(0))
 
 

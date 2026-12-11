@@ -1,17 +1,15 @@
 """Compare partial EUPE fine-tuning and cached LR/HR inputs with official ABMILX."""
 
 import argparse
-import csv
+from functools import partial
 import hashlib
 import json
 import math
 from pathlib import Path
 import random
 import re
-import subprocess
 from statistics import mean, stdev
 
-from PIL import Image
 import torch
 from torch import nn
 from torch.utils.data import DataLoader
@@ -21,24 +19,25 @@ from sklearn.metrics import confusion_matrix, f1_score, precision_score, roc_auc
 
 from ..data_support.augmentation import apply_transform
 from ..data_support.camil_data import FOLDS, make_camil_datasets
+from ..data_support.ram_cache import open_image
 from ..data_support.wsi_data import collate_one_wsi
 from ..dataset import RGB_MEAN, RGB_STD, add_data_arguments, load_data, load_lr, load_protocol
 from ..model import (MIL_KWARGS, build_model, encode_regions, parameter_counts)
 from ..prepare_official import (ABMILX_COMMIT, EUPE_COMMIT, HERE, WEIGHT_REVISION,
                                 WEIGHT_SHA256, WEIGHT_URL)
-from ..train import environment
+from ..train import code_commit, environment, write_json, write_predictions
+from ..training_support.lock import training_lock
+from ..training_support.performance import TrainingRuntime
+from ..training_support.runtime_config import add_runtime_arguments, load_runtime_config
 
 PROJECT_ROOT = HERE
 PACKAGE_DIR = Path(__file__).resolve().parent
 RUNS = PACKAGE_DIR / "runs"
 PATCH_SIZE, HR_PER_REGION = 256, 4
 HR_KEY_MAP_FILE = PACKAGE_DIR / "hr_source_key_map.json"
-
-
-def write_json(path, data):
-    temporary = path.with_suffix(".tmp")
-    temporary.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    temporary.replace(path)
+TRAINABLE = ("downsample_layers.3", "stages.3")
+CONFIG_KEYS = {"seed", "epochs", "input_mode", "encoder_lr", "mil_lr",
+               "weight_decay", "precision", "augmentation", "hr_cache_roots"}
 
 
 def cache_key(path, key_map):
@@ -54,10 +53,11 @@ def read_hr_cache(fold, samples, config, key_map, expected_sha=None):
     roots = config["hr_cache_roots"]
     root = Path(roots[fold] if fold in roots else roots[str(fold)])
     index_path = root / "index.json"
-    digest = hashlib.sha256(index_path.read_bytes()).hexdigest()
+    raw_index = index_path.read_bytes()
+    digest = hashlib.sha256(raw_index).hexdigest()
     if expected_sha is not None and digest != expected_sha:
         raise ValueError(f"Fold {fold} HR cache index changed after fitting")
-    index = json.loads(index_path.read_text(encoding="utf-8"))
+    index = json.loads(raw_index)
     if (index["selector_fold"] != fold or index["k"] != HR_PER_REGION
             or index["patch_size"] != PATCH_SIZE or index["scale"] != 16):
         raise ValueError(f"Fold {fold} HR cache metadata does not match the Seed123 cache")
@@ -75,15 +75,18 @@ def read_hr_cache(fold, samples, config, key_map, expected_sha=None):
     return root, index, digest
 
 
-def load_hr(sample, cache_root, index, key_map, device):
+def load_hr(sample, cache_root, index, key_map, device, *, cache=None, index_sha256=None):
     images = []
     patch_dir = cache_root / "patches"
+    if cache is not None and cache.limit_bytes and index_sha256 is None:
+        raise ValueError("Cached HR reads require the validated index SHA-256")
+    version = (index["selector_fold"], index_sha256) if index_sha256 is not None else None
     for i, source in enumerate(sample["hr_paths"]):
         records = index["regions"][cache_key(source, key_map)]
         params = getattr(sample["lr_paths"][i], "params", None)
         for record in records:
-            with Image.open(patch_dir / record["filename"]) as image:
-                image = image.convert("RGB")
+            with open_image(patch_dir / record["filename"], (PATCH_SIZE, PATCH_SIZE),
+                            cache=cache, namespace="hr", version=version) as image:
                 if params is not None:
                     image = apply_transform(image, params)
                 if image.size != (PATCH_SIZE, PATCH_SIZE):
@@ -109,12 +112,14 @@ def make_optimizer(model, config):
     return torch.optim.AdamW(groups, weight_decay=config["weight_decay"])
 
 
-def forward_bag(model, lr_images, hr_images=None):
-    lr_features = encode_regions(model["encoder"], lr_images, None)
+def forward_bag(model, lr_images, hr_images=None, *, chunk_size=None, gradient_checkpointing=True):
+    encode = partial(encode_regions, model["encoder"], chunk_size=chunk_size,
+                     gradient_checkpointing=gradient_checkpointing)
+    lr_features = encode(lr_images)
     if hr_images is None:
         features = lr_features
     else:
-        hr_features = encode_regions(model["encoder"], hr_images, None)
+        hr_features = encode(hr_images)
         hr_features = hr_features.reshape(lr_features.shape[0], HR_PER_REGION, -1)
         features = torch.cat((lr_features.unsqueeze(1), hr_features), dim=1).flatten(0, 1)
     return model["mil"](features.unsqueeze(0)), features.shape
@@ -137,22 +142,26 @@ def metrics(rows):
 
 
 def run_epoch(model, loader, device, config, cache_root=None, cache_index=None,
-              key_map=None, optimizer=None):
+              key_map=None, optimizer=None, *, runtime=None, index_sha256=None):
     training = optimizer is not None
     model.train(training)
     criterion = nn.CrossEntropyLoss()
     loss_sum, predictions = 0.0, []
+    read_lr = load_lr if runtime is None else partial(runtime.prepare, "lr", load_lr)
+    read_hr = load_hr if runtime is None else partial(runtime.prepare, "hr", load_hr)
     with torch.set_grad_enabled(training):
         for sample in loader:
             if training:
                 optimizer.zero_grad(set_to_none=True)
-            lr_images = load_lr(sample, device)
-            hr_images = (load_hr(sample, cache_root, cache_index, key_map, device)
+            lr_images = read_lr(sample, device)
+            hr_images = (read_hr(sample, cache_root, cache_index, key_map, device, index_sha256=index_sha256)
                          if config["input_mode"] == "lr_hr" else None)
             target = torch.tensor([sample["label"]], device=device, dtype=torch.long)
             with torch.autocast(device_type=device.type, dtype=torch.bfloat16,
                                 enabled=config["precision"] == "bf16"):
-                logits, shape = forward_bag(model, lr_images, hr_images)
+                logits, _ = forward_bag(model, lr_images, hr_images,
+                                        chunk_size=config.get("encoder_chunk_size"),
+                                        gradient_checkpointing=config.get("gradient_checkpointing", True))
             loss = criterion(logits.float(), target)
             value = loss.item()
             if not math.isfinite(value):
@@ -170,14 +179,8 @@ def run_epoch(model, loader, device, config, cache_root=None, cache_index=None,
     return loss_sum / len(loader), predictions
 
 
-def write_predictions(path, rows):
-    with path.open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def fit_fold(fold, train_data, val_data, folder, device, config, cache_root, cache_index, key_map):
+def fit_fold(fold, train_data, val_data, folder, device, config, cache_root, cache_index, key_map,
+             runtime, index_sha256):
     folder.mkdir()
     random.seed(config["seed"])
     torch.manual_seed(config["seed"])
@@ -189,9 +192,11 @@ def fit_fold(fold, train_data, val_data, folder, device, config, cache_root, cac
     best, best_predictions = None, None
     with (folder / "epochs.jsonl").open("w", encoding="utf-8") as log:
         for epoch in range(1, config["epochs"] + 1):
-            train_loss, _ = run_epoch(model, train, device, config, cache_root, cache_index,
-                                      key_map, optimizer)
-            val_loss, predictions = run_epoch(model, val, device, config, cache_root, cache_index, key_map)
+            runtime.begin_epoch(optimizer)
+            train_loss, _ = runtime.run_pass("train", run_epoch, model, train, device, config, cache_root,
+                                             cache_index, key_map, optimizer, index_sha256=index_sha256)
+            val_loss, predictions = runtime.run_pass("val", run_epoch, model, val, device, config, cache_root,
+                                                     cache_index, key_map, index_sha256=index_sha256)
             record = {"fold": fold, "epoch": epoch, "train_loss": train_loss,
                       "val_loss": val_loss, "val": metrics(predictions)}
             if best is None or record["val"]["auc"] > best["val"]["auc"]:
@@ -200,6 +205,7 @@ def fit_fold(fold, train_data, val_data, folder, device, config, cache_root, cac
                 torch.save({"model": model.state_dict(), "fold": fold, "epoch": epoch,
                             "val_auc": record["val"]["auc"]}, temporary)
                 temporary.replace(folder / "best.pt")
+            record["performance"] = runtime.end_epoch(counts["model"])
             line = json.dumps(record, allow_nan=False)
             print(line, flush=True)
             log.write(line + "\n")
@@ -212,7 +218,8 @@ def fit_fold(fold, train_data, val_data, folder, device, config, cache_root, cac
 
 
 def fit_run(args, folder):
-    config = yaml.safe_load(args.config.read_text(encoding="utf-8-sig"))
+    config = load_runtime_config(yaml.safe_load(args.config.read_text(encoding="utf-8-sig")),
+                                 fast=getattr(args, "fast_runtime", False), recipe_keys=CONFIG_KEYS)
     if config["epochs"] != 50 or config["input_mode"] not in ("lr", "lr_hr"):
         raise ValueError("This four-run comparison uses fixed 50 epochs and lr or lr_hr input")
     if config["precision"] not in ("bf16", "fp32"):
@@ -231,14 +238,14 @@ def fit_run(args, folder):
         for fold in FOLDS:
             root, index, digest = read_hr_cache(fold, samples, config, key_map)
             hr_sources[str(fold)] = {"path": str(root), "index_sha256": digest}
-            hr_cache_data[fold] = (root, index)
+            hr_cache_data[fold] = (root, index, digest)
     run = {
         "name": args.run, "config": config, "folds": list(FOLDS), "data": provenance,
         "hr_cache": hr_sources,
         "hr_source_key_map_sha256": key_map_sha,
-        "encoder_trainable": ["downsample_layers.3", "stages.3"],
+        "encoder_trainable": TRAINABLE,
         "readout_layer_norm_trainable": False,
-        "code_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=PROJECT_ROOT, text=True).strip(),
+        "code_commit": code_commit(),
         "environment": environment(device),
         "official_models": {
             "eupe_commit": EUPE_COMMIT, "eupe_weight_url": WEIGHT_URL,
@@ -249,22 +256,45 @@ def fit_run(args, folder):
     write_json(folder / "run.json", run)
     (folder / "config.yaml").write_text(args.config.read_text(encoding="utf-8-sig"), encoding="utf-8")
     results = []
-    for fold in FOLDS:
-        train, val, _ = make_camil_datasets(protocol, samples, fold, augmentation=config["augmentation"])
-        if config["input_mode"] == "lr_hr":
-            root, index = hr_cache_data[fold]
-        else:
-            root, index = None, None
-        print(f"[fold {fold}] input={config['input_mode']} train_wsis={len(train)} val_wsis={len(val)}", flush=True)
-        results.append(fit_fold(fold, train, val, folder / f"fold_{fold}", device,
-                                 config, root, index, key_map))
+    with TrainingRuntime(folder, "fit", device, config, TRAINABLE) as perf:
+        for fold in FOLDS:
+            with perf.fold(fold):
+                train, val, _ = make_camil_datasets(protocol, samples, fold, augmentation=config["augmentation"])
+                root, index, digest = hr_cache_data.get(fold, (None, None, None))
+                print(f"[fold {fold}] input={config['input_mode']} train_wsis={len(train)} val_wsis={len(val)}", flush=True)
+                results.append(fit_fold(fold, train, val, folder / f"fold_{fold}", device,
+                                        config, root, index, key_map, perf, digest))
     write_json(folder / "fit_summary.json", results)
+
+
+def test_fold(fit, test_data, fold_dir, device, config, runtime, hr_source, key_map):
+    fold = fit["fold"]
+    checkpoint = torch.load(fold_dir / "best.pt", map_location="cpu", weights_only=True)
+    if (checkpoint["fold"], checkpoint["epoch"], checkpoint["val_auc"]) != (
+            fold, fit["best_epoch"], fit["best"]["val"]["auc"]):
+        raise ValueError(f"Fold {fold} checkpoint differs from best Val AUC record")
+    model = build_partial_model(device, pretrained=False)
+    model.load_state_dict(checkpoint["model"], strict=True)
+    del checkpoint
+    test = DataLoader(test_data, batch_size=1, collate_fn=collate_one_wsi)
+    root, index, digest = hr_source
+    runtime.begin_epoch()
+    loss, predictions = runtime.run_pass("test", run_epoch, model, test, device, config, root, index, key_map,
+                                         index_sha256=digest)
+    result = {"fold": fold, "best_epoch": fit["best_epoch"], "val": fit["best"]["val"],
+              "test_loss": loss, "test": metrics(predictions),
+              "performance": runtime.end_epoch(parameter_counts(model)["model"])}
+    write_predictions(fold_dir / "test_predictions.csv", predictions)
+    write_json(fold_dir / "test_metrics.json", result)
+    print(json.dumps(result, allow_nan=False), flush=True)
+    return result
 
 
 def test_run(args, folder):
     fitted = json.loads((folder / "fit_summary.json").read_text(encoding="utf-8"))
     run = json.loads((folder / "run.json").read_text(encoding="utf-8"))
-    config, provenance = run["config"], run["data"]
+    config = load_runtime_config(run["config"], recipe_keys=CONFIG_KEYS)
+    provenance = run["data"]
     if [row["fold"] for row in fitted] != run["folds"]:
         raise ValueError("Test requires all five fitted folds")
     protocol = load_protocol()
@@ -275,30 +305,18 @@ def test_run(args, folder):
         if key_map_sha != run["hr_source_key_map_sha256"]:
             raise ValueError("HR source key map changed after fitting")
         key_map = json.loads(HR_KEY_MAP_FILE.read_text(encoding="utf-8"))
-    device = torch.device(args.device or "cuda:0")
-    model = build_partial_model(device, pretrained=False)
+    device = torch.device(args.device or run["environment"]["device"])
     results = []
-    for fit in fitted:
-        fold = fit["fold"]
-        checkpoint = torch.load(folder / f"fold_{fold}" / "best.pt", map_location="cpu", weights_only=True)
-        if (checkpoint["fold"], checkpoint["epoch"], checkpoint["val_auc"]) != (
-                fold, fit["best_epoch"], fit["best"]["val"]["auc"]):
-            raise ValueError(f"Fold {fold} checkpoint differs from best Val AUC record")
-        model.load_state_dict(checkpoint["model"], strict=True)
-        _, _, test_data = make_camil_datasets(protocol, samples, fold)
-        test = DataLoader(test_data, batch_size=1, collate_fn=collate_one_wsi)
-        if config["input_mode"] == "lr_hr":
-            root, index, _ = read_hr_cache(fold, samples, config, key_map,
+    with TrainingRuntime(folder, "test", device, config, TRAINABLE) as perf:
+        for fit in fitted:
+            fold = fit["fold"]
+            with perf.fold(fold):
+                _, _, test_data = make_camil_datasets(protocol, samples, fold)
+                hr_source = (read_hr_cache(fold, samples, config, key_map,
                                            run["hr_cache"][str(fold)]["index_sha256"])
-        else:
-            root, index = None, None
-        loss, predictions = run_epoch(model, test, device, config, root, index, key_map)
-        result = {"fold": fold, "best_epoch": fit["best_epoch"], "val": fit["best"]["val"],
-                  "test_loss": loss, "test": metrics(predictions)}
-        write_predictions(folder / f"fold_{fold}" / "test_predictions.csv", predictions)
-        write_json(folder / f"fold_{fold}" / "test_metrics.json", result)
-        results.append(result)
-        print(json.dumps(result, allow_nan=False), flush=True)
+                             if config["input_mode"] == "lr_hr" else (None, None, None))
+                results.append(test_fold(fit, test_data, folder / f"fold_{fold}", device, config, perf,
+                                         hr_source, key_map))
     names = tuple(results[0]["test"])
     summary = {"folds": results,
                "mean": {name: mean(row["test"][name] for row in results) for name in names},
@@ -313,8 +331,9 @@ def main():
     fit = phases.add_parser("fit")
     fit.add_argument("--config", type=Path, required=True)
     fit.add_argument("--device", default="cuda:0")
+    add_runtime_arguments(fit)
     test = phases.add_parser("test")
-    test.add_argument("--device", default="cuda:0")
+    test.add_argument("--device", help="default: use the device recorded by fit")
     for phase in (fit, test):
         add_data_arguments(phase)
         phase.add_argument("--run", required=True)
@@ -322,10 +341,11 @@ def main():
     if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", args.run) is None:
         parser.error("--run must use letters, digits, underscores, hyphens or dots")
     folder = RUNS / args.run
-    if args.phase == "fit":
-        fit_run(args, folder)
-    else:
-        test_run(args, folder)
+    with training_lock(PROJECT_ROOT):
+        if args.phase == "fit":
+            fit_run(args, folder)
+        else:
+            test_run(args, folder)
 
 
 if __name__ == "__main__":

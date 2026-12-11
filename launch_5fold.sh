@@ -12,5 +12,6 @@ for arg in "$@"; do
             ;;
     esac
 done
+source training_support/lock.sh
 "${TRAIN_PYTHON:-python}" -B -u -m E2E_CleanBaseline.train fit --run "$run" "$@"
 "${TRAIN_PYTHON:-python}" -B -u -m E2E_CleanBaseline.train test --run "$run"

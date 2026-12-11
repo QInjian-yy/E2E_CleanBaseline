@@ -7,7 +7,6 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from PIL import Image
 from torch.utils.data import Dataset
 
 from .augmentation import (AugmentationConfig, AugmentedPath, apply_to_pair,
@@ -15,6 +14,7 @@ from .augmentation import (AugmentationConfig, AugmentedPath, apply_to_pair,
 from .data_modes import data_spec
 from .native_data import (NATIVE_COLUMNS, load_native_regions, native_manifest_path,
                           reject_native_legacy)
+from .ram_cache import open_image
 
 
 def _read_csv(path, required):
@@ -252,13 +252,13 @@ def collate_one_wsi(batch):
     return batch[0]
 
 
-def load_images(paths, size):
-    """Decode only the current micro-batch as CPU float32 RGB [m,3,size,size]."""
+def load_images(paths, size, *, cache=None):
+    """Read the requested images as CPU float32 RGB [m,3,size,size]."""
     if not paths:
         raise ValueError("Image micro-batch cannot be empty")
     batch = torch.empty((len(paths), 3, size, size), dtype=torch.float32)
     for index, path in enumerate(paths):
-        with Image.open(os.fspath(path)) as image:
+        with open_image(os.fspath(path), (size, size), cache=cache, namespace="lr", preserve_mode=True) as image:
             if image.size != (size, size):
                 raise ValueError("{} has size {}; expected ({}, {}), no resize allowed"
                                  .format(path, image.size, size, size))

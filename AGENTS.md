@@ -346,3 +346,13 @@ first/
 本次先完成管理规范保存、GitHub 同步和服务器就绪检查，不擅自启动新的正式五折实验。
 
 之后所有新 Baseline 实验均按照 AGENTS.md 中的规范执行。
+
+## 十二、公共训练基础设施与资源管理规范
+
+1. 新实验默认使用 `launch_fast.sh` 或通过 `--fast-runtime` 载入公共模板 `training_support/defaults.yaml`。LR 与 HR 共享一个 12 GiB 的进程内 FastRAM LRU，统一复用 `data_support/ram_cache.py`。缓存只保存原始 RGB `uint8` 像素。每次取图仍按原逻辑执行动态增强，禁止缓存增强图、归一化数据和 Encoder 特征。
+2. 新实验默认关闭 Gradient Checkpointing，按尺度整批编码完整 WSI。分块选项单独控制，MIL 始终接收完整 Bag。每折仍按最高 Val AUC 保存 `best.pt` 和对应验证预测。历史 YAML 和历史运行中缺失的新字段沿用历史行为。
+3. 同一阶段一份缓存，Epoch 间复用，折间保留 LR 并清空旧折 HR。Fit 和 Test 各自使用独立进程，结束或可处理的异常退出时清空所有像素。五折和各组实验串行。下一组开始前确认前组 Fit/Test 进程已退出，检查 GPU 剩余显存、MemAvailable、磁盘挂载和残留训练进程。项目运行锁应覆盖 Fit/Test，连续实验不得积累前一组的缓存。
+4. 保存逐轮和逐折的缓存、RSS、系统可用内存、显存、学习率和耗时数据。更换 Encoder、微调范围、输入分辨率、HR 数量或输入方式后，重复最大 Bag 显存验证。发生 OOM 时停止并记录真实输入规模与显存，不静默修改精度、分块、分辨率、微调范围或 Gradient Checkpointing。
+5. 只在租用的 GPU-3090 操作新 Baseline。等当前 Fit 和 Test 结束且进程退出后再同步和验证新代码。不操作学校服务器、旧项目或其他训练任务。日志和结果仍按原有每 7 天周期归档。
+
+具体配置、监控字段和验证命令见 [FastRAM 使用说明](docs/FASTRAM_TRAINING.md)。

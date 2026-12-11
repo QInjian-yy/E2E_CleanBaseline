@@ -1,0 +1,9 @@
+data_cache:
+  enabled: true
+  max_gib: 12
+  dtype: uint8
+  policy: lru
+  retain_lr_across_folds: true
+  clear_hr_between_folds: true
+gradient_checkpointing: false
+encoder_chunk_size: null

@@ -23,8 +23,8 @@ def load_protocol():
     return protocol
 
 
-def load_lr(sample, device):
-    images = load_images(sample["lr_paths"], REGION_SIZE)
+def load_lr(sample, device, *, cache=None):
+    images = load_images(sample["lr_paths"], REGION_SIZE, cache=cache)
     return normalize(images, RGB_MEAN, RGB_STD, inplace=True).to(device)
 
 
