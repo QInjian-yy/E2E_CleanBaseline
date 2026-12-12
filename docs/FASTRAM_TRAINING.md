@@ -12,9 +12,16 @@ data_cache:
   clear_hr_between_folds: true
 gradient_checkpointing: false
 encoder_chunk_size: null
+augmentation_threads: 4
 ```
 
 新实验 YAML 可覆盖模板中的字段。用 `data_cache.enabled: false` 关闭缓存，`max_gib` 调整总像素容量，`gradient_checkpointing: true` 启用反向重算。`encoder_chunk_size: null` 按尺度整批编码，正整数只改变每次编码的图像数，MIL 仍处理同一完整 WSI Bag。`clear_hr_between_folds` 必须为 true。
+
+## WSI 内并行增强
+
+三个入口共用 `augmentation_threads`。快速模板默认用 4 个 CPU 工作线程，配方写 `augmentation_threads: 1` 即可串行执行。常规启动和历史 `run.json` 缺少该字段时沿用串行行为。生效值会写入 `run.json`、阶段开始日志和逐轮 `performance`。
+
+主线程按原顺序为每个 Region 抽取一份增强参数、访问共享 FastRAM，并为每张图指定输出位置。工作线程只处理独立的 PIL 图像副本，同一 Region 的 LR 和四张 HR 共用增强参数。主线程等这一尺度全部完成后再统一转换张量、归一化、传到 GPU。验证和测试没有随机增强，直接读取原图。线程池跨轮、跨折复用，在阶段结束或异常退出时关闭。
 
 ## 运行和查看指标
 
