@@ -171,3 +171,12 @@ tail -f "$log"
 | [LR+HR，Encoder LR 2.5e-6](first/eupe_abmilx_partial4_s123_20261210_153930-lrhr-enc2p5e6/README.md) | 0.8675 ± 0.0419 | 0.8448 ± 0.0691 | 0.7667 ± 0.0425 |
 
 指标为五折均值 ± 样本标准差。LR-only 两组每折 50 轮，LR+HR 组实际为 50/30/30/30/30 轮。[第一个实验周期的完整记录](first/README.md)
+
+## 第二个实验周期对照
+
+第四、第五组均使用 LR + 4HR，部分微调 EUPE，五折各训练 50 轮。两组的训练配置仅 Encoder 学习率不同。下表为五折均值 ± 样本标准差。[第二个实验周期的完整记录](second/README.md)
+
+| 实验 | 最佳 Val AUC | Test AUC | Test BACC | Test 肿瘤召回 |
+| --- | ---: | ---: | ---: | ---: |
+| [第四组，Encoder LR 1e-5](second/eupe_abmilx_lrhr_enc1e5_fast_20261211_184928/README.md) | 0.8653 ± 0.0367 | 0.8504 ± 0.0669 | 0.7979 ± 0.0768 | 0.7375 ± 0.0171 |
+| [第五组，Encoder LR 2.5e-6](second/eupe_abmilx_lrhr_enc2p5e6_fast_g5_20261212_073045/README.md) | 0.8680 ± 0.0422 | 0.8367 ± 0.0595 | 0.7862 ± 0.0394 | 0.6875 ± 0.0699 |
