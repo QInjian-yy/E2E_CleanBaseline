@@ -49,6 +49,18 @@ nvidia-smi --query-gpu=name,memory.total,memory.used,memory.free,utilization.gpu
 free -h
 ```
 
+## Group 6 on GPU-3090
+
+Group 6 uses the LR+4HR recipe from group 5 with the encoder LR changed from `2.5e-6` to `5e-6` and four CPU augmentation workers. The MIL LR stays at `2e-4`. Run this group separately from the four-run script. The fast launcher runs all five folds for 50 epochs each, then evaluates the best Val AUC checkpoint per fold on Test.
+
+```bash
+run="eupe_abmilx_lrhr_enc5e6_fast_g6_$(date +%Y%m%d_%H%M%S)"
+CUDA_VISIBLE_DEVICES=0 TRAIN_PYTHON=/home/ubuntu/miniconda3/envs/wsi/bin/python \
+  screen -L -Logfile "$PWD/partial_tuning/runs/$run.log" -dmS "$run" \
+  bash launch_fast.sh partial "$run" --config partial_tuning/config_lrhr_5e6.yaml \
+  --device cuda:0 --data-root /data/CAMELYON16
+```
+
 ## Historical boundary
 
 The original pure Baseline remains the fixed comparison. Its five-fold Test AUC was `0.7060 ± 0.0767`. The partial-tuning runs with balanced weighted/smoothed CE and early stopping had lower Test AUC (`0.6170` and `0.6075`); these four runs do not copy that combined recipe. Results must be selected by Val AUC, with Test used only after each five-fold fit is complete.
