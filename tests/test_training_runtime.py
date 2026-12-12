@@ -18,6 +18,7 @@ from torch import nn
 import yaml
 
 from E2E_CleanBaseline import train
+from E2E_CleanBaseline.data_support.augmentation import AugmentedPath, TransformParams
 from E2E_CleanBaseline.training_support.lock import training_lock
 from E2E_CleanBaseline.training_support.performance import TrainingRuntime
 from E2E_CleanBaseline.training_support.runtime_config import cache_limit, load_runtime_config
@@ -60,7 +61,10 @@ class RuntimeTests(unittest.TestCase):
                 self.assertEqual(cache_limit(resolved), 0)
                 self.assertIs(resolved["gradient_checkpointing"], True)
                 self.assertEqual(resolved["encoder_chunk_size"], config.get("encoder_chunk_size"))
+                self.assertEqual(resolved["augmentation_threads"], 1)
         defaults = load_runtime_config({}, fast=True)
+        self.assertGreater(defaults["augmentation_threads"], 1)
+        self.assertEqual(load_runtime_config({"augmentation_threads": 1}, fast=True)["augmentation_threads"], 1)
         self.assertEqual(cache_limit(defaults), 12_884_901_888)
         self.assertIs(defaults["gradient_checkpointing"], False)
         self.assertIsNone(defaults["encoder_chunk_size"])
@@ -69,12 +73,34 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(cache_limit(override), 0)
         self.assertEqual(override["encoder_chunk_size"], 4)
         self.assertIs(override["gradient_checkpointing"], True)
-        for invalid in ({"data_cache": []}, {"data_cache": {"max_gib": 0}},
+        for invalid in ({"augmentation_threads": 0}, {"augmentation_threads": True}, {"augmentation_threads": 1.5},
+                        {"data_cache": []}, {"data_cache": {"max_gib": 0}},
                         {"data_cache": {"max_gib": float("inf")}}, {"data_cache": {"extra": 1}},
                         {"data_cache": {"clear_hr_between_folds": False}},
                         {"encoder_chunk_size": True}, {"gradient_checkpointing": "false"}, {"data_cach": {}}):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 load_runtime_config(invalid, recipe_keys=set())
+
+    def test_augmentation_worker_error_reaches_trainer_and_closes_pool(self):
+        config = load_runtime_config({"precision": "fp32", "augmentation_threads": 2}, fast=True)
+        with TemporaryDirectory() as folder, redirect_stdout(io.StringIO()):
+            folder = Path(folder)
+            path = folder / "x.png"
+            Image.new("RGB", (512, 512)).save(path)
+            phase = TrainingRuntime(folder, "fit", CPU, config, "all")
+            with self.assertRaisesRegex(RuntimeError, "transform failed"), phase as runtime:
+                pool = runtime.augmentation_pool
+                runtime.begin_epoch()
+                with patch("E2E_CleanBaseline.data_support.wsi_data.apply_transform",
+                           side_effect=RuntimeError("transform failed")):
+                    sample = {"lr_paths": [AugmentedPath(path, TransformParams(True, False, 0))]}
+                    runtime.prepare("lr", train.load_lr, sample, CPU)
+            with self.assertRaises(RuntimeError):
+                pool.submit(int, 1)
+            start, end = rows(folder / "fit_resources.jsonl")
+            self.assertEqual(start["augmentation_threads"], 2)
+            self.assertTrue(end["failed"])
+            self.assertEqual(end["cache_bytes"], 0)
 
     def test_fold_lifecycle_and_interrupt_release(self):
         config = load_runtime_config({"precision": "fp32"}, fast=True)
@@ -129,7 +155,7 @@ class RuntimeTests(unittest.TestCase):
                                       "lr_paths": [file], "hr_paths": [None]}
                     split[part].append(slide)
             config = yaml.safe_load(train.CONFIG.read_text(encoding="utf-8"))
-            config.update(epochs=2, precision="fp32", augmentation={"enabled": False})
+            config.update(epochs=2, precision="fp32", augmentation={"enabled": True}, augmentation_threads=2)
             yaml_path = folder / "config.yaml"
             yaml_path.write_text(yaml.safe_dump(config), encoding="utf8")
             args = SimpleNamespace(config=yaml_path, device="cpu", fold=0, fast_runtime=True)
@@ -142,6 +168,8 @@ class RuntimeTests(unittest.TestCase):
                 self.assertFalse((run / "fold_0" / "test_predictions.csv").exists())
                 train.test_run(args, run)
             epochs = rows(run / "fold_0" / "epochs.jsonl")
+            self.assertEqual(json.loads((run / "run.json").read_text())["config"]["augmentation_threads"], 2)
+            self.assertEqual(epochs[0]["performance"]["augmentation_threads"], 2)
             self.assertEqual([row["performance"]["cache_misses"] for row in epochs], [4, 0])
             self.assertEqual([row["performance"]["cache_hits"] for row in epochs], [0, 4])
             self.assertEqual(epochs[1]["performance"]["cache_entries"], 4)

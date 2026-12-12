@@ -240,6 +240,8 @@ def max_bag(args, device):
 
 def benchmark(args, device):
     config = partial_config()
+    if args.augmentation_threads is not None:
+        config["augmentation_threads"] = args.augmentation_threads
     config["data_cache"]["enabled"] = args.case != "A"
     config["gradient_checkpointing"] = args.case != "C"
     protocol, samples, (root, index, keys, digest) = real_data(args, config)
@@ -254,7 +256,8 @@ def benchmark(args, device):
         return selected
 
     train, val = subset("train", 3), subset("val", 1)
-    emit("benchmark_plan", case=args.case, repeats=args.epochs, training_regions=[s["n_regions"] for s in train],
+    emit("benchmark_plan", case=args.case, repeats=args.epochs, augmentation_threads=config["augmentation_threads"],
+         training_regions=[s["n_regions"] for s in train],
          validation_regions=[s["n_regions"] for s in val], fold=args.fold, threads=torch.get_num_threads(),
          environment=baseline.environment(device), code_commit=baseline.code_commit())
     seed(config["seed"])
@@ -289,6 +292,7 @@ def main():
     bench = sub.add_parser("benchmark")
     bench.add_argument("--case", choices=("A", "B", "C"), required=True)
     bench.add_argument("--epochs", type=int, default=4)
+    bench.add_argument("--augmentation-threads", type=int, help="override the fast template (1 = serial)")
     for command in (bag, bench):
         command.add_argument("--fold", choices=range(5), type=int, default=0)
         command.add_argument("--output", type=Path, required=True, help="new directory for resource logs")
@@ -299,6 +303,8 @@ def main():
         parser.error("max-bag and benchmark require a CUDA device")
     if args.mode == "benchmark" and args.epochs < 2:
         parser.error("benchmark needs at least two epochs to measure cold and warm passes")
+    if args.mode == "benchmark" and args.augmentation_threads is not None and args.augmentation_threads < 1:
+        parser.error("--augmentation-threads must be positive")
     torch.set_num_threads(args.threads)
     with training_lock(baseline.HERE):
         if args.mode == "equivalence":

@@ -252,18 +252,35 @@ def collate_one_wsi(batch):
     return batch[0]
 
 
-def load_images(paths, size, *, cache=None):
-    """Read the requested images as CPU float32 RGB [m,3,size,size]."""
+def _write_pixels(image, params, output):
+    if params is not None:
+        image = apply_transform(image, params)
+    if image.mode != "RGB":
+        image = image.convert("RGB")
+    output[:] = np.asarray(image, dtype=np.uint8).transpose(2, 0, 1)
+
+
+def load_images(paths, size, *, cache=None, namespace="lr", version=None, executor=None):
+    """Read a scale in bag order. Only the caller touches the LRU and PyTorch."""
     if not paths:
         raise ValueError("Image micro-batch cannot be empty")
-    batch = torch.empty((len(paths), 3, size, size), dtype=torch.float32)
-    for index, path in enumerate(paths):
-        with open_image(os.fspath(path), (size, size), cache=cache, namespace="lr", preserve_mode=True) as image:
+    pixels = np.empty((len(paths), 3, size, size), dtype=np.uint8)
+    pending = []
+    for path, output in zip(paths, pixels):
+        with open_image(os.fspath(path), (size, size), cache=cache, namespace=namespace,
+                        version=version, preserve_mode=namespace == "lr") as image:
             if image.size != (size, size):
+                if namespace == "hr":
+                    raise ValueError(f"Expected {size}x{size} HR crop: {Path(path).name}")
                 raise ValueError("{} has size {}; expected ({}, {}), no resize allowed"
                                  .format(path, image.size, size, size))
-            if isinstance(path, AugmentedPath):
-                image = apply_transform(image, path.params)
-            array = np.array(image.convert("RGB"), dtype=np.uint8)
-        batch[index].copy_(torch.from_numpy(array).permute(2, 0, 1))
-    return batch.div_(255.0)
+            params = path.params if isinstance(path, AugmentedPath) else None
+            if executor is None or params is None:
+                _write_pixels(image, params, output)
+            else:
+                # The reader closes its image before the worker may start.
+                pending.append(executor.submit(_write_pixels, image.copy(), params, output))
+    for future in pending:
+        future.result()
+    dtype = torch.float32 if namespace == "lr" else torch.get_default_dtype()
+    return torch.from_numpy(pixels).to(dtype=dtype).div_(255.0)

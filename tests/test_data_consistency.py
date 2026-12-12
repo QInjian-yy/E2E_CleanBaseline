@@ -1,8 +1,11 @@
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 from pathlib import Path
 import random
 from tempfile import TemporaryDirectory
+import threading
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 from PIL import Image
@@ -41,10 +44,10 @@ class DataConsistencyTests(unittest.TestCase):
                 Image.fromarray(rng.integers(0, 256, shape, dtype=np.uint8)).save(self.root / "patches" / name)
         self.device = torch.device("cpu")
 
-    def images(self, sample, cache):
-        return (load_lr(sample, self.device, cache=cache),
+    def images(self, sample, cache, executor=None):
+        return (load_lr(sample, self.device, cache=cache, executor=executor),
                 load_hr(sample, self.root, self.index, self.key_map, self.device,
-                        cache=cache, index_sha256="validated-index"))
+                        cache=cache, index_sha256="validated-index", executor=executor))
 
     def check_equal(self, a, b):
         for left, right in zip(a, b):
@@ -83,6 +86,40 @@ class DataConsistencyTests(unittest.TestCase):
         self.check_equal(self.images(val, None), self.images(val, cache))
         with Image.open(val["lr_paths"][0]) as image:
             self.check_equal([self.images(val, cache)[0][0]], [normalize(to_tensor(image), RGB_MEAN, RGB_STD)])
+
+    def test_threaded_pairing_order_rng_and_cache(self):
+        self.addCleanup(random.setstate, random.getstate())
+        random.seed(17)
+        data = Camelyon16WSI([self.sample], {"enabled": True, "brightness": 0.15, "contrast": 0.15,
+                                             "saturation": 0.1, "hue": 0.01})
+        sample = data[0]
+        expected = self.images(sample, None)
+        state = random.getstate()
+        torch_state = torch.get_rng_state()
+        cache = FastRAMCache(8 * 2**20)
+        second_ready = threading.Event()
+
+        def out_of_order(image, params):
+            if image.width == 512 and params is sample["lr_paths"][0].params:
+                self.assertTrue(second_ready.wait(timeout=5))
+            result = apply_transform(image, params)
+            if image.width == 512 and params is sample["lr_paths"][1].params:
+                second_ready.set()
+            return result
+
+        with ThreadPoolExecutor(2) as pool:
+            with patch("E2E_CleanBaseline.data_support.wsi_data.apply_transform", side_effect=out_of_order):
+                self.check_equal(expected, self.images(sample, cache, pool))
+            self.assertTrue(second_ready.is_set())
+            self.check_equal(expected, self.images(sample, cache, pool))
+            self.assertEqual((cache.stats()["cache_misses"], cache.stats()["cache_hits"]), (10, 10))
+            self.assertEqual(state, random.getstate())
+            self.assertTrue(torch.equal(torch_state, torch.get_rng_state()))
+            next_sample = data[0]
+            self.check_equal(self.images(next_sample, None), self.images(next_sample, cache, pool))
+            plain = data.evaluation_view()[0]
+            with patch.object(pool, "submit", side_effect=AssertionError("unexpected evaluation augmentation")):
+                self.check_equal(self.images(plain, None), self.images(plain, cache, pool))
 
     def test_non_rgb_lr_retains_original_transform_order_and_size_errors(self):
         gray = self.root / "gray.png"

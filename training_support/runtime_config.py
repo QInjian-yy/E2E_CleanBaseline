@@ -45,7 +45,11 @@ def load_runtime_config(config, *, fast=False, recipe_keys=None):
     chunk = config.get("encoder_chunk_size", defaults["encoder_chunk_size"])
     if chunk is not None and (type(chunk) is not int or chunk < 1):
         raise ValueError("encoder_chunk_size must be null or a positive integer")
-    return {**config, "data_cache": cache, "gradient_checkpointing": checkpointing, "encoder_chunk_size": chunk}
+    threads = config.get("augmentation_threads", defaults["augmentation_threads"] if fast else 1)
+    if type(threads) is not int or threads < 1:
+        raise ValueError("augmentation_threads must be a positive integer")
+    return {**config, "data_cache": cache, "gradient_checkpointing": checkpointing,
+            "encoder_chunk_size": chunk, "augmentation_threads": threads}
 
 
 def cache_limit(config):

@@ -1,6 +1,7 @@
 """Cache scope, timing, and resource observations shared by Fit and Test."""
 
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import json
 import os
@@ -62,6 +63,8 @@ class TrainingRuntime:
         self.config = config
         self.encoder_trainable = encoder_trainable
         self.cache = FastRAMCache(cache_limit(config))
+        self.augmentation_threads = config.get("augmentation_threads", 1)
+        self.augmentation_pool = None
 
     def _cache_stats(self):
         stats = self.cache.stats()
@@ -84,12 +87,18 @@ class TrainingRuntime:
         self._event("phase_start", **memory_snapshot(self.device),
                     gpu_free_bytes=free, gpu_total_bytes=total,
                     data_cache=self.config["data_cache"],
+                    augmentation_threads=self.augmentation_threads,
                     gradient_checkpointing=self.config["gradient_checkpointing"],
                     encoder_chunk_size=self.config["encoder_chunk_size"],
                     precision=self.config["precision"], encoder_trainable=self.encoder_trainable)
+        if self.augmentation_threads > 1:
+            self.augmentation_pool = ThreadPoolExecutor(self.augmentation_threads, thread_name_prefix="wsi-augment")
         return self
 
     def __exit__(self, exc_type, exc, traceback):
+        if self.augmentation_pool is not None:
+            self.augmentation_pool.shutdown(wait=True, cancel_futures=True)
+            self.augmentation_pool = None
         self.cache.clear()
         self._event("phase_release", failed=exc_type is not None, **memory_snapshot(self.device))
 
@@ -122,7 +131,7 @@ class TrainingRuntime:
 
     def prepare(self, scale, reader, *args, **kwargs):
         start = time.perf_counter()
-        pixels = reader(*args, **kwargs, cache=self.cache)
+        pixels = reader(*args, **kwargs, cache=self.cache, executor=self.augmentation_pool)
         self.times[f"{scale}_prepare_s"] += time.perf_counter() - start
         return pixels
 
@@ -153,6 +162,7 @@ class TrainingRuntime:
             "gradient_checkpointing": self.config["gradient_checkpointing"],
             "gradient_checkpointing_active": self.phase == "fit" and self.config["gradient_checkpointing"],
             "encoder_chunk_size": self.config["encoder_chunk_size"],
+            "augmentation_threads": self.augmentation_threads,
             "encoder_trainable": self.encoder_trainable,
             "precision": self.config["precision"],
             "total_parameters": counts["total"],

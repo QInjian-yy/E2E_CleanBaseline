@@ -13,14 +13,13 @@ from statistics import mean, stdev
 import torch
 from torch import nn
 from torch.utils.data import DataLoader
-from torchvision.transforms.functional import normalize, to_tensor
+from torchvision.transforms.functional import normalize
 import yaml
 from sklearn.metrics import confusion_matrix, f1_score, precision_score, roc_auc_score
 
-from ..data_support.augmentation import apply_transform
+from ..data_support.augmentation import AugmentedPath
 from ..data_support.camil_data import FOLDS, make_camil_datasets
-from ..data_support.ram_cache import open_image
-from ..data_support.wsi_data import collate_one_wsi
+from ..data_support.wsi_data import collate_one_wsi, load_images
 from ..dataset import RGB_MEAN, RGB_STD, add_data_arguments, load_data, load_lr, load_protocol
 from ..model import (MIL_KWARGS, build_model, encode_regions, parameter_counts)
 from ..prepare_official import (ABMILX_COMMIT, EUPE_COMMIT, HERE, WEIGHT_REVISION,
@@ -75,8 +74,8 @@ def read_hr_cache(fold, samples, config, key_map, expected_sha=None):
     return root, index, digest
 
 
-def load_hr(sample, cache_root, index, key_map, device, *, cache=None, index_sha256=None):
-    images = []
+def load_hr(sample, cache_root, index, key_map, device, *, cache=None, index_sha256=None, executor=None):
+    paths = []
     patch_dir = cache_root / "patches"
     if cache is not None and cache.limit_bytes and index_sha256 is None:
         raise ValueError("Cached HR reads require the validated index SHA-256")
@@ -85,14 +84,9 @@ def load_hr(sample, cache_root, index, key_map, device, *, cache=None, index_sha
         records = index["regions"][cache_key(source, key_map)]
         params = getattr(sample["lr_paths"][i], "params", None)
         for record in records:
-            with open_image(patch_dir / record["filename"], (PATCH_SIZE, PATCH_SIZE),
-                            cache=cache, namespace="hr", version=version) as image:
-                if params is not None:
-                    image = apply_transform(image, params)
-                if image.size != (PATCH_SIZE, PATCH_SIZE):
-                    raise ValueError(f"Expected 256x256 HR crop: {record['filename']}")
-                images.append(to_tensor(image))
-    batch = torch.stack(images)
+            path = patch_dir / record["filename"]
+            paths.append(AugmentedPath(path, params) if params is not None else path)
+    batch = load_images(paths, PATCH_SIZE, cache=cache, namespace="hr", version=version, executor=executor)
     return normalize(batch, RGB_MEAN, RGB_STD, inplace=True).to(device)
 
 
