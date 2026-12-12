@@ -24,6 +24,9 @@ from .performance import TrainingRuntime, memory_snapshot
 from .runtime_config import load_runtime_config
 
 
+INSTANCES_PER_REGION = {"lr": 1, "hr": partial.HR_PER_REGION, "lr_hr": 1 + partial.HR_PER_REGION}
+
+
 def emit(event, **fields):
     print(json.dumps({"event": event, **fields}, allow_nan=False), flush=True)
 
@@ -34,7 +37,8 @@ def seed(value):
 
 
 def partial_config(input_mode="lr_hr"):
-    name = "config_lrhr_2p5e6.yaml" if input_mode == "lr_hr" else "config_lr_2p5e6.yaml"
+    name = {"lr": "config_lr_2p5e6.yaml", "lr_hr": "config_lrhr_2p5e6.yaml",
+            "hr": "config_hr_1e5.yaml"}[input_mode]
     return load_runtime_config(yaml.safe_load((partial.PACKAGE_DIR / name).read_text(encoding="utf-8")), fast=True)
 
 
@@ -105,7 +109,7 @@ def real_data(args, config):
     protocol = load_protocol()
     samples, provenance = load_data(protocol, args)
     root, index, digest, keys = None, None, None, None
-    if config["input_mode"] == "lr_hr":
+    if config["input_mode"] in partial.HR_MODES:
         keys = json.loads(partial.HR_KEY_MAP_FILE.read_text(encoding="utf-8"))
         root, index, digest = partial.read_hr_cache(args.fold, samples, config, keys)
     emit("data", slides=len(samples), regions=sum(s["n_regions"] for s in samples.values()),
@@ -139,27 +143,25 @@ def synthetic_sample(folder, n, with_hr, augmentation):
     return Camelyon16WSI([data], augmentation)[0], (folder, {"selector_fold": 0, "regions": regions}, keys, "synthetic")
 
 
-def load_inputs(runtime, sample, sources, with_hr):
-    lr = runtime.prepare("lr", load_lr, sample, runtime.device)
-    if not with_hr:
-        return lr, None
+def load_inputs(runtime, sample, sources, input_mode):
     root, index, keys, digest = sources
-    hr = runtime.prepare("hr", partial.load_hr, sample, root, index, keys, runtime.device, index_sha256=digest)
-    return lr, hr
+    return partial.load_inputs(sample, runtime.device, input_mode, root, index, keys,
+                               runtime=runtime, index_sha256=digest)
 
 
 def stress_step(runtime, config, model, optimizer, sample, sources, counts, step):
-    with_hr = config["input_mode"] == "lr_hr"
+    mode = config["input_mode"]
     device, n = runtime.device, sample["n_regions"]
     optimizer.zero_grad(set_to_none=True)
     runtime.begin_epoch(optimizer)
-    lr, hr = load_inputs(runtime, sample, sources, with_hr)
-    lr_shape, hr_shape = list(lr.shape), list(hr.shape) if hr is not None else None
+    lr, hr = load_inputs(runtime, sample, sources, mode)
+    lr_shape = list(lr.shape) if lr is not None else None
+    hr_shape = list(hr.shape) if hr is not None else None
     emit("max_bag_step_start", step=step, regions=n, lr_shape=lr_shape, hr_shape=hr_shape,
          gradient_checkpointing=False, encoder_chunk_size=None, parameters=counts)
     with torch.autocast(device.type, dtype=torch.bfloat16):
         logits, shape = partial.forward_bag(model, lr, hr, gradient_checkpointing=False)
-    assert shape == (n * (5 if with_hr else 1), 768) and logits.shape == (1, 2)
+    assert shape == (n * INSTANCES_PER_REGION[mode], 768) and logits.shape == (1, 2)
     # Arbitrary synthetic target for the stress step. No real holdout label is consumed.
     loss = nn.functional.cross_entropy(logits.float(), torch.tensor([sample["label"]], device=device))
     assert loss.isfinite().item()
@@ -176,8 +178,8 @@ def stress_step(runtime, config, model, optimizer, sample, sources, counts, step
 
 def verify_bag(runtime, config, n, real, real_sources, full_encoder, scratch):
     device = runtime.device
-    with_hr = config["input_mode"] == "lr_hr"
-    sample, sources = synthetic_sample(scratch, n, with_hr, config["augmentation"])
+    mode = config["input_mode"]
+    sample, sources = synthetic_sample(scratch, n, mode in partial.HR_MODES, config["augmentation"])
     model = build_model(device, "all") if full_encoder else partial.build_partial_model(device)
     counts = parameter_counts(model)
     assert counts["model"]["total"] == 28_086_977
@@ -195,22 +197,26 @@ def verify_bag(runtime, config, n, real, real_sources, full_encoder, scratch):
     model.eval()
     runtime.begin_epoch()
     with torch.no_grad(), torch.autocast(device.type, dtype=torch.bfloat16):
-        lr, hr = load_inputs(runtime, real, real_sources, with_hr)
-        uncached_lr = load_lr(real, device)
-        assert torch.equal(lr, uncached_lr)
-        del uncached_lr
-        if with_hr:
+        lr, hr = load_inputs(runtime, real, real_sources, mode)
+        if mode != "hr":
+            uncached_lr = load_lr(real, device)
+            assert torch.equal(lr, uncached_lr)
+            del uncached_lr
+        if mode in partial.HR_MODES:
             uncached_hr = partial.load_hr(real, *real_sources[:3], device)
             assert torch.equal(hr, uncached_hr)
             del uncached_hr
-        hits_lr, hits_hr = load_inputs(runtime, real, real_sources, with_hr)
-        assert torch.equal(lr, hits_lr)
-        if with_hr:
+        hits_lr, hits_hr = load_inputs(runtime, real, real_sources, mode)
+        if mode == "hr":
+            assert lr is hits_lr is None and runtime.cache.namespace_stats("lr")["bytes"] == 0
+        else:
+            assert torch.equal(lr, hits_lr)
+        if mode in partial.HR_MODES:
             assert torch.equal(hr, hits_hr)
         del hits_lr, hits_hr
         logits, shape = partial.forward_bag(model, lr, hr, gradient_checkpointing=False)
     torch.cuda.synchronize(device)
-    assert logits.isfinite().all().item() and shape == (n * (5 if with_hr else 1), 768)
+    assert logits.isfinite().all().item() and shape == (n * INSTANCES_PER_REGION[mode], 768)
     emit("max_real_read_forward_pass", mil_input_shape=[1, *shape], logits_shape=list(logits.shape),
          **runtime.end_epoch(counts["model"]))
 
@@ -287,7 +293,7 @@ def main():
     sub = parser.add_subparsers(dest="mode", required=True)
     sub.add_parser("equivalence")
     bag = sub.add_parser("max-bag")
-    bag.add_argument("--input-mode", choices=("lr", "lr_hr"), required=True)
+    bag.add_argument("--input-mode", choices=partial.INPUT_MODES, required=True)
     bag.add_argument("--encoder", choices=("last_stage", "all"), default="last_stage")
     bench = sub.add_parser("benchmark")
     bench.add_argument("--case", choices=("A", "B", "C"), required=True)

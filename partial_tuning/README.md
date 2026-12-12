@@ -61,6 +61,24 @@ CUDA_VISIBLE_DEVICES=0 TRAIN_PYTHON=/home/ubuntu/miniconda3/envs/wsi/bin/python 
   --device cuda:0 --data-root /data/CAMELYON16
 ```
 
+## Group 7 on GPU-3090
+
+Group 7 measures the contribution of LR features to group 4. It uses the same fold-specific LR selector and four ordered HR crops per region. The classifier reads only HR pixels. Each region shares one set of augmentation parameters across its four crops. EUPE encodes `[4N,3,256,256]` and ABMILX receives `[1,4N,768]` once per slide. The manifest and LR path metadata still identify the regions.
+
+Use `config_hr_1e5.yaml` with the fast launcher. The encoder LR is `1e-5`, the MIL LR is `2e-4`, and four CPU workers apply augmentation. Each of the five folds runs for 50 epochs. The Test phase loads the checkpoint with the highest Val AUC per fold and verifies the same HR index hashes. Check `lr_cache_bytes` and `lr_prepare_s` in the logs. Both should be zero.
+
+Run the maximum bag check on the idle GPU before launching a fresh run.
+
+```bash
+export TRAIN_PYTHON=/home/ubuntu/miniconda3/envs/wsi/bin/python CUDA_VISIBLE_DEVICES=0
+run="eupe_abmilx_hr_enc1e5_fast_g7_$(date +%Y%m%d_%H%M%S)"
+"$TRAIN_PYTHON" -B -u -m E2E_CleanBaseline.training_support.verify_fast --device cuda:0 \
+  max-bag --input-mode hr --output "partial_tuning/runs/$run-max" &&
+  screen -L -Logfile "$PWD/partial_tuning/runs/$run.log" -dmS "$run" \
+    bash launch_fast.sh partial "$run" --config partial_tuning/config_hr_1e5.yaml \
+    --device cuda:0 --data-root /data/CAMELYON16
+```
+
 ## Historical boundary
 
 The original pure Baseline remains the fixed comparison. Its five-fold Test AUC was `0.7060 ± 0.0767`. The partial-tuning runs with balanced weighted/smoothed CE and early stopping had lower Test AUC (`0.6170` and `0.6075`); these four runs do not copy that combined recipe. Results must be selected by Val AUC, with Test used only after each five-fold fit is complete.

@@ -16,7 +16,7 @@ from E2E_CleanBaseline.data_support.augmentation import AugmentedPath, Transform
 from E2E_CleanBaseline.data_support.ram_cache import FastRAMCache
 from E2E_CleanBaseline.data_support.wsi_data import Camelyon16WSI, load_images
 from E2E_CleanBaseline.dataset import RGB_MEAN, RGB_STD, load_lr
-from E2E_CleanBaseline.partial_tuning.train import load_hr
+from E2E_CleanBaseline.partial_tuning.train import forward_bag, load_hr, load_inputs
 
 
 class DataConsistencyTests(unittest.TestCase):
@@ -120,6 +120,20 @@ class DataConsistencyTests(unittest.TestCase):
             plain = data.evaluation_view()[0]
             with patch.object(pool, "submit", side_effect=AssertionError("unexpected evaluation augmentation")):
                 self.check_equal(self.images(plain, None), self.images(plain, cache, pool))
+
+    def test_hr_only_uses_the_same_ordered_crops_without_reading_lr(self):
+        self.addCleanup(random.setstate, random.getstate())
+        sample = Camelyon16WSI([self.sample], {"enabled": True, "brightness": 0.15})[0]
+        expected = load_hr(sample, self.root, self.index, self.key_map, self.device)
+        with patch("E2E_CleanBaseline.partial_tuning.train.load_lr", side_effect=AssertionError("LR read")):
+            lr, hr = load_inputs(sample, self.device, "hr", self.root, self.index, self.key_map)
+        self.assertIsNone(lr)
+        torch.testing.assert_close(hr, expected, rtol=0, atol=0)
+        model = {"encoder": torch.nn.Sequential(torch.nn.AdaptiveAvgPool2d(1), torch.nn.Flatten(1)),
+                 "mil": torch.nn.Identity()}
+        bag, shape = forward_bag(model, lr, hr, gradient_checkpointing=False)
+        self.assertEqual(shape, (8, 3))
+        torch.testing.assert_close(bag, expected.mean(dim=(2, 3)).unsqueeze(0))
 
     def test_non_rgb_lr_retains_original_transform_order_and_size_errors(self):
         gray = self.root / "gray.png"

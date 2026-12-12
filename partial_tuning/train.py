@@ -33,6 +33,8 @@ PROJECT_ROOT = HERE
 PACKAGE_DIR = Path(__file__).resolve().parent
 RUNS = PACKAGE_DIR / "runs"
 PATCH_SIZE, HR_PER_REGION = 256, 4
+HR_MODES = ("lr_hr", "hr")
+INPUT_MODES = ("lr", *HR_MODES)
 HR_KEY_MAP_FILE = PACKAGE_DIR / "hr_source_key_map.json"
 TRAINABLE = ("downsample_layers.3", "stages.3")
 CONFIG_KEYS = {"seed", "epochs", "input_mode", "encoder_lr", "mil_lr",
@@ -90,6 +92,15 @@ def load_hr(sample, cache_root, index, key_map, device, *, cache=None, index_sha
     return normalize(batch, RGB_MEAN, RGB_STD, inplace=True).to(device)
 
 
+def load_inputs(sample, device, input_mode, cache_root, cache_index, key_map, *, runtime=None, index_sha256=None):
+    read_lr = load_lr if runtime is None else partial(runtime.prepare, "lr", load_lr)
+    read_hr = load_hr if runtime is None else partial(runtime.prepare, "hr", load_hr)
+    lr = read_lr(sample, device) if input_mode != "hr" else None
+    hr = (read_hr(sample, cache_root, cache_index, key_map, device, index_sha256=index_sha256)
+          if input_mode in HR_MODES else None)
+    return lr, hr
+
+
 def build_partial_model(device, *, pretrained=True):
     model = build_model(device, "last_stage", pretrained=pretrained)
     # The official EUPE readout LayerNorm is outside the last stage and downsampler.
@@ -109,10 +120,12 @@ def make_optimizer(model, config):
 def forward_bag(model, lr_images, hr_images=None, *, chunk_size=None, gradient_checkpointing=True):
     encode = partial(encode_regions, model["encoder"], chunk_size=chunk_size,
                      gradient_checkpointing=gradient_checkpointing)
-    lr_features = encode(lr_images)
-    if hr_images is None:
-        features = lr_features
+    if lr_images is None:
+        features = encode(hr_images)
+    elif hr_images is None:
+        features = encode(lr_images)
     else:
+        lr_features = encode(lr_images)
         hr_features = encode(hr_images)
         hr_features = hr_features.reshape(lr_features.shape[0], HR_PER_REGION, -1)
         features = torch.cat((lr_features.unsqueeze(1), hr_features), dim=1).flatten(0, 1)
@@ -141,15 +154,12 @@ def run_epoch(model, loader, device, config, cache_root=None, cache_index=None,
     model.train(training)
     criterion = nn.CrossEntropyLoss()
     loss_sum, predictions = 0.0, []
-    read_lr = load_lr if runtime is None else partial(runtime.prepare, "lr", load_lr)
-    read_hr = load_hr if runtime is None else partial(runtime.prepare, "hr", load_hr)
     with torch.set_grad_enabled(training):
         for sample in loader:
             if training:
                 optimizer.zero_grad(set_to_none=True)
-            lr_images = read_lr(sample, device)
-            hr_images = (read_hr(sample, cache_root, cache_index, key_map, device, index_sha256=index_sha256)
-                         if config["input_mode"] == "lr_hr" else None)
+            lr_images, hr_images = load_inputs(sample, device, config["input_mode"], cache_root, cache_index,
+                                               key_map, runtime=runtime, index_sha256=index_sha256)
             target = torch.tensor([sample["label"]], device=device, dtype=torch.long)
             with torch.autocast(device_type=device.type, dtype=torch.bfloat16,
                                 enabled=config["precision"] == "bf16"):
@@ -214,8 +224,8 @@ def fit_fold(fold, train_data, val_data, folder, device, config, cache_root, cac
 def fit_run(args, folder):
     config = load_runtime_config(yaml.safe_load(args.config.read_text(encoding="utf-8-sig")),
                                  fast=getattr(args, "fast_runtime", False), recipe_keys=CONFIG_KEYS)
-    if config["epochs"] != 50 or config["input_mode"] not in ("lr", "lr_hr"):
-        raise ValueError("This four-run comparison uses fixed 50 epochs and lr or lr_hr input")
+    if config["epochs"] != 50 or config["input_mode"] not in INPUT_MODES:
+        raise ValueError(f"Expected 50 epochs and an input mode in {INPUT_MODES}")
     if config["precision"] not in ("bf16", "fp32"):
         raise ValueError("precision must be bf16 or fp32")
     if folder.exists():
@@ -226,7 +236,7 @@ def fit_run(args, folder):
     samples, provenance = load_data(protocol, args)
     hr_sources, hr_cache_data = {}, {}
     key_map, key_map_sha = {}, None
-    if config["input_mode"] == "lr_hr":
+    if config["input_mode"] in HR_MODES:
         key_map_sha = hashlib.sha256(HR_KEY_MAP_FILE.read_bytes()).hexdigest()
         key_map = json.loads(HR_KEY_MAP_FILE.read_text(encoding="utf-8"))
         for fold in FOLDS:
@@ -294,7 +304,7 @@ def test_run(args, folder):
     protocol = load_protocol()
     samples, _ = load_data(protocol, args, recorded=provenance)
     key_map, key_map_sha = {}, None
-    if config["input_mode"] == "lr_hr":
+    if config["input_mode"] in HR_MODES:
         key_map_sha = hashlib.sha256(HR_KEY_MAP_FILE.read_bytes()).hexdigest()
         if key_map_sha != run["hr_source_key_map_sha256"]:
             raise ValueError("HR source key map changed after fitting")
@@ -308,7 +318,7 @@ def test_run(args, folder):
                 _, _, test_data = make_camil_datasets(protocol, samples, fold)
                 hr_source = (read_hr_cache(fold, samples, config, key_map,
                                            run["hr_cache"][str(fold)]["index_sha256"])
-                             if config["input_mode"] == "lr_hr" else (None, None, None))
+                             if config["input_mode"] in HR_MODES else (None, None, None))
                 results.append(test_fold(fit, test_data, folder / f"fold_{fold}", device, config, perf,
                                          hr_source, key_map))
     names = tuple(results[0]["test"])
