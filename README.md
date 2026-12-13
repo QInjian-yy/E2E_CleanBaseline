@@ -174,9 +174,11 @@ tail -f "$log"
 
 ## 第二个实验周期对照
 
-第四、第五组均使用 LR + 4HR，部分微调 EUPE，五折各训练 50 轮。两组的训练配置仅 Encoder 学习率不同。下表为五折均值 ± 样本标准差。[第二个实验周期的完整记录](second/README.md)
+第四至第六组使用 LR + 4HR，第七组使用预选 4HR-only。各组均部分微调 EUPE，五折各训练 50 轮。下表为五折均值 ± 样本标准差。[第二个实验周期的完整记录](second/README.md)
 
 | 实验 | 最佳 Val AUC | Test AUC | Test BACC | Test 肿瘤召回 |
 | --- | ---: | ---: | ---: | ---: |
 | [第四组，Encoder LR 1e-5](second/eupe_abmilx_lrhr_enc1e5_fast_20261211_184928/README.md) | 0.8653 ± 0.0367 | 0.8504 ± 0.0669 | 0.7979 ± 0.0768 | 0.7375 ± 0.0171 |
 | [第五组，Encoder LR 2.5e-6](second/eupe_abmilx_lrhr_enc2p5e6_fast_g5_20261212_073045/README.md) | 0.8680 ± 0.0422 | 0.8367 ± 0.0595 | 0.7862 ± 0.0394 | 0.6875 ± 0.0699 |
+| [第六组，LR + 4HR，Encoder LR 5e-6](second/eupe_abmilx_lrhr_enc5e6_fast_g6_20261212_221248/README.md) | 0.8673 ± 0.0368 | 0.8423 ± 0.0669 | 0.8121 ± 0.0378 | 0.7188 ± 0.1105 |
+| [第七组，4HR-only，Encoder LR 1e-5](second/eupe_abmilx_hr_enc1e5_fast_g7_20261213_064624/README.md) | 0.8705 ± 0.0495 | 0.8395 ± 0.0750 | 0.7960 ± 0.0561 | 0.6562 ± 0.0383 |
