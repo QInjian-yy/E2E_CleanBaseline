@@ -94,6 +94,25 @@ The encoder learning rate is `2.5e-6`. Groups 7, 8, and 9 use the same
 4HR-only data, four augmentation threads, and five folds of 50 epochs
 to compare encoder learning rates by Val AUC.
 
+## Groups 10 and 11 on GPU-3090
+
+Group 10 repeats group 6 with training seed 2. Group 11 repeats group 8
+with the same seed. Both use the Seed123 split, Encoder LR `5e-6`,
+MIL LR `2e-4`, four augmentation threads and five folds of 50 epochs.
+The pair measures whether the effect of adding LR recurs across training seeds.
+
+The launcher runs group 10 Fit and Test, then group 11 Fit and Test.
+The project lock covers the queue, and each run has its own log.
+
+```bash
+stamp=$(date +%Y%m%d_%H%M%S)
+queue="eupe_abmilx_enc5e6_seed2_g10_g11_$stamp"
+mkdir -p partial_tuning/runs
+CUDA_VISIBLE_DEVICES=0 TRAIN_PYTHON=/home/ubuntu/miniconda3/envs/wsi/bin/python \
+  screen -L -Logfile "$PWD/partial_tuning/runs/$queue.log" -dmS "$queue" \
+  bash partial_tuning/launch_seed2_serial.sh "$stamp"
+```
+
 ## Historical boundary
 
 The original pure Baseline remains the fixed comparison. Its five-fold Test AUC was `0.7060 ± 0.0767`. The partial-tuning runs with balanced weighted/smoothed CE and early stopping had lower Test AUC (`0.6170` and `0.6075`); these four runs do not copy that combined recipe. Results must be selected by Val AUC, with Test used only after each five-fold fit is complete.
