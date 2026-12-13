@@ -79,6 +79,14 @@ run="eupe_abmilx_hr_enc1e5_fast_g7_$(date +%Y%m%d_%H%M%S)"
     --device cuda:0 --data-root /data/CAMELYON16
 ```
 
+## Group 8 on GPU-3090
+
+Use `config_hr_5e6.yaml` with the same 4HR-only data and fast launcher as group 7.
+The encoder learning rate is `5e-6`. Compare groups 7 and 8 for the encoder
+learning rate, and groups 6 and 8 for the LR input with four augmentation
+threads and the same learning rates. Fit all five folds for 50 epochs and
+select each checkpoint by Val AUC before Test.
+
 ## Historical boundary
 
 The original pure Baseline remains the fixed comparison. Its five-fold Test AUC was `0.7060 ± 0.0767`. The partial-tuning runs with balanced weighted/smoothed CE and early stopping had lower Test AUC (`0.6170` and `0.6075`); these four runs do not copy that combined recipe. Results must be selected by Val AUC, with Test used only after each five-fold fit is complete.
