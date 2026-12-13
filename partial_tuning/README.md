@@ -87,6 +87,13 @@ learning rate, and groups 6 and 8 for the LR input with four augmentation
 threads and the same learning rates. Fit all five folds for 50 epochs and
 select each checkpoint by Val AUC before Test.
 
+## Group 9 on GPU-3090
+
+Use `config_hr_2p5e6.yaml` with the group 8 launcher and a new run name.
+The encoder learning rate is `2.5e-6`. Groups 7, 8, and 9 use the same
+4HR-only data, four augmentation threads, and five folds of 50 epochs
+to compare encoder learning rates by Val AUC.
+
 ## Historical boundary
 
 The original pure Baseline remains the fixed comparison. Its five-fold Test AUC was `0.7060 ± 0.0767`. The partial-tuning runs with balanced weighted/smoothed CE and early stopping had lower Test AUC (`0.6170` and `0.6075`); these four runs do not copy that combined recipe. Results must be selected by Val AUC, with Test used only after each five-fold fit is complete.
