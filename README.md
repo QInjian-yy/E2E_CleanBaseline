@@ -174,7 +174,7 @@ tail -f "$log"
 
 ## 第二个实验周期对照
 
-第四至第六组使用 LR + 4HR，第七至第九组使用预选 4HR-only。各组均部分微调 EUPE，五折各训练 50 轮。下表为五折均值 ± 样本标准差。[第二个实验周期的完整记录](second/README.md)
+第四至第六组及第十组使用 LR + 4HR，第七至第九组使用预选 4HR-only。各组均部分微调 EUPE，五折各训练 50 轮。下表为五折均值 ± 样本标准差。[第二个实验周期的完整记录](second/README.md)
 
 | 实验 | 最佳 Val AUC | Test AUC | Test BACC | Test 肿瘤召回 |
 | --- | ---: | ---: | ---: | ---: |
@@ -184,3 +184,4 @@ tail -f "$log"
 | [第七组，4HR-only，Encoder LR 1e-5](second/eupe_abmilx_hr_enc1e5_fast_g7_20261213_064624/README.md) | 0.8705 ± 0.0495 | 0.8395 ± 0.0750 | 0.7960 ± 0.0561 | 0.6562 ± 0.0383 |
 | [第八组，4HR-only，Encoder LR 5e-6](second/eupe_abmilx_hr_enc5e6_fast_g8_20261213_123619/README.md) | 0.8694 ± 0.0490 | 0.8380 ± 0.0758 | 0.7824 ± 0.0640 | 0.6375 ± 0.0568 |
 | [第九组，4HR-only，Encoder LR 2.5e-6](second/eupe_abmilx_hr_enc2p5e6_fast_g9_20261213_193307/README.md) | 0.8705 ± 0.0470 | 0.8498 ± 0.0810 | 0.7822 ± 0.0734 | 0.7438 ± 0.1022 |
+| [第十组，LR+4HR，Encoder LR 5e-6，种子 2](second/eupe_abmilx_lrhr_enc5e6_fast_g10_seed2_20261214_005743/README.md) | 0.8506 ± 0.0416 | 0.8333 ± 0.0565 | 0.7793 ± 0.0590 | 0.6875 ± 0.0442 |
