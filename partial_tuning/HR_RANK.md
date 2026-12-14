@@ -1,4 +1,6 @@
-# HR-only ranking supervision
+# HR ranking supervision
+
+G14 uses the G6 LR+4HR configuration and training seed 1. All instances contribute to the slide classifier. The ranking objective compares only HR scores in the shared bag. Each region contributes one LR score followed by four HR scores, so the trainer removes the LR entries before applying the existing HR annotations.
 
 G12 uses training seed 1 and the G8 configuration. G13 uses training seed 2 and the G11 configuration. Both use the Seed123 five-fold partition, BF16, 50 epochs per fold, the shared FastRAM settings, and the official EUPE and ABMILX forward passes. Encoder LR is `5e-6` and MIL LR is `2e-4`.
 

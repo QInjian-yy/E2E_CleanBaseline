@@ -23,6 +23,21 @@ class TinyMIL(nn.Module):
 
 
 class RankForwardTests(unittest.TestCase):
+    def test_lr_interleaving_preserves_hr_pair_indices(self):
+        model = nn.ModuleDict({"encoder": nn.Identity(), "mil": TinyMIL()})
+        config = {"encoder_chunk_size": None, "gradient_checkpointing": False}
+        lr = torch.tensor([[100.0], [200.0]], requires_grad=True)
+        images = torch.arange(8.0).reshape(8, 1).requires_grad_()
+        pairs = (torch.tensor([4]), torch.tensor([2]))
+        logits, rank = rank_forward(model, images, pairs, config, lr_images=lr)
+        expected, _ = hr.forward_bag(model, lr, images, gradient_checkpointing=False)
+        torch.testing.assert_close(logits, expected, rtol=0, atol=0)
+        torch.testing.assert_close(rank, torch.nn.functional.softplus(torch.tensor(-1.0)))
+        rank.backward()
+        torch.testing.assert_close(lr.grad, torch.zeros_like(lr))
+        self.assertLess(float(images.grad[4]), 0)
+        self.assertGreater(float(images.grad[2]), 0)
+
     def test_original_logits_and_rank_gradient(self):
         model = nn.ModuleDict({"encoder": nn.Identity(), "mil": TinyMIL()})
         config = {"encoder_chunk_size": None, "gradient_checkpointing": False}

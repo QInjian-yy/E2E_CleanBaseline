@@ -1,4 +1,4 @@
-"""Fit and evaluate the isolated 4HR-only experiment with XML ranking supervision."""
+"""Fit and evaluate 4HR or LR+4HR with XML ranking supervision on HR instances."""
 
 import argparse
 import hashlib
@@ -20,9 +20,9 @@ RANK_WEIGHT = 0.1
 RANK_MARGIN = 1.0
 
 
-def rank_forward(model, images, pairs, config):
+def rank_forward(model, images, pairs, config, *, lr_images=None):
     def forward():
-        return hr.forward_bag(model, None, images, chunk_size=config["encoder_chunk_size"],
+        return hr.forward_bag(model, lr_images, images, chunk_size=config["encoder_chunk_size"],
                               gradient_checkpointing=config["gradient_checkpointing"])
 
     if pairs is None:
@@ -34,6 +34,9 @@ def rank_forward(model, images, pairs, config):
     if raw.shape != (1, model["mil"].n_heads, instances, 1):
         raise ValueError(f"Unexpected Attention Plus shape {tuple(raw.shape)}")
     scores = raw[0, :, :, 0].float().mean(dim=0)
+    if lr_images is not None:
+        # forward_bag interleaves [LR, HR1, HR2, HR3, HR4] per region.
+        scores = scores.reshape(-1, hr.HR_PER_REGION + 1)[:, 1:].reshape(-1)
     positive, negative = pairs
     difference = scores[positive, None] - scores[negative][None, :]
     return logits, F.softplus(RANK_MARGIN - difference).mean()
@@ -46,11 +49,12 @@ def train_epoch(model, loader, device, config, root, index, key_map, targets, op
     rank_wsis = 0
     for sample in loader:
         optimizer.zero_grad(set_to_none=True)
-        _, images = hr.load_inputs(sample, device, "hr", root, index, key_map,
-                                   runtime=runtime, index_sha256=index_sha256)
+        lr_images, images = hr.load_inputs(sample, device, config["input_mode"], root, index, key_map,
+                                           runtime=runtime, index_sha256=index_sha256)
         label = torch.tensor([sample["label"]], dtype=torch.long, device=device)
         with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=config["precision"] == "bf16"):
-            logits, rank = rank_forward(model, images, targets.get(sample["slide_id"]), config)
+            logits, rank = rank_forward(model, images, targets.get(sample["slide_id"]), config,
+                                        lr_images=lr_images)
         ce = F.cross_entropy(logits.float(), label)
         loss = ce if rank is None else ce + RANK_WEIGHT * rank
         value = loss.item()
@@ -111,8 +115,8 @@ def prepare_fit(args):
 
     config_text = args.config.read_text(encoding="utf-8-sig")
     config = hr.load_runtime_config(yaml.safe_load(config_text), fast=True, recipe_keys=hr.CONFIG_KEYS)
-    if config["input_mode"] != "hr" or config["epochs"] != 50 or config["precision"] != "bf16":
-        raise ValueError("HR RankLoss requires the 50-epoch BF16 HR-only recipe")
+    if config["input_mode"] not in hr.HR_MODES or config["epochs"] != 50 or config["precision"] != "bf16":
+        raise ValueError("HR RankLoss requires a 50-epoch BF16 recipe with HR inputs")
     protocol = hr.load_protocol()
     samples, provenance = hr.load_data(protocol, args)
     key_map_bytes = hr.HR_KEY_MAP_FILE.read_bytes()
@@ -164,7 +168,7 @@ def fit_run(args, folder):
         for fold in hr.FOLDS:
             with runtime.fold(fold):
                 train, val, _ = hr.make_camil_datasets(protocol, samples, fold, augmentation=config["augmentation"])
-                print(f"[fold {fold}] input=hr train_wsis={len(train)} "
+                print(f"[fold {fold}] input={config['input_mode']} train_wsis={len(train)} "
                       f"rank_wsis={len(targets[fold])}", flush=True)
                 results.append(fit_fold(fold, train, val, folder / f"fold_{fold}", device, config,
                                         caches[fold], key_map, targets[fold], runtime))
