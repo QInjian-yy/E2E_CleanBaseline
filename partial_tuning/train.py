@@ -38,7 +38,15 @@ INPUT_MODES = ("lr", *HR_MODES)
 HR_KEY_MAP_FILE = PACKAGE_DIR / "hr_source_key_map.json"
 TRAINABLE = ("downsample_layers.3", "stages.3")
 CONFIG_KEYS = {"seed", "epochs", "input_mode", "encoder_lr", "mil_lr",
-               "weight_decay", "precision", "augmentation", "hr_cache_roots"}
+               "weight_decay", "precision", "augmentation", "hr_cache_roots", "region_cross_attention"}
+
+
+def load_config(config, *, fast=False):
+    config = load_runtime_config(config, fast=fast, recipe_keys=CONFIG_KEYS)
+    enabled = config.get("region_cross_attention", False)
+    if type(enabled) is not bool or (enabled and config["input_mode"] != "lr_hr"):
+        raise ValueError("region_cross_attention must be a boolean and requires lr_hr when enabled")
+    return config
 
 
 def cache_key(path, key_map):
@@ -101,18 +109,29 @@ def load_inputs(sample, device, input_mode, cache_root, cache_index, key_map, *,
     return lr, hr
 
 
-def build_partial_model(device, *, pretrained=True):
+def build_partial_model(device, *, pretrained=True, region_cross_attention=False):
     model = build_model(device, "last_stage", pretrained=pretrained)
     # The official EUPE readout LayerNorm is outside the last stage and downsampler.
     model["encoder"].norm.requires_grad_(False)
+    if region_cross_attention:
+        # Keep the baseline RNG sequence for slide shuffling and augmentation.
+        with torch.random.fork_rng(devices=[]):
+            attention = nn.MultiheadAttention(model["encoder"].embed_dim, MIL_KWARGS["n_heads"], batch_first=True)
+        # Start from the G14 forward pass before learning the residual.
+        nn.init.zeros_(attention.out_proj.weight)
+        nn.init.zeros_(attention.out_proj.bias)
+        model["region_cross_attention"] = attention.to(device)
     return model
 
 
 def make_optimizer(model, config):
+    mil_params = list(model["mil"].parameters())
+    if "region_cross_attention" in model:
+        mil_params.extend(model["region_cross_attention"].parameters())
     groups = [
         {"params": [p for p in model["encoder"].parameters() if p.requires_grad],
          "lr": config["encoder_lr"]},
-        {"params": model["mil"].parameters(), "lr": config["mil_lr"]},
+        {"params": mil_params, "lr": config["mil_lr"]},
     ]
     return torch.optim.AdamW(groups, weight_decay=config["weight_decay"])
 
@@ -125,10 +144,13 @@ def forward_bag(model, lr_images, hr_images=None, *, chunk_size=None, gradient_c
     elif hr_images is None:
         features = encode(lr_images)
     else:
-        lr_features = encode(lr_images)
-        hr_features = encode(hr_images)
-        hr_features = hr_features.reshape(lr_features.shape[0], HR_PER_REGION, -1)
-        features = torch.cat((lr_features.unsqueeze(1), hr_features), dim=1).flatten(0, 1)
+        lr_features = encode(lr_images).unsqueeze(1)
+        hr_features = encode(hr_images).reshape(lr_features.shape[0], HR_PER_REGION, -1)
+        if "region_cross_attention" in model:
+            # Each row is one region. Its LR query can only see its four HR crops.
+            residual, _ = model["region_cross_attention"](lr_features, hr_features, hr_features, need_weights=False)
+            lr_features = lr_features + residual
+        features = torch.cat((lr_features, hr_features), dim=1).flatten(0, 1)
     return model["mil"](features.unsqueeze(0)), features.shape
 
 
@@ -188,7 +210,7 @@ def fit_fold(fold, train_data, val_data, folder, device, config, cache_root, cac
     folder.mkdir()
     random.seed(config["seed"])
     torch.manual_seed(config["seed"])
-    model = build_partial_model(device)
+    model = build_partial_model(device, region_cross_attention=config.get("region_cross_attention", False))
     counts = parameter_counts(model)
     optimizer = make_optimizer(model, config)
     train = DataLoader(train_data, batch_size=1, shuffle=True, collate_fn=collate_one_wsi)
@@ -222,8 +244,8 @@ def fit_fold(fold, train_data, val_data, folder, device, config, cache_root, cac
 
 
 def fit_run(args, folder):
-    config = load_runtime_config(yaml.safe_load(args.config.read_text(encoding="utf-8-sig")),
-                                 fast=getattr(args, "fast_runtime", False), recipe_keys=CONFIG_KEYS)
+    config = load_config(yaml.safe_load(args.config.read_text(encoding="utf-8-sig")),
+                         fast=getattr(args, "fast_runtime", False))
     if config["epochs"] != 50 or config["input_mode"] not in INPUT_MODES:
         raise ValueError(f"Expected 50 epochs and an input mode in {INPUT_MODES}")
     if config["precision"] not in ("bf16", "fp32"):
@@ -277,7 +299,7 @@ def test_fold(fit, test_data, fold_dir, device, config, runtime, hr_source, key_
     if (checkpoint["fold"], checkpoint["epoch"], checkpoint["val_auc"]) != (
             fold, fit["best_epoch"], fit["best"]["val"]["auc"]):
         raise ValueError(f"Fold {fold} checkpoint differs from best Val AUC record")
-    model = build_partial_model(device, pretrained=False)
+    model = build_partial_model(device, pretrained=False, region_cross_attention=config.get("region_cross_attention", False))
     model.load_state_dict(checkpoint["model"], strict=True)
     del checkpoint
     test = DataLoader(test_data, batch_size=1, collate_fn=collate_one_wsi)
@@ -297,7 +319,7 @@ def test_fold(fit, test_data, fold_dir, device, config, runtime, hr_source, key_
 def test_run(args, folder):
     fitted = json.loads((folder / "fit_summary.json").read_text(encoding="utf-8"))
     run = json.loads((folder / "run.json").read_text(encoding="utf-8"))
-    config = load_runtime_config(run["config"], recipe_keys=CONFIG_KEYS)
+    config = load_config(run["config"])
     provenance = run["data"]
     if [row["fold"] for row in fitted] != run["folds"]:
         raise ValueError("Test requires all five fitted folds")

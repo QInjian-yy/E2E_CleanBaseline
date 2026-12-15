@@ -12,6 +12,25 @@ On a bag with valid pairs, the objective is `CE + 0.1 * mean(softplus(1 - (s_pos
 
 The run records the annotation ZIP hash, each fold's Train XML and target hashes, cache hashes, and counts of bags with usable pairs. The epoch log includes slide CE, unweighted Rank Loss averaged over supervised bags, and the number of bags that contributed Rank Loss.
 
+## G15 Region-level cross-attention
+
+G15 tests whether giving ABMILX a low-resolution feature informed by local high-resolution evidence improves slide classification. It uses G14 as the paired control. It adds one eight-head cross-attention layer before ABMILX. Each region's LR embedding is the query and the four HR embeddings from that same region are the keys and values. The layer adds its output back to the LR embedding. ABMILX receives the enriched LR embedding followed by the original four HR embeddings, with an input shape of `[1, 5N, 768]` for a slide with `N` regions. The output projection starts at zero to match G14 at initialization. The cross-attention parameters use the MIL learning rate.
+
+The fixed ResNet18 Top4 cache, Seed123 folds, seed 1, 50 epochs per fold, FastRAM and the training-fold-only HR ranking loss match G14. Validation AUC selects each fold's checkpoint. Compare paired outer-fold AUC, tumor sensitivity and specificity with G14.
+
+[DSMIL (CVPR 2021)](https://openaccess.thecvf.com/content/CVPR2021/papers/Li_Dual-Stream_Multiple_Instance_Learning_Network_for_Whole_Slide_Image_Classification_CVPR_2021_paper.pdf) pairs lower-magnification context with its higher-magnification children. [HAG-MIL (IJCAI 2023)](https://www.ijcai.org/proceedings/2023/176) uses lower-magnification attention to guide inspection of finer tissue. [ZoomMIL (ECCV 2022)](https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/8070_ECCV_2022_paper.php) learns multilevel zooming and aggregates evidence across magnifications. G15 borrows the regional correspondence and learns how to fuse the already cached HR crops.
+
+```bash
+cd /home/ubuntu/projects/E2E_CleanBaseline
+run="eupe_abmilx_lrhr_rank_crossattn_g15_seed1_$(TZ=Asia/Shanghai date +%Y%m%d_%H%M%S)"
+mkdir -p partial_tuning/runs
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=/data/cleanbaseline_hr_rank/geometry \
+  TRAIN_PYTHON=/home/ubuntu/miniconda3/envs/wsi/bin/python \
+  screen -L -Logfile "partial_tuning/runs/${run}.screen.log" -dmS "$run" \
+  bash launch_fast.sh rank "$run" --config partial_tuning/config_lrhr_5e6_cross_attention.yaml \
+  --annotations /data/cleanbaseline_hr_rank/lesion_annotations.zip --device cuda:0 --data-root /data/CAMELYON16
+```
+
 ## Screen queue on GPU-3090
 
 Prepare a CAMELYON16 annotation ZIP with root-level `slide_id.xml` members and Shapely 2.0.7 in the path below. Both are stored under `/data` outside Git.

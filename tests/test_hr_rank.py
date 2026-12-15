@@ -23,6 +23,27 @@ class TinyMIL(nn.Module):
 
 
 class RankForwardTests(unittest.TestCase):
+    def test_cross_attention_updates_only_the_matching_lr_token(self):
+        torch.manual_seed(3)
+        model = nn.ModuleDict({"encoder": nn.Identity(), "mil": TinyMIL(),
+                               "region_cross_attention": nn.MultiheadAttention(8, 2, batch_first=True)})
+        config = {"encoder_chunk_size": None, "gradient_checkpointing": False}
+        lr = torch.randn(2, 8)
+        images = torch.randn(8, 8)
+        changed = images.clone()
+        changed[:4] += 2
+        pairs = (torch.tensor([4]), torch.tensor([2]))
+        inputs = []
+        with model["mil"].register_forward_pre_hook(lambda _m, args: inputs.append(args[0].reshape(2, 5, 8))):
+            _, rank = rank_forward(model, images, pairs, config, lr_images=lr)
+            rank_forward(model, changed, pairs, config, lr_images=lr)
+        before, after = inputs
+        torch.testing.assert_close(before[:, 1:].reshape_as(images), images, rtol=0, atol=0)
+        torch.testing.assert_close(after[:, 1:].reshape_as(changed), changed, rtol=0, atol=0)
+        torch.testing.assert_close(before[1], after[1], rtol=0, atol=0)
+        self.assertFalse(torch.allclose(before[0, 0], after[0, 0]))
+        torch.testing.assert_close(rank, nn.functional.softplus(1 - (images[4, 0] - images[2, 0])))
+
     def test_lr_interleaving_preserves_hr_pair_indices(self):
         model = nn.ModuleDict({"encoder": nn.Identity(), "mil": TinyMIL()})
         config = {"encoder_chunk_size": None, "gradient_checkpointing": False}

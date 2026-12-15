@@ -35,7 +35,7 @@ def rank_forward(model, images, pairs, config, *, lr_images=None):
         raise ValueError(f"Unexpected Attention Plus shape {tuple(raw.shape)}")
     scores = raw[0, :, :, 0].float().mean(dim=0)
     if lr_images is not None:
-        # forward_bag interleaves [LR, HR1, HR2, HR3, HR4] per region.
+        # forward_bag interleaves the LR token with its four HR tokens.
         scores = scores.reshape(-1, hr.HR_PER_REGION + 1)[:, 1:].reshape(-1)
     positive, negative = pairs
     difference = scores[positive, None] - scores[negative][None, :]
@@ -78,7 +78,7 @@ def fit_fold(fold, train, val, folder, device, config, cache, key_map, targets, 
                for slide, pair in targets.items()}
     random.seed(config["seed"])
     torch.manual_seed(config["seed"])
-    model = hr.build_partial_model(device)
+    model = hr.build_partial_model(device, region_cross_attention=config.get("region_cross_attention", False))
     counts = hr.parameter_counts(model)
     optimizer = hr.make_optimizer(model, config)
     train_loader = DataLoader(train, batch_size=1, shuffle=True, collate_fn=hr.collate_one_wsi)
@@ -114,7 +114,7 @@ def prepare_fit(args):
     from .hr_rank_labels import MIN_TUMOR_FRACTION, shapely, train_targets
 
     config_text = args.config.read_text(encoding="utf-8-sig")
-    config = hr.load_runtime_config(yaml.safe_load(config_text), fast=True, recipe_keys=hr.CONFIG_KEYS)
+    config = hr.load_config(yaml.safe_load(config_text), fast=True)
     if config["input_mode"] not in hr.HR_MODES or config["epochs"] != 50 or config["precision"] != "bf16":
         raise ValueError("HR RankLoss requires a 50-epoch BF16 recipe with HR inputs")
     protocol = hr.load_protocol()

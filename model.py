@@ -64,5 +64,5 @@ def parameter_counts(model):
             "total": sum(p.numel() for p in module.parameters()),
             "trainable": sum(p.numel() for p in module.parameters() if p.requires_grad),
         }
-        for name, module in (("encoder", model["encoder"]), ("mil", model["mil"]), ("model", model))
+        for name, module in (*model.items(), ("model", model))
     }

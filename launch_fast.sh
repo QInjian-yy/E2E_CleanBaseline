@@ -13,5 +13,10 @@ case "$recipe" in
         "${TRAIN_PYTHON:-python}" -B -u -m E2E_CleanBaseline.partial_tuning.train fit --run "$run" --fast-runtime "$@"
         "${TRAIN_PYTHON:-python}" -B -u -m E2E_CleanBaseline.partial_tuning.train test --run "$run"
         ;;
+    rank)
+        source training_support/lock.sh
+        "${TRAIN_PYTHON:-python}" -B -u -m E2E_CleanBaseline.partial_tuning.train_hr_rank fit --run "$run" "$@"
+        "${TRAIN_PYTHON:-python}" -B -u -m E2E_CleanBaseline.partial_tuning.train_hr_rank test --run "$run"
+        ;;
     *) echo "Unknown recipe: $recipe" >&2; exit 2 ;;
 esac
