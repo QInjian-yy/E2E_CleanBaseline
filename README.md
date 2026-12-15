@@ -186,3 +186,6 @@ tail -f "$log"
 | [第九组，4HR-only，Encoder LR 2.5e-6](second/eupe_abmilx_hr_enc2p5e6_fast_g9_20261213_193307/README.md) | 0.8705 ± 0.0470 | 0.8498 ± 0.0810 | 0.7822 ± 0.0734 | 0.7438 ± 0.1022 |
 | [第十组，LR+4HR，Encoder LR 5e-6，种子 2](second/eupe_abmilx_lrhr_enc5e6_fast_g10_seed2_20261214_005743/README.md) | 0.8506 ± 0.0416 | 0.8333 ± 0.0565 | 0.7793 ± 0.0590 | 0.6875 ± 0.0442 |
 | [第十一组，4HR-only，Encoder LR 5e-6，种子 2](second/eupe_abmilx_hr_enc5e6_fast_g11_seed2_20261214_005743/README.md) | 0.8464 ± 0.0391 | 0.8542 ± 0.0614 | 0.7848 ± 0.0518 | 0.6937 ± 0.1022 |
+| [G12 4HR + Rank，种子 1](second/eupe_abmilx_hr_rank_enc5e6_fast_g12_seed1_20261214_151210/README.md) | 0.8709 ± 0.0489 | 0.8346 ± 0.0401 | 0.7738 ± 0.0423 | 0.6375 ± 0.0927 |
+| [G13 4HR + Rank，种子 2](second/eupe_abmilx_hr_rank_enc5e6_fast_g13_seed2_20261214_151210/README.md) | 0.8718 ± 0.0425 | 0.8467 ± 0.0661 | 0.8002 ± 0.0905 | 0.7500 ± 0.0312 |
+| [G14 LR + 4HR + Rank，种子 1](second/eupe_abmilx_lrhr_rank_enc5e6_fast_g14_seed1_20261214_211003/README.md) | 0.8749 ± 0.0392 | 0.8613 ± 0.0613 | 0.7733 ± 0.0568 | 0.7188 ± 0.1697 |
