@@ -29,3 +29,34 @@ bash hr_selector/launch_5fold.sh "/data/hr_cache/eupe_selector_$stamp" \
 ```
 
 使用独立目录和 `--k 6` 可导出同一权重的 Top6。现有 WSI 分类入口固定读 Top4，Top6 分类需独立接入和最大 Bag 验证。比较时先固定每个 LR 的 HR 数量，用旧 ResNet Top4 对照 EUPE Top4，然后用同一 EUPE 权重比较 Top4 和 Top6。
+
+## 3090 打分，学校服务器裁图
+
+在 3090 的仓库根目录运行。每折读取对应的 checkpoint，为全部 6,531 张 LR Region 导出 Top6，写入五份 JSON。原始 HR 图留在学校服务器。
+
+```bash
+run=/data/hr_cache/eupe_selector_20261215_104307
+plans="$run/top6_plans"
+mkdir "$plans"
+export PYTHONPATH="$PWD/.."
+source training_support/lock.sh
+for f in 0 1 2 3 4; do
+  "$TRAIN_PYTHON" -B -u -m E2E_CleanBaseline.hr_selector.selector export-coordinates \
+    --fold "$f" --checkpoint "$run/fold_${f}/selector.pt" \
+    --k 6 --batch-size 32 --output "$plans/fold_${f}.json"
+done
+```
+
+将这五份 JSON 放在学校服务器工作目录的 `plans/`，并把 `crop_hr.py` 放在工作目录。执行以下命令，按服务器上真实的路径设置 `data`。Python 只依赖 Pillow。
+
+```bash
+data=/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA
+prefix=c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2
+python3 -u crop_hr.py \
+  --plans-dir plans \
+  --train-root "$data/${prefix}_train" \
+  --test-root "$data/${prefix}_test" \
+  --output "$data/eupe_hr_crops_20261215_104307"
+```
+
+脚本先核对原始数据清单的 SHA-256 和所有 HR 文件路径，再按原图集中裁图。同一原图的同一坐标只保存一份 PNG。每折的 `fold_<n>_top4/` 与 `fold_<n>_top6/` 记录各自的图块顺序，两个目录的 `patches` 都指向输出根目录的公共 `patches/`。传回 3090 时，用 `tar` 或 `rsync -a` 传整个输出目录，保留相对符号链接。现有 WSI 分类入口可使用 Top4 索引。

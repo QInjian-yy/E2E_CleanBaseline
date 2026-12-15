@@ -24,6 +24,7 @@ from ..partial_tuning.train import HR_KEY_MAP_FILE, cache_key
 from ..prepare_official import EUPE_COMMIT, EUPE_DIR, HERE, WEIGHT_FILE, WEIGHT_SHA256, verify_weights
 from ..train import code_commit
 from ..training_support.lock import training_lock
+from .crop_hr import crop_tiles
 
 LR_SIDE = 512
 HR_SIDE = 8192
@@ -344,22 +345,16 @@ def top_k(logits, k):
     return indices, scores.gather(1, indices)
 
 
-def write_region_tiles(region, indices, scores, patches, key):
+def tile_records(region, indices, scores, key):
     records = []
-    with Image.open(region.hr_path) as image:
-        if image.size != (HR_SIDE, HR_SIDE):
-            raise ValueError(f"Expected a native 8192x8192 HR image: {region.hr_path}")
-        for rank, (index, score) in enumerate(zip(indices, scores, strict=True)):
-            row, col = divmod(index, GRID)
-            top, left = row * PATCH_SIZE, col * PATCH_SIZE
-            filename = f"{key}_{rank}.png"
-            image.crop((left, top, left + PATCH_SIZE, top + PATCH_SIZE)).convert("RGB").save(
-                patches / filename, format="PNG")
-            downsample = region.hr_downsample
-            records.append({"filename": filename, "box": [top, left, PATCH_SIZE, PATCH_SIZE],
-                            "box_level0": [region.y + top * downsample, region.x + left * downsample,
-                                           PATCH_SIZE * downsample, PATCH_SIZE * downsample],
-                            "logit": score})
+    for rank, (index, score) in enumerate(zip(indices, scores, strict=True)):
+        row, col = divmod(index, GRID)
+        top, left = row * PATCH_SIZE, col * PATCH_SIZE
+        downsample = region.hr_downsample
+        records.append({"filename": f"{key}_{rank}.png", "box": [top, left, PATCH_SIZE, PATCH_SIZE],
+                        "box_level0": [region.y + top * downsample, region.x + left * downsample,
+                                       PATCH_SIZE * downsample, PATCH_SIZE * downsample],
+                        "logit": score})
     return records
 
 
@@ -367,16 +362,12 @@ def data_hashes(provenance):
     return {key: record["sha256"] for key, record in provenance.items() if "sha256" in record}
 
 
-def build_cache(args, regions, protocol, provenance):
+def selection_plan(args, regions, protocol, provenance):
     key_map_bytes = HR_KEY_MAP_FILE.read_bytes()
     key_map = json.loads(key_map_bytes)
     keys = [cache_key(region.hr_path, key_map) for region in regions]
     if len(keys) != len(key_map) or len(set(keys)) != len(keys):
         raise ValueError("Expected exactly one cache key per Seed123 LR region")
-
-    missing_hr = [region.hr_path for region in regions if not region.hr_path.is_file()]
-    if missing_hr:
-        raise FileNotFoundError(f"{len(missing_hr)} original HR images missing; first: {missing_hr[0]}")
 
     checkpoint_bytes = args.checkpoint.read_bytes()
     checkpoint = torch.load(BytesIO(checkpoint_bytes), map_location="cpu", weights_only=True)
@@ -392,29 +383,55 @@ def build_cache(args, regions, protocol, provenance):
     model = EUPESelector(pretrained=False)
     model.load_state_dict(checkpoint["state_dict"])
     model.to(args.device).eval()
-    args.cache_dir.mkdir(parents=True, exist_ok=False)
-    patches = args.cache_dir / "patches"
-    patches.mkdir()
-    entries = {}
+
+    sources = ("official_train", "official_test")
+    roots = {source: Path(provenance[f"{source}_manifest"]["data_root"]) for source in sources}
+    manifests = {source: {
+        "path": Path(provenance[f"{source}_manifest"]["path"]).relative_to(root).as_posix(),
+        "sha256": provenance[f"{source}_manifest"]["sha256"],
+    } for source, root in roots.items()}
+    entries, paths = {}, {}
     batches = DataLoader(LRRegions(regions), batch_size=args.batch_size)
     with torch.inference_mode():
         for batch, (region_indices, images) in enumerate(batches, start=1):
             indices, scores = top_k(score(model, images, args.device), args.k)
-            indices, scores = indices.cpu(), scores.cpu()
             for n, tile_ids, values in zip(region_indices.tolist(), indices.tolist(), scores.tolist(), strict=True):
-                region = regions[n]
-                key = keys[n]
-                entries[key] = write_region_tiles(region, tile_ids, values, patches, key)
-            if batch % 10 == 0 or batch == len(batches):
-                print(f"[selector cache] {len(entries)}/{len(regions)} Regions", flush=True)
+                region, key = regions[n], keys[n]
+                source = protocol.slides[region.slide_id]["source"]
+                paths[key] = [source, region.hr_path.relative_to(roots[source]).as_posix()]
+                entries[key] = tile_records(region, tile_ids, values, key)
+            if batch % 100 == 0 or batch == len(batches):
+                print(f"[selector score] fold={args.fold} {len(entries)}/{len(regions)} Regions", flush=True)
+
     index = {"version": FORMAT, "patch_size": PATCH_SIZE, "scale": SCALE, "k": args.k,
              "key_map_sha256": hashlib.sha256(key_map_bytes).hexdigest(),
              "num_regions": len(entries), "regions": entries,
              "selector_fold": args.fold, "selector_sha256": hashlib.sha256(checkpoint_bytes).hexdigest(),
              "hr_patch_selection": FORMAT}
-    temporary = args.cache_dir / "index.json.part"
-    temporary.write_text(json.dumps(index, separators=(",", ":")), encoding="utf-8")
-    temporary.replace(args.cache_dir / "index.json")
+    return {"index": index, "sources": manifests, "hr_paths": paths}
+
+
+def build_cache(args, regions, protocol, provenance):
+    missing_hr = [region.hr_path for region in regions if not region.hr_path.is_file()]
+    if missing_hr:
+        raise FileNotFoundError(f"{len(missing_hr)} original HR images missing; first: {missing_hr[0]}")
+    plan = selection_plan(args, regions, protocol, provenance)
+    patches = args.cache_dir / "patches"
+    args.cache_dir.mkdir(parents=True, exist_ok=False)
+    patches.mkdir()
+    entries = plan["index"]["regions"]
+    roots = {source: Path(provenance[f"{source}_manifest"]["data_root"]) for source in plan["sources"]}
+    for key, (source, relative_path) in plan["hr_paths"].items():
+        crop_tiles(roots[source] / relative_path,
+                   {tuple(record["box"]): record["filename"] for record in entries[key]}, patches)
+    write_new_json(args.cache_dir / "index.json", plan["index"])
+
+
+def write_new_json(path, value):
+    temporary = path.with_suffix(path.suffix + ".part")
+    with temporary.open("x", encoding="utf-8") as stream:
+        json.dump(value, stream, separators=(",", ":"), allow_nan=False)
+    temporary.replace(path)
 
 
 def main(argv=None):
@@ -422,7 +439,8 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     train = commands.add_parser("train", help="Train on the selected fold's training XMLs")
     cache = commands.add_parser("build-cache", help="Select and crop Top4 or Top6 HR tiles from LR scores")
-    for command in (train, cache):
+    export = commands.add_parser("export-coordinates", help="Score LR and write a portable crop plan")
+    for command in (train, cache, export):
         add_data_arguments(command)
         command.add_argument("--fold", type=int, choices=range(5), required=True)
         command.add_argument("--batch-size", type=int, default=8, help="LR512 Regions per batch")
@@ -432,8 +450,10 @@ def main(argv=None):
     train.add_argument("--patience", type=int, default=4, help="Stop after this many epochs without validation improvement")
     train.add_argument("--lr", type=float, default=1e-5, help="EUPE stride-16 stage learning rate")
     train.add_argument("--output", type=Path, required=True, help="New directory for selector.pt")
-    cache.add_argument("--k", type=int, choices=(4, 6), default=4)
-    cache.add_argument("--checkpoint", type=Path, required=True)
+    for command, default_k in ((cache, 4), (export, 6)):
+        command.add_argument("--k", type=int, choices=(4, 6), default=default_k)
+        command.add_argument("--checkpoint", type=Path, required=True)
+    export.add_argument("--output", type=Path, required=True, help="New JSON file")
     cache.add_argument("--cache-dir", type=Path, required=True, help="New directory for the HR pixel cache")
     args = parser.parse_args(argv)
     if args.batch_size < 1:
@@ -448,8 +468,12 @@ def main(argv=None):
         regions = manifest_regions(samples, provenance)
         if args.command == "train":
             train_selector(args, regions, samples, protocol, provenance)
-        else:
+        elif args.command == "build-cache":
             build_cache(args, regions, protocol, provenance)
+        else:
+            if args.output.exists():
+                raise FileExistsError(args.output)
+            write_new_json(args.output, selection_plan(args, regions, protocol, provenance))
 
 
 if __name__ == "__main__":
