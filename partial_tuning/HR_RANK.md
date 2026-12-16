@@ -12,6 +12,18 @@ On a bag with valid pairs, the objective is `CE + 0.1 * mean(softplus(1 - (s_pos
 
 The run records the annotation ZIP hash, each fold's Train XML and target hashes, cache hashes, and counts of bags with usable pairs. The epoch log includes slide CE, unweighted Rank Loss averaged over supervised bags, and the number of bags that contributed Rank Loss.
 
+## G17 种子 2 的 LR + 4HR 排序监督复验
+
+G17 用旧 ResNet18 逐折 Top4 缓存和 G10 的同一配置，在训练 WSI 上加入 G14 的 HR 排序监督。与 G10 比较排序监督的效果，与 G14 比较同一方法在两个训练种子下的表现。五折均训练 50 轮并按最高 Val AUC 选权重。比较使用逐折 Val AUC 和五折均值，外层 Test 依固定协议在选点后报告。
+
+```bash
+cd /home/ubuntu/projects/E2E_CleanBaseline
+stamp=$(TZ=Asia/Shanghai date +%Y%m%d_%H%M%S)
+run="eupe_abmilx_lrhr_rank_enc5e6_fast_g17_seed2_$stamp"
+screen -L -Logfile "partial_tuning/runs/${run}.screen.log" -dmS "$run" \
+  bash partial_tuning/launch_g17.sh "$stamp"
+```
+
 ## G15 Region-level cross-attention
 
 G15 tests whether giving ABMILX a low-resolution feature informed by local high-resolution evidence improves slide classification. It uses G14 as the paired control. It adds one eight-head cross-attention layer before ABMILX. Each region's LR embedding is the query and the four HR embeddings from that same region are the keys and values. The layer adds its output back to the LR embedding. ABMILX receives the enriched LR embedding followed by the original four HR embeddings, with an input shape of `[1, 5N, 768]` for a slide with `N` regions. The output projection starts at zero to match G14 at initialization. The cross-attention parameters use the MIL learning rate.
