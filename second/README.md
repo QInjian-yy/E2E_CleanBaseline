@@ -36,3 +36,5 @@
 [C 组取块诊断](imagenet_convnext_tiny_soft_c_50ep_p10_seed1_20261216_114852/diagnosis.md)已完成。旧 ResNet18 Top4 在五折内部验证上的 Region 和 WSI 命中率为 78.17% 和 87.69%。
 
 [G17 实验方案](../partial_tuning/HR_RANK.md#g17-种子-2-的-lr--4hr-排序监督复验)沿用旧 ResNet18 Top4，用 G10 的种子 2 配置复验 G14 的 LR + 4HR Rank，优先比较配对 Val AUC。
+
+[G18 模块一方案](../partial_tuning/G18.md)在 G17 上单独加入 LR 条件 FiLM，调节同区四张 HR 的特征，计划在 G17 五折 Test 完成后串行运行。

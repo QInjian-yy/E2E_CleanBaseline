@@ -78,7 +78,7 @@ def fit_fold(fold, train, val, folder, device, config, cache, key_map, targets, 
                for slide, pair in targets.items()}
     random.seed(config["seed"])
     torch.manual_seed(config["seed"])
-    model = hr.build_partial_model(device, region_cross_attention=config.get("region_cross_attention", False))
+    model = hr.model_from_config(device, config)
     counts = hr.parameter_counts(model)
     optimizer = hr.make_optimizer(model, config)
     train_loader = DataLoader(train, batch_size=1, shuffle=True, collate_fn=hr.collate_one_wsi)

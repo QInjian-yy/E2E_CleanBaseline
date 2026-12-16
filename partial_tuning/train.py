@@ -28,6 +28,7 @@ from ..train import code_commit, environment, write_json, write_predictions
 from ..training_support.lock import training_lock
 from ..training_support.performance import TrainingRuntime
 from ..training_support.runtime_config import add_runtime_arguments, load_runtime_config
+from .region_film import RegionFiLM
 
 PROJECT_ROOT = HERE
 PACKAGE_DIR = Path(__file__).resolve().parent
@@ -38,7 +39,8 @@ INPUT_MODES = ("lr", *HR_MODES)
 HR_KEY_MAP_FILE = PACKAGE_DIR / "hr_source_key_map.json"
 TRAINABLE = ("downsample_layers.3", "stages.3")
 CONFIG_KEYS = {"seed", "epochs", "input_mode", "encoder_lr", "mil_lr",
-               "weight_decay", "precision", "augmentation", "hr_cache_roots", "region_cross_attention"}
+               "weight_decay", "precision", "augmentation", "hr_cache_roots", "region_cross_attention",
+               "region_film"}
 
 
 def load_config(config, *, fast=False):
@@ -46,6 +48,9 @@ def load_config(config, *, fast=False):
     enabled = config.get("region_cross_attention", False)
     if type(enabled) is not bool or (enabled and config["input_mode"] != "lr_hr"):
         raise ValueError("region_cross_attention must be a boolean and requires lr_hr when enabled")
+    film = config.get("region_film", False)
+    if type(film) is not bool or (film and (enabled or config["input_mode"] != "lr_hr")):
+        raise ValueError("region_film requires a boolean and, when enabled, lr_hr without cross attention")
     return config
 
 
@@ -109,7 +114,7 @@ def load_inputs(sample, device, input_mode, cache_root, cache_index, key_map, *,
     return lr, hr
 
 
-def build_partial_model(device, *, pretrained=True, region_cross_attention=False):
+def build_partial_model(device, *, pretrained=True, region_cross_attention=False, region_film=False):
     model = build_model(device, "last_stage", pretrained=pretrained)
     # The official EUPE readout LayerNorm is outside the last stage and downsampler.
     model["encoder"].norm.requires_grad_(False)
@@ -121,13 +126,24 @@ def build_partial_model(device, *, pretrained=True, region_cross_attention=False
         nn.init.zeros_(attention.out_proj.weight)
         nn.init.zeros_(attention.out_proj.bias)
         model["region_cross_attention"] = attention.to(device)
+    if region_film:
+        with torch.random.fork_rng(devices=[]):
+            model["region_film"] = RegionFiLM(model["encoder"].embed_dim).to(device)
     return model
+
+
+def model_from_config(device, config, *, pretrained=True):
+    return build_partial_model(device, pretrained=pretrained,
+                               region_cross_attention=config.get("region_cross_attention", False),
+                               region_film=config.get("region_film", False))
 
 
 def make_optimizer(model, config):
     mil_params = list(model["mil"].parameters())
     if "region_cross_attention" in model:
         mil_params.extend(model["region_cross_attention"].parameters())
+    if "region_film" in model:
+        mil_params.extend(model["region_film"].parameters())
     groups = [
         {"params": [p for p in model["encoder"].parameters() if p.requires_grad],
          "lr": config["encoder_lr"]},
@@ -150,6 +166,8 @@ def forward_bag(model, lr_images, hr_images=None, *, chunk_size=None, gradient_c
             # Each row is one region. Its LR query can only see its four HR crops.
             residual, _ = model["region_cross_attention"](lr_features, hr_features, hr_features, need_weights=False)
             lr_features = lr_features + residual
+        if "region_film" in model:
+            hr_features = model["region_film"](lr_features, hr_features)
         features = torch.cat((lr_features, hr_features), dim=1).flatten(0, 1)
     return model["mil"](features.unsqueeze(0)), features.shape
 
@@ -210,7 +228,7 @@ def fit_fold(fold, train_data, val_data, folder, device, config, cache_root, cac
     folder.mkdir()
     random.seed(config["seed"])
     torch.manual_seed(config["seed"])
-    model = build_partial_model(device, region_cross_attention=config.get("region_cross_attention", False))
+    model = model_from_config(device, config)
     counts = parameter_counts(model)
     optimizer = make_optimizer(model, config)
     train = DataLoader(train_data, batch_size=1, shuffle=True, collate_fn=collate_one_wsi)
@@ -299,7 +317,7 @@ def test_fold(fit, test_data, fold_dir, device, config, runtime, hr_source, key_
     if (checkpoint["fold"], checkpoint["epoch"], checkpoint["val_auc"]) != (
             fold, fit["best_epoch"], fit["best"]["val"]["auc"]):
         raise ValueError(f"Fold {fold} checkpoint differs from best Val AUC record")
-    model = build_partial_model(device, pretrained=False, region_cross_attention=config.get("region_cross_attention", False))
+    model = model_from_config(device, config, pretrained=False)
     model.load_state_dict(checkpoint["model"], strict=True)
     del checkpoint
     test = DataLoader(test_data, batch_size=1, collate_fn=collate_one_wsi)
