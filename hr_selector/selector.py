@@ -138,22 +138,26 @@ def read_training_lesions(paths, positive_ids):
     return lesions, hashes
 
 
-def lesion_grid(region, lesion):
+def lesion_grid_areas(region, lesion):
     import shapely
 
     step = PATCH_SIZE * region.hr_downsample
     side = GRID * step
     inside = lesion.intersection(shapely.box(region.x, region.y, region.x + side, region.y + side))
     if inside.area == 0:
-        return np.zeros((GRID, GRID), dtype=np.float32)
+        return np.zeros((GRID, GRID), dtype=np.float64)
     # Axis 0 is the row (Y), axis 1 is the column (X). XML coordinates are Level 0.
     offsets = np.arange(GRID) * step
     x, y = region.x + offsets[None, :], region.y + offsets[:, None]
     cells = shapely.box(x, y, x + step, y + step)
-    return (shapely.area(shapely.intersection(cells, inside)) > 0).astype(np.float32)
+    return shapely.area(shapely.intersection(cells, inside))
 
 
-def training_targets(regions, train_ids, positive_ids, lesions):
+def lesion_grid(region, lesion):
+    return (lesion_grid_areas(region, lesion) > 0).astype(np.float32)
+
+
+def training_targets(regions, train_ids, positive_ids, lesions, *, grid=lesion_grid):
     selected, labels = [], []
     for region in regions:
         if region.slide_id not in train_ids:
@@ -161,7 +165,7 @@ def training_targets(regions, train_ids, positive_ids, lesions):
         if region.slide_id in positive_ids:
             if region.slide_id not in lesions:
                 continue
-            label = lesion_grid(region, lesions[region.slide_id])
+            label = grid(region, lesions[region.slide_id])
         else:
             label = np.zeros((GRID, GRID), dtype=np.float32)
         selected.append(region)
@@ -362,7 +366,8 @@ def data_hashes(provenance):
     return {key: record["sha256"] for key, record in provenance.items() if "sha256" in record}
 
 
-def selection_plan(args, regions, protocol, provenance):
+def selection_plan(args, regions, protocol, provenance, *, model_factory=EUPESelector,
+                   selector_format=FORMAT):
     key_map_bytes = HR_KEY_MAP_FILE.read_bytes()
     key_map = json.loads(key_map_bytes)
     keys = [cache_key(region.hr_path, key_map) for region in regions]
@@ -371,7 +376,7 @@ def selection_plan(args, regions, protocol, provenance):
 
     checkpoint_bytes = args.checkpoint.read_bytes()
     checkpoint = torch.load(BytesIO(checkpoint_bytes), map_location="cpu", weights_only=True)
-    if (checkpoint["format"] != FORMAT or checkpoint["fold"] != args.fold
+    if (checkpoint["format"] != selector_format or checkpoint["fold"] != args.fold
             or checkpoint["data_hashes"] != data_hashes(provenance)):
         raise ValueError("Selector checkpoint does not match this fold and data protocol")
     train_ids, val_ids = set(checkpoint["train_slide_ids"]), set(checkpoint["val_slide_ids"])
@@ -380,7 +385,7 @@ def selection_plan(args, regions, protocol, provenance):
             or not (train_ids | val_ids) <= outer_train
             or not set(checkpoint["xml_sha256"]) <= outer_train):
         raise ValueError("Selector provenance must stay within this fold's outer Train set")
-    model = EUPESelector(pretrained=False)
+    model = model_factory(pretrained=False)
     model.load_state_dict(checkpoint["state_dict"])
     model.to(args.device).eval()
 
@@ -403,11 +408,11 @@ def selection_plan(args, regions, protocol, provenance):
             if batch % 100 == 0 or batch == len(batches):
                 print(f"[selector score] fold={args.fold} {len(entries)}/{len(regions)} Regions", flush=True)
 
-    index = {"version": FORMAT, "patch_size": PATCH_SIZE, "scale": SCALE, "k": args.k,
+    index = {"version": selector_format, "patch_size": PATCH_SIZE, "scale": SCALE, "k": args.k,
              "key_map_sha256": hashlib.sha256(key_map_bytes).hexdigest(),
              "num_regions": len(entries), "regions": entries,
              "selector_fold": args.fold, "selector_sha256": hashlib.sha256(checkpoint_bytes).hexdigest(),
-             "hr_patch_selection": FORMAT}
+             "hr_patch_selection": selector_format}
     return {"index": index, "sources": manifests, "hr_paths": paths}
 
 

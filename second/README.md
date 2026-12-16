@@ -32,3 +32,5 @@
 | 训练进程 CPU 内存峰值（RSS） | 13.35 GiB | 14.19 GiB | 11.14 GiB | 6.21 GiB | 6.24 GiB | 6.24 GiB | 11.17 GiB | 6.24 GiB |
 
 [第一个实验周期](../first/README.md) · [仓库首页](../README.md)
+
+[C 组 ImageNet ConvNeXt-Tiny 面积软标签取块器](../hr_selector_imagenet_soft/README.md)独立训练五折取块器并导出 Top6 坐标，与旧 ResNet18 和 EUPE 取块方案做配对病灶覆盖率诊断。
