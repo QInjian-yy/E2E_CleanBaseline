@@ -2,9 +2,10 @@
 set -euo pipefail
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
-output=${1:?Pass a new absolute output directory on /data}
+output=${1:?Pass an absolute output directory on /data}
 annotations=${2:?Pass the CAMELYON16 XML archive}
 reference=${3:?Pass the existing EUPE selector run directory}
+mode=${4:-train}
 python=${TRAIN_PYTHON:-/home/ubuntu/miniconda3/envs/wsi/bin/python}
 export PYTHONPATH="$PWD/..:/data/cleanbaseline_hr_rank/geometry"
 export CUDA_VISIBLE_DEVICES=0
@@ -20,20 +21,42 @@ if [[ -n "$gpu_processes" ]]; then
     exit 1
 fi
 
-mkdir "$output"
-cp hr_selector_imagenet_soft/config.yaml "$output/config.yaml"
-mkdir "$output/top6_plans"
 selector=E2E_CleanBaseline.hr_selector_imagenet_soft.selector
 diagnose=E2E_CleanBaseline.hr_selector_imagenet_soft.diagnose
 common=(--run "$output" --reference "$reference" --data-root /data/CAMELYON16)
-printf '{"code_commit":"%s","started_at":"%s","run_name":"%s"}\n' \
-    "$(git rev-parse HEAD)" "$(date -Is)" "$(basename "$output")" > "$output/run.json"
+case "$mode" in
+    train)
+        mkdir "$output"
+        cp hr_selector_imagenet_soft/config.yaml "$output/config.yaml"
+        mkdir "$output/top6_plans"
+        printf '{"code_commit":"%s","started_at":"%s","run_name":"%s"}\n' \
+            "$(git rev-parse HEAD)" "$(date -Is)" "$(basename "$output")" > "$output/run.json"
+        ;;
+    --resume-export)
+        test -s "$output/run.json"
+        test -d "$output/top6_plans"
+        for fold in 0 1 2 3 4; do
+            test -s "$output/fold_$fold/selector.pt"
+            test -s "$output/fold_$fold/summary.json"
+        done
+        ;;
+    *)
+        printf 'Unknown run mode: %s\n' "$mode" >&2
+        exit 2
+        ;;
+esac
 {
+    if [[ "$mode" = train ]]; then
+        for fold in 0 1 2 3 4; do
+            printf '[%s] C fold %s training start\n' "$(date -Is)" "$fold"
+            "$python" -B -u -m "$selector" train "${common[@]}" --fold "$fold" --annotations "$annotations"
+        done
+    fi
+    printf '[%s] C postprocessing code %s\n' "$(date -Is)" "$(git rev-parse HEAD)"
     for fold in 0 1 2 3 4; do
-        printf '[%s] C fold %s training start\n' "$(date -Is)" "$fold"
-        "$python" -B -u -m "$selector" train "${common[@]}" --fold "$fold" --annotations "$annotations"
-    done
-    for fold in 0 1 2 3 4; do
+        if [[ "$mode" = --resume-export && -s "$output/top6_plans/fold_$fold.json" ]]; then
+            continue
+        fi
         printf '[%s] C fold %s coordinate export start\n' "$(date -Is)" "$fold"
         "$python" -B -u -m "$selector" export "${common[@]}" --fold "$fold"
     done
@@ -48,4 +71,4 @@ printf '{"code_commit":"%s","started_at":"%s","run_name":"%s"}\n' \
         GIT_TERMINAL_PROMPT=0 git push origin HEAD:refs/heads/main
         printf '[%s] C aggregate archive published: %s\n' "$(date -Is)" "$archive"
     fi
-} 2>&1 | tee "$output/train.log"
+} 2>&1 | tee -a "$output/train.log"

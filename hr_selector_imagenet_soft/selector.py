@@ -1,6 +1,7 @@
 """Train, verify or export the independent C-group HR selector."""
 
 import argparse
+from codecs import encode
 from collections import defaultdict
 from hashlib import sha256
 import json
@@ -181,8 +182,8 @@ def validate(model, batches, regions, targets, loss_fn, device):
                     metrics[f"hit_at_{k}"] += 1
                     hit_slides[k].add(slide)
                 metrics[f"hit_5pct_at_{k}"] += int((tiles >= MIN_FRACTION).any())
-                metrics[f"purity_at_{k}"] += tiles.mean(dtype=np.float64)
-                metrics[f"region_retention_at_{k}"] += tiles.sum(dtype=np.float64) / total
+                metrics[f"purity_at_{k}"] += float(tiles.mean(dtype=np.float64))
+                metrics[f"region_retention_at_{k}"] += float(tiles.sum(dtype=np.float64) / total)
     if not eligible_regions or not math.isfinite(loss_sum):
         raise FloatingPointError("Invalid validation loss or no lesion-bearing validation Regions")
     return {"val_loss": loss_sum / seen, "val_lesion_regions": eligible_regions,
@@ -244,13 +245,26 @@ def train_fold(context, args, config):
 
 def export_fold(context, args):
     regions, _, protocol, provenance = context
-    args.checkpoint = args.run / f"fold_{args.fold}" / "selector.pt"
+    fold_dir = args.run / f"fold_{args.fold}"
+    args.checkpoint = fold_dir / "selector.pt"
+    summary = json.loads((fold_dir / "summary.json").read_text(encoding="utf-8"))
+    if digest(args.checkpoint) != summary["checkpoint_sha256"]:
+        raise ValueError(f"Checkpoint hash changed for fold {args.fold}")
     args.k = 6
     output = args.run / "top6_plans" / f"fold_{args.fold}.json"
     if output.exists():
         raise FileExistsError(output)
-    plan = shared.selection_plan(args, regions, protocol, provenance,
-                                 model_factory=ImageNetSelector, selector_format=FORMAT)
+    # The initial C run serialized validation ratios as float64 NumPy scalars.
+    # PyTorch 2.4 exposes the allowlist functions but lacks the context manager.
+    serialization = torch.serialization
+    previous = list(serialization.get_safe_globals())
+    serialization.add_safe_globals([encode, np.core.multiarray.scalar, np.dtype, type(np.dtype(np.float64))])
+    try:
+        plan = shared.selection_plan(args, regions, protocol, provenance,
+                                     model_factory=ImageNetSelector, selector_format=FORMAT)
+    finally:
+        serialization.clear_safe_globals()
+        serialization.add_safe_globals(previous)
     from .diagnose import plan_entries
     plan_entries(plan, context, args.fold, 6)
     shared.write_new_json(output, plan)
