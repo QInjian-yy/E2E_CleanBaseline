@@ -1,0 +1,82 @@
+{
+  "fold": 1,
+  "best_epoch": 40,
+  "best": {
+    "fold": 1,
+    "epoch": 40,
+    "train_loss": 0.0379457591708022,
+    "val_loss": 0.9418939796492272,
+    "val": {
+      "auc": 0.8610372340425532,
+      "acc": 0.7215189873417721,
+      "bacc": 0.7410239361702128,
+      "sensitivity": 0.84375,
+      "specificity": 0.6382978723404256,
+      "precision": 0.6136363636363636,
+      "f1": 0.7105263157894737
+    },
+    "performance": {
+      "epoch_s": 122.0518549560802,
+      "train_s": 107.82001249399036,
+      "val_s": 13.872552479035221,
+      "test_s": 0,
+      "lr_prepare_s": 37.38341156649403,
+      "hr_prepare_s": 49.6200593218673,
+      "cache_hits": 26295,
+      "cache_misses": 0,
+      "cache_hit_rate": 1.0,
+      "cache_bytes": 9272033280,
+      "cache_peak_bytes": 9272033280,
+      "cache_run_peak_bytes": 9272033280,
+      "cache_limit_bytes": 12884901888,
+      "cache_entries": 27567,
+      "cache_evictions": 0,
+      "lr_cache_hits": 5259,
+      "lr_cache_misses": 0,
+      "lr_cache_hit_rate": 1.0,
+      "lr_cache_bytes": 5136187392,
+      "hr_cache_hits": 21036,
+      "hr_cache_misses": 0,
+      "hr_cache_hit_rate": 1.0,
+      "hr_cache_bytes": 4135845888,
+      "rss_bytes": 11689107456,
+      "rss_peak_bytes": 11929128960,
+      "system_mem_available_bytes": 21064306688,
+      "system_file_cached_bytes": 19693498368,
+      "gpu_process_memory_bytes": 6452936704,
+      "gpu_peak_allocated_bytes": 4149270528,
+      "gpu_peak_reserved_bytes": 6106906624,
+      "fold_gpu_peak_allocated_bytes": 4149270528,
+      "fold_gpu_peak_reserved_bytes": 6106906624,
+      "gradient_checkpointing": false,
+      "gradient_checkpointing_active": false,
+      "encoder_chunk_size": null,
+      "augmentation_threads": 4,
+      "encoder_trainable": [
+        "downsample_layers.3",
+        "stages.3"
+      ],
+      "precision": "bf16",
+      "total_parameters": 28086977,
+      "trainable_parameters": 15737441,
+      "lr": {
+        "0": 5e-06,
+        "1": 0.0002
+      }
+    }
+  },
+  "parameters": {
+    "encoder": {
+      "total": 27820128,
+      "trainable": 15470592
+    },
+    "mil": {
+      "total": 266849,
+      "trainable": 266849
+    },
+    "model": {
+      "total": 28086977,
+      "trainable": 15737441
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "name": "eupe_abmilx_lrhr_enc5e6_eupe_top4_g16_seed1_20261216_010216",
+  "config": {
+    "seed": 1,
+    "epochs": 50,
+    "input_mode": "lr_hr",
+    "encoder_lr": 5e-06,
+    "mil_lr": 0.0002,
+    "weight_decay": 0.01,
+    "precision": "bf16",
+    "hr_cache_roots": {
+      "0": "/data/hr_cache/eupe_hr_crops_20261215_104307/fold_0_top4",
+      "1": "/data/hr_cache/eupe_hr_crops_20261215_104307/fold_1_top4",
+      "2": "/data/hr_cache/eupe_hr_crops_20261215_104307/fold_2_top4",
+      "3": "/data/hr_cache/eupe_hr_crops_20261215_104307/fold_3_top4",
+      "4": "/data/hr_cache/eupe_hr_crops_20261215_104307/fold_4_top4"
+    },
+    "augmentation_threads": 4,
+    "augmentation": {
+      "enabled": true,
+      "horizontal_flip": 0.5,
+      "vertical_flip": 0.5,
+      "rotation90": true,
+      "brightness": 0.15,
+      "contrast": 0.15,
+      "saturation": 0.1,
+      "hue": 0.01
+    },
+    "data_cache": {
+      "enabled": true,
+      "max_gib": 12,
+      "dtype": "uint8",
+      "policy": "lru",
+      "retain_lr_across_folds": true,
+      "clear_hr_between_folds": true
+    },
+    "gradient_checkpointing": false,
+    "encoder_chunk_size": null
+  },
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "data": {
+    "protocol": {
+      "path": "/home/ubuntu/projects/E2E_CleanBaseline/protocol/protocol.json",
+      "sha256": "37c2e2482f2fa507aa4b0f0270582f21af29f4d8d010635e16b4b8040debc70b"
+    },
+    "source_index": {
+      "path": "/home/ubuntu/projects/E2E_CleanBaseline/protocol/dataset_sources.json",
+      "sha256": "1375e26dcab1074ad8896bb2ad8a971b08768d12f9e8f53a42f960369ee3d9ca"
+    },
+    "labels": {
+      "path": "/home/ubuntu/projects/E2E_CleanBaseline/protocol/labels_all.csv",
+      "sha256": "133fa8c99da06120dc9e3e53d4ba78c8fc4db8979b5372f7efc63b2d87f92bb4"
+    },
+    "split_0": {
+      "path": "/home/ubuntu/projects/E2E_CleanBaseline/protocol/splits_5fold_0.csv",
+      "sha256": "0a3ee9dd7f76e94817ff6cb928778c719659930b71665558f6a2d073e654ff65"
+    },
+    "split_1": {
+      "path": "/home/ubuntu/projects/E2E_CleanBaseline/protocol/splits_5fold_1.csv",
+      "sha256": "c1daf3740ee327bb149cd2a2bc1738b2eaf810c19630741f1ecb31427b05a79d"
+    },
+    "split_2": {
+      "path": "/home/ubuntu/projects/E2E_CleanBaseline/protocol/splits_5fold_2.csv",
+      "sha256": "92ece09be0ecb79ffbaeb7d6242eabebd7e820e453886b91eef7ab6a160cea94"
+    },
+    "split_3": {
+      "path": "/home/ubuntu/projects/E2E_CleanBaseline/protocol/splits_5fold_3.csv",
+      "sha256": "57a416854927e672dcf9defac1408315e99795b1afb0ca63365bc04c7b8a246f"
+    },
+    "split_4": {
+      "path": "/home/ubuntu/projects/E2E_CleanBaseline/protocol/splits_5fold_4.csv",
+      "sha256": "5a73dc8f8d77824310e3f4111141ef626320de6cc3e8a01f5e83ba21b7dcbff9"
+    },
+    "official_train_manifest": {
+      "path": "/data/CAMELYON16/c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_train/Manifests/patch_manifest.csv",
+      "sha256": "b93c01f83d2c5b8271181d202748ab6facd9312765e39e00b8204b6cf8b5e3e0",
+      "data_root": "/data/CAMELYON16/c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_train"
+    },
+    "official_train_verification": {
+      "path": "/data/CAMELYON16/c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_train/verification/report.json",
+      "sha256": "2d837488b58a835dc5f37ec2d3c1857014b7513351218450b1481c8d8528f516"
+    },
+    "official_test_manifest": {
+      "path": "/data/CAMELYON16/c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_test/manifests/patch_manifest.csv",
+      "sha256": "9b2f7296309fb2486233d8e495a1e9de04cfcd9d46315b4a0cb7d762d9d23e95",
+      "data_root": "/data/CAMELYON16/c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_test"
+    },
+    "official_test_verification": {
+      "path": "/data/CAMELYON16/c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_test/verification/report.json",
+      "sha256": "418be9248489ce454536e48d572ef2be0584cf052f9a57b2e6036c0f975c5bbf"
+    }
+  },
+  "hr_cache": {
+    "0": {
+      "path": "/data/hr_cache/eupe_hr_crops_20261215_104307/fold_0_top4",
+      "index_sha256": "7c4607d873b0c949c7656037b93cdd6c0c8c6f6efa8bb8ca2e849ba5a5874e8d"
+    },
+    "1": {
+      "path": "/data/hr_cache/eupe_hr_crops_20261215_104307/fold_1_top4",
+      "index_sha256": "1fa82701678756b342fdcb1842f9b738e22b4e896062b1ee66910530ac9acaa9"
+    },
+    "2": {
+      "path": "/data/hr_cache/eupe_hr_crops_20261215_104307/fold_2_top4",
+      "index_sha256": "7b1c549d768542022c0abeda24d040c4f362a9f343398f5ea1e7ea5c63c7afc6"
+    },
+    "3": {
+      "path": "/data/hr_cache/eupe_hr_crops_20261215_104307/fold_3_top4",
+      "index_sha256": "e7f8ff1b11cf4be34a07a8db9eabb15061c3800a90adf383513b1c7204107f39"
+    },
+    "4": {
+      "path": "/data/hr_cache/eupe_hr_crops_20261215_104307/fold_4_top4",
+      "index_sha256": "ac0faef6c1440404032053d1bad31e78ce3a7a4cfc86b3bdc395f1015baff69c"
+    }
+  },
+  "hr_source_key_map_sha256": "e33edd3cc0e05898a9a4bada664aaf237faaefcd6c9a6c1d88ab0ee8db652467",
+  "encoder_trainable": [
+    "downsample_layers.3",
+    "stages.3"
+  ],
+  "readout_layer_norm_trainable": false,
+  "code_commit": "f320de859d7c4961436e137589ae4b38b8f89ffb",
+  "environment": {
+    "python": "3.10.22",
+    "packages": {
+      "torch": "2.4.1+cu121",
+      "torchvision": "0.19.1+cu121",
+      "numpy": "1.26.4",
+      "Pillow": "11.3.0",
+      "PyYAML": "6.0.2",
+      "scikit-learn": "1.6.1",
+      "timm": "0.9.8",
+      "einops": "0.8.1"
+    },
+    "device": "cuda:0",
+    "cuda_build": "12.1",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  },
+  "official_models": {
+    "eupe_commit": "f6cdf04d82b97009941a27e9bed3ca17ac7e0366",
+    "eupe_weight_url": "https://huggingface.co/facebook/EUPE-ConvNeXt-T/resolve/d500fe603e80e843ff492f9f1dad77c3158a84b9/EUPE-ConvNeXt-T.pt",
+    "eupe_weight_revision": "d500fe603e80e843ff492f9f1dad77c3158a84b9",
+    "eupe_weight_sha256": "72f37eacd46cb7b4378ebcdb17de8710adbe5e8ae3c04448654a0d1b1c912b45",
+    "abmilx_commit": "cb0fd82b37f5b7efa65a831e61600d470a025d71",
+    "abmilx_kwargs": {
+      "inner_dim": 256,
+      "n_heads": 8,
+      "mil_norm": "ln",
+      "mil_bias": false,
+      "act": "gelu",
+      "dropout": 0.25,
+      "attn_type": "mlp",
+      "attn_plus": true,
+      "sdpa_type": "torch"
+    },
+    "classes": 2
+  }
+}
