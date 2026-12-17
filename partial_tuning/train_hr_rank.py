@@ -1,4 +1,4 @@
-"""Fit and evaluate 4HR or LR+4HR with XML ranking supervision on HR instances."""
+"""Fit and evaluate HR or LR+HR bags with XML ranking supervision on HR instances."""
 
 import argparse
 import hashlib
@@ -21,8 +21,11 @@ RANK_MARGIN = 1.0
 
 
 def rank_forward(model, images, pairs, config, *, lr_images=None):
+    hr_per_region = config.get("hr_per_region", hr.HR_PER_REGION)
+
     def forward():
-        return hr.forward_bag(model, lr_images, images, chunk_size=config["encoder_chunk_size"],
+        return hr.forward_bag(model, lr_images, images, hr_per_region=hr_per_region,
+                              chunk_size=config["encoder_chunk_size"],
                               gradient_checkpointing=config["gradient_checkpointing"])
 
     if pairs is None:
@@ -35,8 +38,8 @@ def rank_forward(model, images, pairs, config, *, lr_images=None):
         raise ValueError(f"Unexpected Attention Plus shape {tuple(raw.shape)}")
     scores = raw[0, :, :, 0].float().mean(dim=0)
     if lr_images is not None:
-        # forward_bag interleaves the LR token with its four HR tokens.
-        scores = scores.reshape(-1, hr.HR_PER_REGION + 1)[:, 1:].reshape(-1)
+        # Drop each region's LR token before indexing the HR pairs.
+        scores = scores.reshape(-1, hr_per_region + 1)[:, 1:].reshape(-1)
     positive, negative = pairs
     difference = scores[positive, None] - scores[negative][None, :]
     return logits, F.softplus(RANK_MARGIN - difference).mean()

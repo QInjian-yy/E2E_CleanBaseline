@@ -40,11 +40,14 @@ HR_KEY_MAP_FILE = PACKAGE_DIR / "hr_source_key_map.json"
 TRAINABLE = ("downsample_layers.3", "stages.3")
 CONFIG_KEYS = {"seed", "epochs", "input_mode", "encoder_lr", "mil_lr",
                "weight_decay", "precision", "augmentation", "hr_cache_roots", "region_cross_attention",
-               "region_film"}
+               "region_film", "hr_per_region"}
 
 
 def load_config(config, *, fast=False):
     config = load_runtime_config(config, fast=fast, recipe_keys=CONFIG_KEYS)
+    hr_per_region = config.get("hr_per_region", HR_PER_REGION)
+    if type(hr_per_region) is not int or hr_per_region not in (4, 6):
+        raise ValueError("hr_per_region must be 4 or 6")
     enabled = config.get("region_cross_attention", False)
     if type(enabled) is not bool or (enabled and config["input_mode"] != "lr_hr"):
         raise ValueError("region_cross_attention must be a boolean and requires lr_hr when enabled")
@@ -72,7 +75,8 @@ def read_hr_cache(fold, samples, config, key_map, expected_sha=None):
     if expected_sha is not None and digest != expected_sha:
         raise ValueError(f"Fold {fold} HR cache index changed after fitting")
     index = json.loads(raw_index)
-    if (index["selector_fold"] != fold or index["k"] != HR_PER_REGION
+    hr_per_region = config.get("hr_per_region", HR_PER_REGION)
+    if (index["selector_fold"] != fold or index["k"] != hr_per_region
             or index["patch_size"] != PATCH_SIZE or index["scale"] != 16):
         raise ValueError(f"Fold {fold} HR cache metadata does not match the Seed123 cache")
     expected = {cache_key(path, key_map) for sample in samples.values() for path in sample["hr_paths"]}
@@ -81,8 +85,8 @@ def read_hr_cache(fold, samples, config, key_map, expected_sha=None):
         raise ValueError(f"Fold {fold} HR cache region keys differ from the original manifest")
     patch_dir = root / "patches"
     for records in regions.values():
-        if len(records) != HR_PER_REGION:
-            raise ValueError(f"Fold {fold} HR cache must have four crops per LR region")
+        if len(records) != hr_per_region:
+            raise ValueError(f"Fold {fold} HR cache must have {hr_per_region} crops per LR region")
         for record in records:
             if not (patch_dir / record["filename"]).is_file():
                 raise FileNotFoundError(patch_dir / record["filename"])
@@ -152,7 +156,8 @@ def make_optimizer(model, config):
     return torch.optim.AdamW(groups, weight_decay=config["weight_decay"])
 
 
-def forward_bag(model, lr_images, hr_images=None, *, chunk_size=None, gradient_checkpointing=True):
+def forward_bag(model, lr_images, hr_images=None, *, hr_per_region=HR_PER_REGION,
+                chunk_size=None, gradient_checkpointing=True):
     encode = partial(encode_regions, model["encoder"], chunk_size=chunk_size,
                      gradient_checkpointing=gradient_checkpointing)
     if lr_images is None:
@@ -161,9 +166,9 @@ def forward_bag(model, lr_images, hr_images=None, *, chunk_size=None, gradient_c
         features = encode(lr_images)
     else:
         lr_features = encode(lr_images).unsqueeze(1)
-        hr_features = encode(hr_images).reshape(lr_features.shape[0], HR_PER_REGION, -1)
+        hr_features = encode(hr_images).unflatten(0, (lr_features.shape[0], hr_per_region))
         if "region_cross_attention" in model:
-            # Each row is one region. Its LR query can only see its four HR crops.
+            # Each row is one region. Its LR query sees only that region's HR crops.
             residual, _ = model["region_cross_attention"](lr_features, hr_features, hr_features, need_weights=False)
             lr_features = lr_features + residual
         if "region_film" in model:
@@ -204,6 +209,7 @@ def run_epoch(model, loader, device, config, cache_root=None, cache_index=None,
             with torch.autocast(device_type=device.type, dtype=torch.bfloat16,
                                 enabled=config["precision"] == "bf16"):
                 logits, _ = forward_bag(model, lr_images, hr_images,
+                                        hr_per_region=config.get("hr_per_region", HR_PER_REGION),
                                         chunk_size=config.get("encoder_chunk_size"),
                                         gradient_checkpointing=config.get("gradient_checkpointing", True))
             loss = criterion(logits.float(), target)

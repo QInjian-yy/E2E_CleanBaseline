@@ -1,0 +1,24 @@
+seed: 1
+epochs: 50
+input_mode: lr_hr
+hr_per_region: 6
+encoder_lr: 5.0e-6
+mil_lr: 2.0e-4
+weight_decay: 0.01
+precision: bf16
+hr_cache_roots:
+  0: /data/hr_cache/eupe_hr_crops_20261215_104307/fold_0_top6
+  1: /data/hr_cache/eupe_hr_crops_20261215_104307/fold_1_top6
+  2: /data/hr_cache/eupe_hr_crops_20261215_104307/fold_2_top6
+  3: /data/hr_cache/eupe_hr_crops_20261215_104307/fold_3_top6
+  4: /data/hr_cache/eupe_hr_crops_20261215_104307/fold_4_top6
+augmentation_threads: 4
+augmentation:
+  enabled: true
+  horizontal_flip: 0.5
+  vertical_flip: 0.5
+  rotation90: true
+  brightness: 0.15
+  contrast: 0.15
+  saturation: 0.1
+  hue: 0.01

@@ -135,6 +135,16 @@ class DataConsistencyTests(unittest.TestCase):
         self.assertEqual(shape, (8, 3))
         torch.testing.assert_close(bag, expected.mean(dim=(2, 3)).unsqueeze(0))
 
+    def test_top6_mil_preserves_each_region_and_its_six_crops(self):
+        lr = torch.tensor([[-1.0], [-2.0]])
+        hr = torch.arange(12, dtype=torch.float32).reshape(12, 1)
+        model = {"encoder": torch.nn.Identity(), "mil": torch.nn.Identity()}
+        bag, shape = forward_bag(model, lr, hr, hr_per_region=6, gradient_checkpointing=False)
+        self.assertEqual(shape, (14, 1))
+        torch.testing.assert_close(bag[0, :, 0], torch.tensor(
+            [-1.0, 0, 1, 2, 3, 4, 5, -2.0, 6, 7, 8, 9, 10, 11]
+        ))
+
     def test_non_rgb_lr_retains_original_transform_order_and_size_errors(self):
         gray = self.root / "gray.png"
         Image.fromarray(np.arange(16, dtype=np.uint8).reshape(4, 4)).save(gray)
