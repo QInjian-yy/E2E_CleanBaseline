@@ -42,3 +42,10 @@
 G17 与 G18 仅在 LR 引导 HR 的 FiLM 模块上不同。G18 最佳 Val AUC 均值比 G17 低 0.0071，Test AUC 高 0.0242，五折中四折 Test AUC 提高。肿瘤召回增加 8.13 个百分点，特异度下降 6.00 个百分点。两组只覆盖训练种子 2。[G17 记录](eupe_abmilx_lrhr_rank_enc5e6_fast_g17_seed2_20261216_162321/README.md) · [G18 记录](eupe_abmilx_lrhr_rank_film_g18_seed2_20261217_010525/README.md)
 
 [G18 模块一方案](../partial_tuning/G18.md)在 G17 上单独加入 LR 条件 FiLM，调节同区四张 HR 的特征，并在 G17 五折 Test 完成后串行运行。
+## DigestPath2019 迁移实验
+
+在保持官方 EUPE ConvNeXt-Tiny + ABMILX 与部分微调方案的前提下，在 DigestPath2019 数据集（`digestpath_5fold_seed123` 五折划分，`lr512_hr256_scale2_tissue10` + `eupe_top4_5fold` 缓存）完成五折 50 轮训练与测试：
+
+| 实验 | 最佳 Val AUC | Test AUC | Test ACC | Test BACC | 召回率 | 特异度 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [DigestPath2019 G4，LR + 4HR，Encoder LR 1e-5，种子 1](digestpath_g4_seed1_5fold_20261215_195143/README.md) | 0.9977 ± 0.0028 | 0.9955 ± 0.0029 | 0.9708 ± 0.0183 | 0.9668 ± 0.0226 | 0.9530 ± 0.0421 | 0.9806 ± 0.0195 |

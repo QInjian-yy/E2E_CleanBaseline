@@ -1,0 +1,248 @@
+GPU free=23.195 GiB | Budget=10.000 GiB
+{"fold": 0, "best_epoch": 15, "val": {"auc": 1.0, "acc": 0.9921259842519685, "bacc": 0.990909090909091, "sensitivity": 0.9818181818181818, "specificity": 1.0, "precision": 1.0, "f1": 0.9908256880733946}, "test_loss": 0.12046839483954459, "test": {"auc": 0.9925889328063241, "acc": 0.9552238805970149, "bacc": 0.9399703557312253, "sensitivity": 0.8913043478260869, "specificity": 0.9886363636363636, "precision": 0.9761904761904762, "f1": 0.9318181818181818}, "performance": {"pass_s": 150.69829103909433, "lr_prepare_s": 28.871975742280483, "hr_prepare_s": 100.6795486677438, "cache_hits": 0, "cache_misses": 14455, "cache_hit_rate": 0.0, "cache_bytes": 4547149824, "cache_peak_bytes": 4547149824, "cache_run_peak_bytes": 4547149824, "cache_limit_bytes": 19327352832, "cache_entries": 14455, "cache_evictions": 0, "rss_bytes": 7076528128, "rss_peak_bytes": 7299379200, "system_mem_available_bytes": 33421582336, "system_file_cached_bytes": 12672843776, "gpu_process_memory_bytes": 8216641536, "gpu_peak_allocated_bytes": 5673170944, "gpu_peak_reserved_bytes": 9997123584}}
+{"fold": 1, "best_epoch": 47, "val": {"auc": 0.9994152046783626, "acc": 0.9931972789115646, "bacc": 0.9944444444444445, "sensitivity": 1.0, "specificity": 0.9888888888888889, "precision": 0.9827586206896551, "f1": 0.991304347826087}, "test_loss": 0.02138192621553779, "test": {"auc": 1.0, "acc": 0.9921259842519685, "bacc": 0.990909090909091, "sensitivity": 0.9818181818181818, "specificity": 1.0, "precision": 1.0, "f1": 0.9908256880733946}, "performance": {"pass_s": 83.32714042812586, "lr_prepare_s": 13.354730984196067, "hr_prepare_s": 50.41241433098912, "cache_hits": 0, "cache_misses": 11740, "cache_hit_rate": 0.0, "cache_bytes": 3693084672, "cache_peak_bytes": 3693084672, "cache_run_peak_bytes": 3693084672, "cache_limit_bytes": 19327352832, "cache_entries": 11740, "cache_evictions": 0, "rss_bytes": 7083597824, "rss_peak_bytes": 7299379200, "system_mem_available_bytes": 32613363712, "system_file_cached_bytes": 14574456832, "gpu_process_memory_bytes": 7574913024, "gpu_peak_allocated_bytes": 2797018112, "gpu_peak_reserved_bytes": 7243563008}}
+{"fold": 2, "best_epoch": 40, "val": {"auc": 0.9939024390243902, "acc": 0.9538461538461539, "bacc": 0.941819105691057, "sensitivity": 0.8958333333333334, "specificity": 0.9878048780487805, "precision": 0.9772727272727273, "f1": 0.9347826086956522}, "test_loss": 0.07062693807907158, "test": {"auc": 0.9966861598440546, "acc": 0.9863945578231292, "bacc": 0.9888888888888889, "sensitivity": 1.0, "specificity": 0.9777777777777777, "precision": 0.9661016949152542, "f1": 0.9827586206896551}, "performance": {"pass_s": 213.58332249894738, "lr_prepare_s": 27.84393259510398, "hr_prepare_s": 154.73640984483063, "cache_hits": 0, "cache_misses": 20600, "cache_hit_rate": 0.0, "cache_bytes": 6480199680, "cache_peak_bytes": 6480199680, "cache_run_peak_bytes": 6480199680, "cache_limit_bytes": 19327352832, "cache_entries": 20600, "cache_evictions": 0, "rss_bytes": 10698895360, "rss_peak_bytes": 11076235264, "system_mem_available_bytes": 30822154240, "system_file_cached_bytes": 20424245248, "gpu_process_memory_bytes": 8914993152, "gpu_peak_allocated_bytes": 6390812672, "gpu_peak_reserved_bytes": 9992929280}}
+{"fold": 3, "best_epoch": 48, "val": {"auc": 0.9953379953379953, "acc": 0.9426229508196722, "bacc": 0.9501748251748252, "sensitivity": 0.9772727272727273, "specificity": 0.9230769230769231, "precision": 0.8775510204081632, "f1": 0.9247311827956989}, "test_loss": 0.11273323694116558, "test": {"auc": 0.9939024390243903, "acc": 0.9692307692307692, "bacc": 0.9626524390243902, "sensitivity": 0.9375, "specificity": 0.9878048780487805, "precision": 0.9782608695652174, "f1": 0.9574468085106383}, "performance": {"pass_s": 97.0421723164618, "lr_prepare_s": 16.262834321707487, "hr_prepare_s": 61.17006355151534, "cache_hits": 0, "cache_misses": 14185, "cache_hit_rate": 0.0, "cache_bytes": 4462215168, "cache_peak_bytes": 4462215168, "cache_run_peak_bytes": 4462215168, "cache_limit_bytes": 19327352832, "cache_entries": 14185, "cache_evictions": 0, "rss_bytes": 10123571200, "rss_peak_bytes": 11076235264, "system_mem_available_bytes": 35950051328, "system_file_cached_bytes": 22629703680, "gpu_process_memory_bytes": 8105492480, "gpu_peak_allocated_bytes": 2797647872, "gpu_peak_reserved_bytes": 7774142464}}
+{"fold": 4, "best_epoch": 20, "val": {"auc": 0.9997529644268774, "acc": 0.9776119402985075, "bacc": 0.9673913043478262, "sensitivity": 0.9347826086956522, "specificity": 1.0, "precision": 1.0, "f1": 0.9662921348314607}, "test_loss": 0.1290769307254369, "test": {"auc": 0.9944638694638696, "acc": 0.9508196721311475, "bacc": 0.9516317016317016, "sensitivity": 0.9545454545454546, "specificity": 0.9487179487179487, "precision": 0.9130434782608695, "f1": 0.9333333333333333}, "performance": {"pass_s": 74.65960330329835, "lr_prepare_s": 12.173756079748273, "hr_prepare_s": 48.19101126678288, "cache_hits": 0, "cache_misses": 11565, "cache_hit_rate": 0.0, "cache_bytes": 3638034432, "cache_peak_bytes": 3638034432, "cache_run_peak_bytes": 3638034432, "cache_limit_bytes": 19327352832, "cache_entries": 11565, "cache_evictions": 0, "rss_bytes": 10123579392, "rss_peak_bytes": 11076235264, "system_mem_available_bytes": 36320247808, "system_file_cached_bytes": 24095469568, "gpu_process_memory_bytes": 8160018432, "gpu_peak_allocated_bytes": 2796755968, "gpu_peak_reserved_bytes": 7828668416}}
+{
+  "folds": [
+    {
+      "fold": 0,
+      "best_epoch": 15,
+      "val": {
+        "auc": 1.0,
+        "acc": 0.9921259842519685,
+        "bacc": 0.990909090909091,
+        "sensitivity": 0.9818181818181818,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "f1": 0.9908256880733946
+      },
+      "test_loss": 0.12046839483954459,
+      "test": {
+        "auc": 0.9925889328063241,
+        "acc": 0.9552238805970149,
+        "bacc": 0.9399703557312253,
+        "sensitivity": 0.8913043478260869,
+        "specificity": 0.9886363636363636,
+        "precision": 0.9761904761904762,
+        "f1": 0.9318181818181818
+      },
+      "performance": {
+        "pass_s": 150.69829103909433,
+        "lr_prepare_s": 28.871975742280483,
+        "hr_prepare_s": 100.6795486677438,
+        "cache_hits": 0,
+        "cache_misses": 14455,
+        "cache_hit_rate": 0.0,
+        "cache_bytes": 4547149824,
+        "cache_peak_bytes": 4547149824,
+        "cache_run_peak_bytes": 4547149824,
+        "cache_limit_bytes": 19327352832,
+        "cache_entries": 14455,
+        "cache_evictions": 0,
+        "rss_bytes": 7076528128,
+        "rss_peak_bytes": 7299379200,
+        "system_mem_available_bytes": 33421582336,
+        "system_file_cached_bytes": 12672843776,
+        "gpu_process_memory_bytes": 8216641536,
+        "gpu_peak_allocated_bytes": 5673170944,
+        "gpu_peak_reserved_bytes": 9997123584
+      }
+    },
+    {
+      "fold": 1,
+      "best_epoch": 47,
+      "val": {
+        "auc": 0.9994152046783626,
+        "acc": 0.9931972789115646,
+        "bacc": 0.9944444444444445,
+        "sensitivity": 1.0,
+        "specificity": 0.9888888888888889,
+        "precision": 0.9827586206896551,
+        "f1": 0.991304347826087
+      },
+      "test_loss": 0.02138192621553779,
+      "test": {
+        "auc": 1.0,
+        "acc": 0.9921259842519685,
+        "bacc": 0.990909090909091,
+        "sensitivity": 0.9818181818181818,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "f1": 0.9908256880733946
+      },
+      "performance": {
+        "pass_s": 83.32714042812586,
+        "lr_prepare_s": 13.354730984196067,
+        "hr_prepare_s": 50.41241433098912,
+        "cache_hits": 0,
+        "cache_misses": 11740,
+        "cache_hit_rate": 0.0,
+        "cache_bytes": 3693084672,
+        "cache_peak_bytes": 3693084672,
+        "cache_run_peak_bytes": 3693084672,
+        "cache_limit_bytes": 19327352832,
+        "cache_entries": 11740,
+        "cache_evictions": 0,
+        "rss_bytes": 7083597824,
+        "rss_peak_bytes": 7299379200,
+        "system_mem_available_bytes": 32613363712,
+        "system_file_cached_bytes": 14574456832,
+        "gpu_process_memory_bytes": 7574913024,
+        "gpu_peak_allocated_bytes": 2797018112,
+        "gpu_peak_reserved_bytes": 7243563008
+      }
+    },
+    {
+      "fold": 2,
+      "best_epoch": 40,
+      "val": {
+        "auc": 0.9939024390243902,
+        "acc": 0.9538461538461539,
+        "bacc": 0.941819105691057,
+        "sensitivity": 0.8958333333333334,
+        "specificity": 0.9878048780487805,
+        "precision": 0.9772727272727273,
+        "f1": 0.9347826086956522
+      },
+      "test_loss": 0.07062693807907158,
+      "test": {
+        "auc": 0.9966861598440546,
+        "acc": 0.9863945578231292,
+        "bacc": 0.9888888888888889,
+        "sensitivity": 1.0,
+        "specificity": 0.9777777777777777,
+        "precision": 0.9661016949152542,
+        "f1": 0.9827586206896551
+      },
+      "performance": {
+        "pass_s": 213.58332249894738,
+        "lr_prepare_s": 27.84393259510398,
+        "hr_prepare_s": 154.73640984483063,
+        "cache_hits": 0,
+        "cache_misses": 20600,
+        "cache_hit_rate": 0.0,
+        "cache_bytes": 6480199680,
+        "cache_peak_bytes": 6480199680,
+        "cache_run_peak_bytes": 6480199680,
+        "cache_limit_bytes": 19327352832,
+        "cache_entries": 20600,
+        "cache_evictions": 0,
+        "rss_bytes": 10698895360,
+        "rss_peak_bytes": 11076235264,
+        "system_mem_available_bytes": 30822154240,
+        "system_file_cached_bytes": 20424245248,
+        "gpu_process_memory_bytes": 8914993152,
+        "gpu_peak_allocated_bytes": 6390812672,
+        "gpu_peak_reserved_bytes": 9992929280
+      }
+    },
+    {
+      "fold": 3,
+      "best_epoch": 48,
+      "val": {
+        "auc": 0.9953379953379953,
+        "acc": 0.9426229508196722,
+        "bacc": 0.9501748251748252,
+        "sensitivity": 0.9772727272727273,
+        "specificity": 0.9230769230769231,
+        "precision": 0.8775510204081632,
+        "f1": 0.9247311827956989
+      },
+      "test_loss": 0.11273323694116558,
+      "test": {
+        "auc": 0.9939024390243903,
+        "acc": 0.9692307692307692,
+        "bacc": 0.9626524390243902,
+        "sensitivity": 0.9375,
+        "specificity": 0.9878048780487805,
+        "precision": 0.9782608695652174,
+        "f1": 0.9574468085106383
+      },
+      "performance": {
+        "pass_s": 97.0421723164618,
+        "lr_prepare_s": 16.262834321707487,
+        "hr_prepare_s": 61.17006355151534,
+        "cache_hits": 0,
+        "cache_misses": 14185,
+        "cache_hit_rate": 0.0,
+        "cache_bytes": 4462215168,
+        "cache_peak_bytes": 4462215168,
+        "cache_run_peak_bytes": 4462215168,
+        "cache_limit_bytes": 19327352832,
+        "cache_entries": 14185,
+        "cache_evictions": 0,
+        "rss_bytes": 10123571200,
+        "rss_peak_bytes": 11076235264,
+        "system_mem_available_bytes": 35950051328,
+        "system_file_cached_bytes": 22629703680,
+        "gpu_process_memory_bytes": 8105492480,
+        "gpu_peak_allocated_bytes": 2797647872,
+        "gpu_peak_reserved_bytes": 7774142464
+      }
+    },
+    {
+      "fold": 4,
+      "best_epoch": 20,
+      "val": {
+        "auc": 0.9997529644268774,
+        "acc": 0.9776119402985075,
+        "bacc": 0.9673913043478262,
+        "sensitivity": 0.9347826086956522,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "f1": 0.9662921348314607
+      },
+      "test_loss": 0.1290769307254369,
+      "test": {
+        "auc": 0.9944638694638696,
+        "acc": 0.9508196721311475,
+        "bacc": 0.9516317016317016,
+        "sensitivity": 0.9545454545454546,
+        "specificity": 0.9487179487179487,
+        "precision": 0.9130434782608695,
+        "f1": 0.9333333333333333
+      },
+      "performance": {
+        "pass_s": 74.65960330329835,
+        "lr_prepare_s": 12.173756079748273,
+        "hr_prepare_s": 48.19101126678288,
+        "cache_hits": 0,
+        "cache_misses": 11565,
+        "cache_hit_rate": 0.0,
+        "cache_bytes": 3638034432,
+        "cache_peak_bytes": 3638034432,
+        "cache_run_peak_bytes": 3638034432,
+        "cache_limit_bytes": 19327352832,
+        "cache_entries": 11565,
+        "cache_evictions": 0,
+        "rss_bytes": 10123579392,
+        "rss_peak_bytes": 11076235264,
+        "system_mem_available_bytes": 36320247808,
+        "system_file_cached_bytes": 24095469568,
+        "gpu_process_memory_bytes": 8160018432,
+        "gpu_peak_allocated_bytes": 2796755968,
+        "gpu_peak_reserved_bytes": 7828668416
+      }
+    }
+  ],
+  "mean": {
+    "auc": 0.9955282802277278,
+    "acc": 0.9707589728068059,
+    "bacc": 0.9668104952370594,
+    "sensitivity": 0.9530335968379446,
+    "specificity": 0.9805873936361741,
+    "precision": 0.9667193037863635,
+    "f1": 0.9592365264850407
+  },
+  "std": {
+    "auc": 0.002904869019596019,
+    "acc": 0.018318507748116504,
+    "bacc": 0.022562557895125752,
+    "sensitivity": 0.042096537525325994,
+    "specificity": 0.019476156870739267,
+    "precision": 0.03244992786725935,
+    "f1": 0.02728144138319636
+  }
+}

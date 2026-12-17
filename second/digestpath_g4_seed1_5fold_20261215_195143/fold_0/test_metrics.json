@@ -1,0 +1,44 @@
+{
+  "fold": 0,
+  "best_epoch": 15,
+  "val": {
+    "auc": 1.0,
+    "acc": 0.9921259842519685,
+    "bacc": 0.990909090909091,
+    "sensitivity": 0.9818181818181818,
+    "specificity": 1.0,
+    "precision": 1.0,
+    "f1": 0.9908256880733946
+  },
+  "test_loss": 0.12046839483954459,
+  "test": {
+    "auc": 0.9925889328063241,
+    "acc": 0.9552238805970149,
+    "bacc": 0.9399703557312253,
+    "sensitivity": 0.8913043478260869,
+    "specificity": 0.9886363636363636,
+    "precision": 0.9761904761904762,
+    "f1": 0.9318181818181818
+  },
+  "performance": {
+    "pass_s": 150.69829103909433,
+    "lr_prepare_s": 28.871975742280483,
+    "hr_prepare_s": 100.6795486677438,
+    "cache_hits": 0,
+    "cache_misses": 14455,
+    "cache_hit_rate": 0.0,
+    "cache_bytes": 4547149824,
+    "cache_peak_bytes": 4547149824,
+    "cache_run_peak_bytes": 4547149824,
+    "cache_limit_bytes": 19327352832,
+    "cache_entries": 14455,
+    "cache_evictions": 0,
+    "rss_bytes": 7076528128,
+    "rss_peak_bytes": 7299379200,
+    "system_mem_available_bytes": 33421582336,
+    "system_file_cached_bytes": 12672843776,
+    "gpu_process_memory_bytes": 8216641536,
+    "gpu_peak_allocated_bytes": 5673170944,
+    "gpu_peak_reserved_bytes": 9997123584
+  }
+}
