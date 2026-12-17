@@ -21,7 +21,7 @@ def main():
     args = parser.parse_args()
     baseline = json.loads((args.reference / "run.json").read_text())
     config = hr.load_config(yaml.safe_load(args.config.read_text()), fast=True)
-    if config != dict(baseline["config"], region_evidence=True):
+    if json.loads(json.dumps(config)) != dict(baseline["config"], region_evidence=True):
         raise ValueError("G20 must differ from G6 only by region_evidence")
     protocol = hr.load_protocol()
     samples, provenance = hr.load_data(protocol, args)
