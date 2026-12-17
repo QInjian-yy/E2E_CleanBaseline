@@ -17,6 +17,8 @@
 | [G14 LR + 4HR + Rank，种子 1](eupe_abmilx_lrhr_rank_enc5e6_fast_g14_seed1_20261214_211003/README.md) | 0.8749 ± 0.0392 | 0.8613 ± 0.0613 | 0.7836 ± 0.0683 | 0.7733 ± 0.0568 | 0.7188 ± 0.1697 | 0.8278 ± 0.1849 |
 | [G15 LR + 4HR + Rank + 区域内交叉注意力，种子 1](eupe_abmilx_lrhr_rank_crossattn_g15_seed1_20261215_152821/README.md) | 0.8754 ± 0.0359 | 0.8515 ± 0.0748 | 0.7661 ± 0.1133 | 0.7628 ± 0.0913 | 0.7438 ± 0.0407 | 0.7818 ± 0.2105 |
 | [G16 LR + EUPE Top4，种子 1](eupe_abmilx_lrhr_enc5e6_eupe_top4_g16_seed1_20261216_010216/README.md) | 0.8490 ± 0.0317 | 0.8027 ± 0.0311 | 0.7432 ± 0.0422 | 0.7277 ± 0.0406 | 0.6438 ± 0.1027 | 0.8117 ± 0.0960 |
+| [G17 LR + 旧 Top4 + Rank，种子 2](eupe_abmilx_lrhr_rank_enc5e6_fast_g17_seed2_20261216_162321/README.md) | 0.8586 ± 0.0426 | 0.8227 ± 0.0863 | 0.8092 ± 0.0716 | 0.7785 ± 0.0738 | 0.6125 ± 0.0900 | 0.9444 ± 0.0665 |
+| [G18 LR + 旧 Top4 + Rank + FiLM，种子 2](eupe_abmilx_lrhr_rank_film_g18_seed2_20261217_010525/README.md) | 0.8515 ± 0.0553 | 0.8469 ± 0.0574 | 0.8067 ± 0.0474 | 0.7891 ± 0.0394 | 0.6938 ± 0.0342 | 0.8844 ± 0.0871 |
 
 指标为五折均值 ± 样本标准差。第四、第五组的生效训练配置只有 Encoder 学习率不同。第五组的最佳 Val AUC 均值比第四组高 0.0027，Test AUC 均值低 0.0137。第四、第五组各覆盖 393 张测试切片，按 argmax 分类，漏检从 42 张增至 50 张，误报从 33 张降至 27 张。这次对照只覆盖一个训练种子。[第四组测试汇总](eupe_abmilx_lrhr_enc1e5_fast_20261211_184928/test_summary.json) · [第五组测试汇总](eupe_abmilx_lrhr_enc2p5e6_fast_g5_20261212_073045/test_summary.json)
 
@@ -35,6 +37,8 @@
 
 [C 组取块诊断](imagenet_convnext_tiny_soft_c_50ep_p10_seed1_20261216_114852/diagnosis.md)已完成。旧 ResNet18 Top4 在五折内部验证上的 Region 和 WSI 命中率为 78.17% 和 87.69%。
 
-[G17 实验方案](../partial_tuning/HR_RANK.md#g17-种子-2-的-lr--4hr-排序监督复验)沿用旧 ResNet18 Top4，用 G10 的种子 2 配置复验 G14 的 LR + 4HR Rank，优先比较配对 Val AUC。
+[G17 实验方案](../partial_tuning/HR_RANK.md#g17-种子-2-的-lr--4hr-排序监督复验)沿用旧 ResNet18 Top4，用 G10 的种子 2 配置复验 G14 的 LR + 4HR Rank。
 
-[G18 模块一方案](../partial_tuning/G18.md)在 G17 上单独加入 LR 条件 FiLM，调节同区四张 HR 的特征，计划在 G17 五折 Test 完成后串行运行。
+G17 与 G18 仅在 LR 引导 HR 的 FiLM 模块上不同。G18 最佳 Val AUC 均值比 G17 低 0.0071，Test AUC 高 0.0242，五折中四折 Test AUC 提高。肿瘤召回增加 8.13 个百分点，特异度下降 6.00 个百分点。两组只覆盖训练种子 2。[G17 记录](eupe_abmilx_lrhr_rank_enc5e6_fast_g17_seed2_20261216_162321/README.md) · [G18 记录](eupe_abmilx_lrhr_rank_film_g18_seed2_20261217_010525/README.md)
+
+[G18 模块一方案](../partial_tuning/G18.md)在 G17 上单独加入 LR 条件 FiLM，调节同区四张 HR 的特征，并在 G17 五折 Test 完成后串行运行。
